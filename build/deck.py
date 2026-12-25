@@ -534,7 +534,8 @@ S("end", f'''<div style="position:absolute;inset:0;display:flex;flex-direction:c
   <p style="font-size:22u"><b>能拆给朋友一起弹的 AI 吉他。</b></p>
   <p style="font-size:13.5u">哼一句，它写成歌。拆开，你们一起弹。录下来，发成自己的专辑。</p>
   <a class="btn" id="demobtn" target="_blank" rel="noopener" href="demo/index.html">打开能弹的演示</a>
-  <p class="sm sub" id="demonote">现在点开是基础版。AI 键盘伴奏和话筒要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
+  <p class="sm sub screenonly" id="demonote">现在点开是基础版。AI 键盘伴奏和话筒要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
+  <p class="sm sub printonly">网页版和能弹的演示在 xanthiawang.github.io/orbita</p>
 </div>''', bare=True)
 
 SRC = load("deck_sources").SRC + getattr(peers, "SRC", []) + cn.SRC
@@ -635,3 +636,22 @@ try:
     print("没进仓库的文件", [f for f in need if f not in tracked])
 except Exception as e:
     print("没进仓库的文件 没查成", e)
+
+# 导出 PDF：python3 build/deck.py --pdf。一页一屏，16 比 9，页内的跳转保留，演示按钮指向线上的演示
+import sys
+if "--pdf" in sys.argv:
+    import datetime, fitz
+    LIVE = "https://xanthiawang.github.io/orbita/"
+    out = root / f"ORBITA_路演稿_{datetime.date.today().isoformat()}.pdf"
+    tmp = pathlib.Path("/tmp/orbita_deck_print.pdf")
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--user-data-dir=/tmp/orbita_headless_pdf", "--no-pdf-header-footer", "--virtual-time-budget=8000",
+                    f"--print-to-pdf={tmp}", (root / "index.html").as_uri()], check=True, capture_output=True)
+    doc = fitz.open(tmp); fixed = 0
+    for pg in doc:
+        for l in pg.get_links():
+            if l["kind"] == fitz.LINK_LAUNCH or str(l.get("uri", "")).startswith("file:"):
+                pg.delete_link(l); pg.insert_link({"kind": fitz.LINK_URI, "from": l["from"], "uri": LIVE + "demo/index.html"}); fixed += 1
+    doc.set_metadata({"title": "ORBITA 路演稿", "author": "", "subject": "", "keywords": "", "creator": "", "producer": ""})
+    doc.save(out, garbage=3, deflate=True); n = doc.page_count; doc.close()
+    print("PDF", out.name, "页数", n, "改成线上地址的链接", fixed, "大小", round(out.stat().st_size / 1e6, 1), "MB")

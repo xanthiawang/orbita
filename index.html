@@ -129,7 +129,15 @@ b, .bd { font-weight: 700; }
 .src a { display: block; text-decoration: none; break-inside: avoid; }
 .src a:hover { text-decoration: underline; }
 .btn { display: inline-flex; border: calc(1.5*var(--u)) solid #000; border-radius: calc(99*var(--u)); padding: calc(6*var(--u)) calc(22*var(--u)); font-size: calc(14*var(--u)); background: #B6E1F8; text-decoration: none; }
-@media print { html { background: #fff; } .s { margin: 0; break-after: page; width: 100vw; } }
+.printonly { display: none; }
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  html { background: #fff; scroll-snap-type: none; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .s { width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; break-after: page; break-inside: avoid; scroll-snap-align: none; }
+  .s:last-of-type { break-after: auto; }
+  .printonly { display: block; } .screenonly { display: none; }
+}
 
 .dot { display: inline-flex; width: calc(15*var(--u)); height: calc(15*var(--u)); border-radius: 50%; border: calc(1.5*var(--u)) solid #959595; background: #fff; }
 .dot.y { background: #000; border-color: #000; }
@@ -493,7 +501,8 @@ b, .bd { font-weight: 700; }
   <p style="font-size:calc(22*var(--u))"><b>能拆给朋友一起弹的 AI 吉他。</b></p>
   <p style="font-size:calc(13.5*var(--u))">哼一句，它写成歌。拆开，你们一起弹。录下来，发成自己的专辑。</p>
   <a class="btn" id="demobtn" target="_blank" rel="noopener" href="demo/index.html">打开能弹的演示</a>
-  <p class="sm sub" id="demonote">现在点开是基础版。AI 键盘伴奏和话筒要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
+  <p class="sm sub screenonly" id="demonote">现在点开是基础版。AI 键盘伴奏和话筒要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
+  <p class="sm sub printonly">网页版和能弹的演示在 xanthiawang.github.io/orbita</p>
 </div></div></section>
 <section class="s" id="sources"><div class="in"><div class="lab">附</div><svg class="logo" viewBox="0 0 36 36" aria-label="ORBITA"><ellipse cx="18" cy="18" rx="15" ry="7.2" fill="none" stroke="#000" stroke-width="2.2" transform="rotate(-28 18 18)"/><circle cx="18" cy="18" r="5.2" fill="#000"/><circle cx="29.6" cy="11.4" r="2.9" fill="#7DC8E8" stroke="#000" stroke-width="1.2"/></svg><div class="b">
   <p class="main">资料出处</p>
