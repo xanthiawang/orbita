@@ -50,13 +50,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 11px; border: 1.5px solid #000; border-radius: 99px; background: #fff; font-size: 13.5px; white-space: nowrap; transition: background .15s; }
 .tag i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #959595; background: #fff; }
 .tag b { font-weight: 700; }
-#flip { padding: 0 14px; }
 .tag.ai { background: #B6E1F8; }
 .tag.ai i { background: #FDDE03; border-color: #000; box-shadow: 0 0 0 4px rgba(253,222,3,.35); }
 .hint { position: absolute; font-size: 12px; line-height: 1.5; color: #5A5A5A; }
-.thumb { position: absolute; left: 1052px; top: 560px; width: 104px; }
-.thumb img { width: 100%; display: block; opacity: .9; }
-.thumb p { font-size: 11.5px; color: #5A5A5A; text-align: center; margin-top: 6px; line-height: 1.45; }
+.face { position: absolute; font-size: 12px; color: #5A5A5A; white-space: nowrap; }
+.face b { color: #000; margin-right: 7px; }
+#pDrumBack.shake { animation: shake .34s ease-in-out; }
+@keyframes shake { 20% { transform: translateX(-7px) rotate(-2.2deg); } 55% { transform: translateX(7px) rotate(2.2deg); } 80% { transform: translateX(-3px) rotate(-1deg); } }
 
 .dot { stroke: #fff; stroke-width: 1.6; }
 .dot.me { fill: #111; } .dot.ai { fill: #7DC8E8; stroke: #000; stroke-width: 1.2; }
@@ -67,8 +67,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .kdown { fill: rgba(0,0,0,.2); } .kdown.ai { fill: rgba(125,200,232,.7); }
 .kb .kdown { fill: rgba(255,255,255,.3); } .kb .kdown.ai { fill: rgba(125,200,232,.85); }
 .ripple { fill: none; stroke-width: 3; }
-#pKeys { transition: transform .16s ease-in; }
-#pKeys.turn { transform: perspective(900px) rotateX(90deg); }
 .cellOn { fill: rgba(125,200,232,.5); }
 .cellTxt { font-size: 11px; fill: #5A5A5A; text-anchor: middle; pointer-events: none; }
 .cellTxt.on { fill: #000; font-weight: 700; }
@@ -77,7 +75,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 </head>
 <body>
 <div id="stage">
-  <div class="title"><b>ORBITA</b><span>能弹的演示</span><p>三件都能直接弹。没人弹的那几件，交给 AI。</p></div>
+  <div class="title"><b>ORBITA</b><span>能弹的演示</span><p>合起来是一把琴，拆开是这三件，每件都能直接弹。没人弹的那几件，交给 AI。</p></div>
 
   <div id="panel">
     <div class="ptop"><span id="capoTop">原调</span><span id="tempo">每分钟 100 拍</span></div>
@@ -100,16 +98,19 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <button class="tag" id="tagG" style="left:852px;top:44px"><i></i><b>主体</b><span></span></button>
   <p class="hint" style="left:854px;top:86px">在金色的弦上划过去是扫弦，<br>点一根是拨弦。<br>琴颈上点一下是按住一个品位。<br>转盘点一下升一个调。</p>
 
-  <div class="piece" id="pKeys" style="left:1052px;top:120px;width:500px;height:99.5px"><img src="img/keys.webp" alt="钢琴颈" draggable="false"><svg id="svgKeys" viewBox="0 0 628 125"></svg></div>
-  <button class="tag" id="tagK" style="left:1052px;top:232px"><i></i><b>钢琴颈</b><span></span></button>
-  <button class="tag" id="flip" style="left:1206px;top:232px"><b>翻面</b><span id="flipTxt"></span></button>
-  <p class="hint" id="hintK" style="left:1054px;top:272px"></p>
+  <button class="tag" id="tagK" style="left:1052px;top:40px"><i></i><b>钢琴颈</b><span></span></button>
+  <p class="hint" style="left:1214px;top:38px;width:340px">正面点琴键，或按电脑键盘的 A 到 J。<br>反面点一格是按住一个和弦，在弦上划过去是扫弦。</p>
+  <p class="face" style="left:1054px;top:86px"><b>正面</b>小钢琴</p>
+  <div class="piece" id="pKeys" style="left:1052px;top:106px;width:500px;height:99.5px"><img src="img/keys.webp" alt="钢琴颈的正面" draggable="false"><svg id="svgKeys" viewBox="0 0 628 125"></svg></div>
+  <p class="face" style="left:1054px;top:214px"><b>反面</b>口袋吉他</p>
+  <div class="piece" id="pKeysBack" style="left:1052px;top:234px;width:500px;height:99.5px"><img src="img/keys.webp" alt="钢琴颈的反面" draggable="false"><svg id="svgKeysBack" viewBox="0 0 628 125"></svg></div>
 
-  <div class="piece" id="pDrum" style="left:1196px;top:300px;width:284.5px;height:520px"><img src="img/drum.webp" alt="波纹鼓" draggable="false"><svg id="svgDrum" viewBox="0 0 349 638"></svg></div>
-  <button class="tag" id="tagD" style="left:1052px;top:330px"><i></i><b>波纹鼓</b><span></span></button>
-  <p class="hint" style="left:1054px;top:372px;width:130px">五道波纹，<br>敲哪一道，<br>声音都不同。</p>
-
-  <div class="thumb"><img src="img/full.webp" alt="合起来的样子" draggable="false"><p>合起来是一把琴，<br>拆开是这三件。</p></div>
+  <button class="tag" id="tagD" style="left:1052px;top:352px"><i></i><b>波纹鼓</b><span></span></button>
+  <p class="hint" style="left:1214px;top:350px;width:340px">正面敲波纹，五道波纹五种声音。<br>反面点一下是摇一下，夹层里的沙子会响。</p>
+  <p class="face" style="left:1064px;top:398px"><b>正面</b>击打面</p>
+  <div class="piece" id="pDrum" style="left:1062px;top:418px;width:232px;height:424px"><img src="img/drum.webp" alt="波纹鼓的正面" draggable="false"><svg id="svgDrum" viewBox="0 0 349 638"></svg></div>
+  <p class="face" style="left:1320px;top:398px"><b>反面</b>透明，看得见机芯和夹层</p>
+  <div class="piece" id="pDrumBack" style="left:1318px;top:418px;width:231px;height:424px"><img src="img/drum_back.webp" alt="波纹鼓的反面" draggable="false"><svg id="svgDrumBack" viewBox="0 0 467 857"></svg></div>
 </div>
 
 <script>
@@ -207,6 +208,11 @@ function drumSound(t, kind, gain = 1) {
     const hi = kind === "kick" ? 140 : 230, lo = kind === "kick" ? 45 : 110, len = kind === "kick" ? 0.22 : 0.28;
     const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(hi, t); o.frequency.exponentialRampToValueAtTime(lo, t + 0.12);
     g.gain.setValueAtTime((kind === "kick" ? 0.5 : 0.34) * gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.03);
+  } else if (kind === "shake") {
+    const len = 0.09, b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * k) * (1 - 0.5 * k); }
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = "bandpass"; f.frequency.value = 6500; f.Q.value = 0.9; g.gain.value = 0.38 * gain;
+    src.buffer = b; src.connect(f).connect(g).connect(out); src.start(t);
   } else {
     const len = kind === "snare" ? 0.16 : kind === "rim" ? 0.05 : 0.04, b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
@@ -218,7 +224,7 @@ function drumSound(t, kind, gain = 1) {
 }
 
 // ---------- 界面：主体 ----------
-const svgB = $("svgBody"), svgK = $("svgKeys"), svgD = $("svgDrum");
+const svgB = $("svgBody"), svgK = $("svgKeys"), svgKB = $("svgKeysBack"), svgD = $("svgDrum"), svgDB = $("svgDrumBack");
 const ui = {};
 function buildBody() {
   // 琴上的小触屏：盖住效果图里画死的字，换成实时的内容
@@ -325,20 +331,20 @@ function flashKey(midi, delay = 0, ms = 160, byAI = false) {
   setTimeout(() => { k.classList.add("kdown"); k.classList.toggle("ai", byAI); k.classList.remove("hit"); setTimeout(() => { k.classList.remove("kdown", "ai"); k.classList.add("hit"); }, ms); }, delay);
 }
 function playKey(midi) {
-  if (pk.flipped) return; audio(); takeOver("K"); jam.keysAt = now(); jam.mel.push({ pc: midi % 12, t: now(), w: 1 });
+  audio(); takeOver("K"); jam.keysAt = now(); jam.mel.push({ pc: midi % 12, t: now(), w: 1 });
   keyTone(ctx.currentTime, midi, 0.9, 0.16); flashKey(midi);
 }
 function keyTone(t, midi, dur, gain) { tone(t, midiHz(midi), { dur, gain }); tone(t, midiHz(midi + 12), { type:"sine", dur: dur * 0.6, gain: gain * 0.25 }); }
 
 // ---------- 钢琴颈的反面：口袋吉他。左手按一格是一个和弦，右手扫 6 根短弦 ----------
 // 品丝按真吉他的位置排：离琴枕的距离是 648 × (1 − 2^(−n/12)) 毫米，琴枕在右端，第 8 品挨着左端的接口
-const pk = { flipped:false, shape:"C", voices:[null,null,null,null,null,null] };
+const pk = { shape:"C", voices:[null,null,null,null,null,null] };
 const PK_NUT = 608, PK_SCALE = 555 / (648 * (1 - Math.pow(2, -8 / 12)));
 const PK_FRET = [PK_NUT, ...[1,2,3,4,5,6,7,8].map(n => PK_NUT - PK_SCALE * 648 * (1 - Math.pow(2, -n / 12)))];   // 琴枕和第 1 到 8 品
 const PK_CHORDS = ["C", "G", "Am", "Em", "F", "D", "Dm", "E"];                     // 第 1 格到第 8 格各是哪个和弦
 const PK_Y = [27, 39, 51, 63, 75, 87], PK_X0 = 50, PK_X1 = 606;                    // 6 弦在上
 function buildPocket() {
-  const g = ui.gBack = el("g", { style:"display:none" }, svgK);
+  const g = el("g", {}, svgKB);
   el("rect", { x:44, y:17, width:570, height:92, rx:8, fill:"#E8DDD6", stroke:"#CFC6C1", "stroke-width":1 }, g);
   ui.pkCells = PK_CHORDS.map((c, i) => el("rect", { x:PK_FRET[i + 1], y:18, width:PK_FRET[i] - PK_FRET[i + 1], height:90, fill:"transparent" }, g));
   [3, 5, 7].forEach(n => el("circle", { cx:(PK_FRET[n - 1] + PK_FRET[n]) / 2, cy:57, r:4.5, fill:"#B9B2AE" }, g));
@@ -349,9 +355,9 @@ function buildPocket() {
   const hit = el("rect", { class:"hit", x:44, y:14, width:570, height:98 }, g);
   let dragging = false, lastY = 0, lastT = 0, swept = 0, cell = 0;
   const cellAt = x => { let c = 0; while (c < 7 && x < PK_FRET[c + 1]) c++; return c; };
-  hit.addEventListener("pointerdown", e => { const p = toSvg(svgK, e); dragging = true; hit.setPointerCapture(e.pointerId); lastY = p.y; lastT = performance.now(); swept = 0; cell = cellAt(p.x); });
+  hit.addEventListener("pointerdown", e => { const p = toSvg(svgKB, e); dragging = true; hit.setPointerCapture(e.pointerId); lastY = p.y; lastT = performance.now(); swept = 0; cell = cellAt(p.x); });
   hit.addEventListener("pointermove", e => {
-    if (!dragging) return; const p = toSvg(svgK, e), t = performance.now(); if (Math.abs(p.y - lastY) < 1) return;
+    if (!dragging) return; const p = toSvg(svgKB, e), t = performance.now(); if (Math.abs(p.y - lastY) < 1) return;
     const speed = Math.abs(p.y - lastY) / Math.max(1, t - lastT), lo = Math.min(lastY, p.y), hi = Math.max(lastY, p.y);
     const hitS = [0,1,2,3,4,5].filter(s => PK_Y[s] > lo && PK_Y[s] <= hi); if (p.y < lastY) hitS.reverse();
     hitS.forEach((s, i) => { pocketPluck(s, Math.min(1.4, 0.55 + speed * 1.6), i * 0.012); swept++; });
@@ -382,15 +388,22 @@ function pkvFrame(t) {
   if (any) requestAnimationFrame(pkvFrame); else pkvOn = false;
 }
 function renderKeys() {
-  ui.gKeys.style.display = pk.flipped ? "none" : ""; ui.gBack.style.display = pk.flipped ? "" : "none";
   ui.pkCells.forEach((r, i) => r.setAttribute("class", PK_CHORDS[i] === pk.shape ? "cellOn" : "")); ui.pkTxt.forEach((t, i) => t.setAttribute("class", "cellTxt" + (PK_CHORDS[i] === pk.shape ? " on" : "")));
-  $("flipTxt").textContent = pk.flipped ? "回到琴键那一面" : "反面是口袋吉他";
-  $("hintK").textContent = pk.flipped ? "点一格是按住一个和弦，在弦上划过去是扫弦。电脑键盘的 A 到 K 是这八格。" : "点琴键，或按电脑键盘的 A 到 J。";
 }
-function setFlip(on) {
-  if (on === pk.flipped || pk.turning) return; const piece = $("pKeys"); if (on && aiPlays("K")) takeOver("K");
-  pk.turning = true; piece.classList.add("turn"); setTimeout(() => { pk.flipped = on; pk.turning = false; renderKeys(); piece.classList.remove("turn"); }, 170);
+
+// ---------- 波纹鼓的反面：透明的背板，里面是扬声器、电池、电路板，下面的夹层装着细沙和珠子 ----------
+const DRUM_BACK_OUTLINE = "40,330 110,120 240,62 330,18 405,22 442,80 452,300 432,480 372,640 282,760 172,842 88,848 36,780 26,560";
+const SPEAKER = { x:285, y:222, r:88 };
+function buildDrumBack() {
+  ui.spk = el("circle", { cx:SPEAKER.x, cy:SPEAKER.y, r:SPEAKER.r, fill:"none", stroke:"#7DC8E8", "stroke-width":7, opacity:0, "pointer-events":"none" }, svgDB);
+  const hit = el("polygon", { class:"hit", points:DRUM_BACK_OUTLINE }, svgDB);
+  hit.addEventListener("pointerdown", shakeDrum);
 }
+function shakeDrum() {                                  // 摇一下：沙子先往一边撞，再撞回来
+  audio(); takeOver("D"); const t = ctx.currentTime; drumSound(t, "shake", 1); drumSound(t + 0.13, "shake", 0.7);
+  const p = $("pDrumBack"); p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
+}
+function speakerPulse(delay = 0) { setTimeout(() => { const c = ui.spk, t0 = performance.now(); const step = t => { const k = (t - t0) / 260; if (k >= 1) { c.setAttribute("opacity", 0); return; } c.setAttribute("opacity", 0.7 * (1 - k)); c.setAttribute("r", SPEAKER.r + 14 * k); requestAnimationFrame(step); }; requestAnimationFrame(step); }, delay); }
 function buildDrum() {
   const d = el("defs", {}, svgD), cp = el("clipPath", { id:"drumClip" }, d); el("polygon", { points:DRUM_OUTLINE }, cp);
   ui.gDrum = el("g", { "clip-path":"url(#drumClip)" }, svgD);
@@ -405,8 +418,8 @@ function ripple(x, y, byAI, delay = 0) {
     const step = t => { const k = (t - t0) / 420; if (k >= 1) return c.remove(); c.setAttribute("r", 8 + 70 * k); c.style.opacity = 0.8 * (1 - k); requestAnimationFrame(step); }; requestAnimationFrame(step);
   }, delay);
 }
-function hitDrum(zone, x, y) { audio(); takeOver("D"); drumSound(ctx.currentTime, DRUM_KINDS[zone], 1.4); ripple(x, y, false); }
-function aiDrum(t, kind) { drumSound(t, kind); const z = DRUM_KINDS.indexOf(kind); ripple(ZONE_XY[z][0], ZONE_XY[z][1], true, Math.max(0, (t - ctx.currentTime) * 1000)); }
+function hitDrum(zone, x, y) { audio(); takeOver("D"); drumSound(ctx.currentTime, DRUM_KINDS[zone], 1.4); ripple(x, y, false); speakerPulse(); }
+function aiDrum(t, kind) { drumSound(t, kind); const z = DRUM_KINDS.indexOf(kind); const late = Math.max(0, (t - ctx.currentTime) * 1000); ripple(ZONE_XY[z][0], ZONE_XY[z][1], true, late); speakerPulse(late); }
 
 // ================= 合奏：没人弹的那几件，AI 来弹 =================
 const jam = { on:false, beat:0, nextT:0, timer:null, keysAt:-1e9, voiceAt:-1e9, onsets:[], humanBeat:0, lastOnset:-1e9, aiShape:null, mel:[], bar:null, nextBar:null, genBusy:false, fallback:true, lastChord:"C", loopI:0 };
@@ -498,7 +511,6 @@ function schedule() {
 }
 const LINES = [["「我弹吉他，钢琴和鼓交给你。」", { G:false, K:true, D:true }], ["「我只弹钢琴，你用吉他和鼓配。」", { G:true, K:false, D:true }], ["「三件我们自己弹，你只管对齐。」", { G:false, K:false, D:false }]];
 function renderJam() {
-  if (pk.flipped && aiPlays("K")) setFlip(false);                      // AI 弹的是琴键那一面
   for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"]]) { const on = aiPlays(p); $(id).classList.toggle("ai", on); $(id).lastChild.textContent = on ? "AI 在弹" : "你来弹"; }
   ["G", "K", "D"].forEach((p, i) => ui.lamps[i].setAttribute("fill", aiPlays(p) ? "#FDDE03" : "#6b6b6b")); ui.lamps[3].setAttribute("fill", mic.on ? "#FF7FBF" : "#6b6b6b");
   document.querySelectorAll("#lines .line").forEach((b, i) => b.classList.toggle("on", jam.on && ["G", "K", "D"].every(p => aiOn[p] === LINES[i][1][p])));
@@ -597,25 +609,23 @@ function buildPanel() {
   $("capoDown").onclick = () => setCapo(state.capo - 1); $("capoUp").onclick = () => setCapo(state.capo + 1);
   $("lessonChords").onclick = () => teach.on && teach.id === "chords" ? teachStop() : teachStart("chords");
   $("lessonTwinkle").onclick = () => teach.on && teach.id === "twinkle" ? teachStop() : teachStart("twinkle");
-  $("mic").onclick = micOn; $("flip").onclick = () => setFlip(!pk.flipped);
+  $("mic").onclick = micOn;
   for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"]]) $(id).onclick = () => { const on = !aiPlays(p); aiOn[p] = on; if (!on && p === "G") jam.aiShape = null; if (on && !jam.on) { for (const q of ["G", "K", "D"]) if (q !== p) aiOn[q] = false; setJam(true); } render(); renderJam(); };
 }
-const POCKETROW = { KeyA:0, KeyS:1, KeyD:2, KeyF:3, KeyG:4, KeyH:5, KeyJ:6, KeyK:7 };
 const KEYROW = { KeyA:0, KeyW:1, KeyS:2, KeyE:3, KeyD:4, KeyF:5, KeyT:6, KeyG:7, KeyY:8, KeyH:9, KeyU:10, KeyJ:11 };
 const DRUMROW = { KeyZ:4, KeyX:3, KeyC:2, KeyV:1, KeyB:0 };
 addEventListener("keydown", e => {
   if (e.repeat || e.metaKey || e.ctrlKey) return;
   if (e.code === "Space") { e.preventDefault(); strum(!e.shiftKey); }
   else if (/^Digit[1-6]$/.test(e.code)) { const s = 6 - +e.code.slice(5); pluck(s); teachOnPluck(s); }      // 数字几就是几弦
-  else if (pk.flipped && e.code in POCKETROW) { pocketChord(PK_CHORDS[POCKETROW[e.code]]); pocketStrum(true, 0.9); }
   else if (e.code in KEYROW) playKey(KEY0 + 12 + KEYROW[e.code]);
   else if (e.code in DRUMROW) { const z = DRUMROW[e.code]; hitDrum(z, ZONE_XY[z][0], ZONE_XY[z][1]); }
 });
 function fit() { const k = Math.min(innerWidth / 1600, innerHeight / 900); $("stage").style.transform = `translate(-50%, -50%) scale(${k})`; }
 addEventListener("resize", fit);
 
-buildBody(); buildKeys(); buildPocket(); buildDrum(); buildPanel(); fit(); render(); renderKeys(); renderJam();
-window.__orbita = { pk, setFlip, pocketChord, pocketStrum, state, jam, aiOn, ai, teach, mic, pluck, strum, playKey, hitDrum, setChord, setCapo, setJam, teachStart, synthPluck, pitchOf, shownChord, currentChordName, audio, get ctx() { return ctx; } };
+buildBody(); buildKeys(); buildPocket(); buildDrum(); buildDrumBack(); buildPanel(); fit(); render(); renderKeys(); renderJam();
+window.__orbita = { pk, shakeDrum, pocketChord, pocketStrum, state, jam, aiOn, ai, teach, mic, pluck, strum, playKey, hitDrum, setChord, setCapo, setJam, teachStart, synthPluck, pitchOf, shownChord, currentChordName, audio, get ctx() { return ctx; } };
 </script>
 </body>
 </html>
