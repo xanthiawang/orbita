@@ -482,7 +482,7 @@ S("road", f'''<div class="b" style="justify-content:center">
 P5 = [("tested", "已经验证的", "发声和结构，怎么测的"), ("iter", "下一步的五版样机", "每一版只验证一件事"), ("need", "我们需要什么", "三样东西")]
 S("p5", f'''<div class="b" style="flex-direction:row;gap:30u">
   <div class="col" style="width:54%;gap:10u;justify-content:center">
-    <div class="box thin sky"><b>已经能用</b><p class="sm">网页演示。能弹、能拆开合奏，有 AI 键盘伴奏、两节课和话筒测音高。它现在是一个测试台，界面还没有按产品来做。</p></div>
+    <div class="box thin sky"><b>已经能用</b><p class="sm">网页演示。页面就是三件乐器，直接在弦、琴键和鼓面上弹。有 AI 伴奏、两节课和话筒测音高。</p></div>
     <div class="box thin"><b>设计好了</b><p class="sm">说话和点歌，AI 自动变调，三件各写一段，口袋吉他，透明的鼓和夹层，短颈后折。</p></div>
     <div class="box thin"><b>还没做</b><p class="sm">实物样机，用户访谈，成本核算，发布专辑的软件。</p></div>
   </div>
@@ -534,7 +534,7 @@ S("end", f'''<div style="position:absolute;inset:0;display:flex;flex-direction:c
   <p style="font-size:22u"><b>能拆给朋友一起弹的 AI 吉他。</b></p>
   <p style="font-size:13.5u">哼一句，它写成歌。拆开，你们一起弹。录下来，发成自己的专辑。</p>
   <a class="btn" id="demobtn" target="_blank" rel="noopener" href="demo/index.html">打开能弹的演示</a>
-  <p class="sm sub screenonly" id="demonote">现在点开是基础版。AI 键盘伴奏和话筒要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
+  <p class="sm sub screenonly" id="demonote">现在点开就能弹。AI 弹钢琴用的模型和话筒，要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
   <p class="sm sub printonly">网页版和能弹的演示在 xanthiawang.github.io/orbita</p>
 </div>''', bare=True)
 
@@ -580,12 +580,10 @@ function setSay(n) {
   for (const k of ["G", "K", "D"]) { const el = document.getElementById("w" + k), [cls, who] = SAY[n][k]; el.className = "box grow " + cls; el.querySelector("b").textContent = who; }
 }
 if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); b.className = "pill"; b.textContent = s.t; b.onclick = () => setSay(i); pick.appendChild(b); }); setSay(1); }
-// 演示按钮：从本机服务打开的页面用完整版；否则看演示服务在不在，不在就直接打开文件
-(async () => {
-  const btn = document.getElementById("demobtn"), note = document.getElementById("demonote"), full = "现在点开是完整版，AI 键盘伴奏和话筒都能用。";
-  if (!btn) return;
-  if (location.protocol.startsWith("http")) { note.textContent = full; return; }
-  try { await fetch("http://127.0.0.1:8765/index.html", { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(1500) }); btn.href = "http://127.0.0.1:8765/index.html"; note.textContent = full; } catch (e) {}
+// 演示按钮：从 http 或 https 打开的页面，演示里的 AI 模型和话筒都能用
+(() => {
+  const note = document.getElementById("demonote");
+  if (note && location.protocol.startsWith("http")) note.textContent = "现在点开是完整版，AI 伴奏和话筒都能用。";
 })();
 '''
 
@@ -617,7 +615,7 @@ if demo_src.exists():
     import shutil
     (root / "demo").mkdir(exist_ok=True)
     shutil.copy2(demo_src / "index.html", root / "demo" / "index.html")
-    for d in ("models", "vendor"):
+    for d in ("models", "vendor", "img"):
         shutil.copytree(demo_src / d, root / "demo" / d, dirs_exist_ok=True)
 
 # 自查：缺图，括号、冒号、破折号，讲过往的词
@@ -650,7 +648,7 @@ if "--pdf" in sys.argv:
     doc = fitz.open(tmp); fixed = 0
     for pg in doc:
         for l in pg.get_links():
-            if l["kind"] == fitz.LINK_LAUNCH or str(l.get("uri", "")).startswith("file:"):
+            if l["kind"] == fitz.LINK_LAUNCH or str(l.get("uri", "")).startswith(("file:", "http://127.0.0.1", "http://localhost")):
                 pg.delete_link(l); pg.insert_link({"kind": fitz.LINK_URI, "from": l["from"], "uri": LIVE + "demo/index.html"}); fixed += 1
     doc.set_metadata({"title": "ORBITA 路演稿", "author": "", "subject": "", "keywords": "", "creator": "", "producer": ""})
     doc.save(out, garbage=3, deflate=True); n = doc.page_count; doc.close()
