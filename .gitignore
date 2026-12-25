@@ -1,0 +1,27 @@
+# 只把网站要用的文件放进仓库，其余留在本机
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/img/
+!/demo/
+!/build/
+!/打开汇报.command
+/build/*
+!/build/deck.py
+!/build/deck_style.css
+!/build/deck_china.py
+!/build/deck_peers.py
+!/build/deck_sources.py
+# 页面没有用到的外部照片
+/img/real/1987_mir_guitars.jpg
+/img/real/1995_hadfield_reiter_mir.jpg
+/img/real/2003_lu_keyboard.jpg
+/img/real/2018_jam_session.jpg
+/img/real/2019_meir_piccolo.jpg
+/img/real/2020_meir_sax.jpg
+/img/market/automatar.jpg
+/img/market/everglow.jpg
+.DS_Store
+__pycache__/

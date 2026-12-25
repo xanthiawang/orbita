@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBITA 拨弦模型</title>
+<style>
+  :root { --bg:#d9cdd0; --panel:#f3efe7; --alu:#c9c4bc; --ink:#222; --mute:#77706c; --red:#d0312d; --gold:#c79a2b; --amber:#e7a23a; --line:#b9b2a8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:20px 20px 40px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { margin:0 0 16px; color:var(--mute); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:14px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 12px; cursor:pointer; }
+  button:hover { border-color:var(--ink); }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.primary { background:var(--red); color:#fff; border-color:var(--red); }
+  label { display:flex; align-items:center; gap:8px; color:var(--mute); }
+  input[type=range] { width:150px; accent-color:var(--red); }
+  .val { min-width:44px; color:var(--ink); font-variant-numeric:tabular-nums; }
+  #neck { display:grid; gap:0; user-select:none; margin-top:8px; overflow-x:auto; }
+  .nrow { display:flex; align-items:center; height:34px; }
+  .sname { width:56px; flex:none; color:var(--mute); font-size:13px; }
+  .open { width:38px; flex:none; height:26px; border-radius:8px; border:1px dashed var(--line); margin-right:6px; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--mute); cursor:pointer; }
+  .open.muted { color:var(--red); border-color:var(--red); }
+  .cell { flex:1 1 0; min-width:44px; height:34px; position:relative; border-right:3px solid var(--alu); cursor:pointer; background:linear-gradient(#0000 calc(50% - 1px), #7d848c calc(50% - 1px), #7d848c calc(50% + 1px), #0000 calc(50% + 1px)); }
+  .cell.seam { border-right-color:#8a8378; box-shadow:3px 0 0 var(--panel), 6px 0 0 #8a8378; z-index:1; }
+  .cell.gone { opacity:.22; pointer-events:none; }
+  .cell.hold::after { content:""; position:absolute; left:50%; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:var(--ink); }
+  .cell:hover { background-color:#0000000d; }
+  .fretno { display:flex; margin-left:100px; color:var(--mute); font-size:12px; }
+  .fretno span { flex:1 1 0; min-width:44px; text-align:center; }
+  #strum { margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 14px; touch-action:none; cursor:crosshair; }
+  .srow { height:30px; display:flex; align-items:center; gap:10px; pointer-events:none; }
+  .srow i { flex:1; height:2px; background:var(--gold); border-radius:2px; transition:transform .05s, height .05s; }
+  .srow.ring i { height:4px; }
+  .srow span { width:120px; font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  kbd { background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:0 6px; font:13px ui-monospace,Menlo,monospace; }
+  .hint { color:var(--mute); font-size:13px; margin:8px 0 0; }
+  table { border-collapse:collapse; font-size:13px; margin-top:8px; }
+  td,th { border:1px solid var(--line); padding:3px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:#fff; font-weight:600; }
+  .ok { color:#1d7a3a; } .bad { color:var(--red); }
+  .mods { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+  .mod { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .mod h3 { margin:0 0 4px; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .lamp { width:12px; height:12px; border-radius:50%; background:#d8d2c8; flex:none; }
+  .lamp.ai { background:var(--amber); box-shadow:0 0 0 4px #e7a23a33; }
+  .who { font-size:13px; color:var(--mute); margin:2px 0 8px; }
+  .who b { color:var(--ink); font-weight:600; }
+  .amber { color:#a86a0c; }
+  #keys { position:relative; height:74px; margin-top:8px; user-select:none; touch-action:none; }
+  #keys .w { position:absolute; top:0; height:74px; background:#fff; border:1px solid var(--line); border-radius:0 0 5px 5px; }
+  #keys .b { position:absolute; top:0; height:44px; background:var(--ink); border-radius:0 0 4px 4px; z-index:2; }
+  #keys .down { background:var(--amber); }
+  #pads { display:flex; gap:8px; margin-top:8px; }
+  #pads button { flex:1; padding:14px 0; }
+  .orbit { display:flex; align-items:center; gap:12px; margin-top:10px; }
+  #track { flex:1; height:10px; border-radius:6px; background:linear-gradient(90deg,#fff 0 var(--day),#3b3540 var(--day) 100%); border:1px solid var(--line); position:relative; }
+  #dot { position:absolute; top:-5px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--red); }
+  .cell.target::before, .open.target::before { content:""; position:absolute; left:50%; top:50%; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; border:3px solid var(--amber); box-shadow:0 0 0 4px #e7a23a33; }
+  .open { position:relative; }
+  .cell.hold.ai::after { background:var(--amber); }
+  select { font:inherit; border:1px solid var(--line); border-radius:10px; padding:6px 8px; background:#fff; }
+  #teachmsg { margin:8px 0 0; min-height:22px; }
+  .status { font-size:13px; color:var(--mute); margin:6px 0 0; }
+  @media (max-width:820px) { .mods { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ORBITA 拨弦模型</h1>
+  <p class="sub">左手在指板上按弦，右手在下面拨弦，声音由浏览器里的拨弦物理模型合成。弦本身不发声。</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="start" class="primary">打开声音</button>
+      <button id="detach">拆下延长颈</button>
+      <span id="mode" style="color:var(--mute)">延长颈接着：第 1 到 14 品</span>
+      <label style="margin-left:auto">变调夹 <input type="range" id="capo" min="0" max="9" value="0"><span class="val" id="capov"></span></label>
+    </div>
+    <div class="row" style="margin-top:10px" id="chords"></div>
+    <div id="neck"></div>
+    <div class="fretno" id="fretno"></div>
+    <p class="hint">拆下延长颈以后有 6 个品位。变调夹把 6 根弦一起升高，用同样的指法就能弹到更高的音；实物上打算用打碟盘来转。</p>
+    <p class="hint">点指板按住或松开一个品位。点「空」可以把这根弦闷掉。粗的双线是延长颈和短颈的接缝，也就是第 8 品。</p>
+  </div>
+
+  <div class="card">
+    <strong>拨弦区</strong>
+    <div id="strum"></div>
+    <p class="hint">在拨弦区按住鼠标划过去是扫弦，划得越快声音越大。键盘：<kbd>1</kbd> 到 <kbd>6</kbd> 拨 6 弦到 1 弦，<kbd>空格</kbd> 向下扫，<kbd>Shift</kbd> 加 <kbd>空格</kbd> 向上扫。</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <strong>教学</strong>
+      <select id="lesson"><option value="chords">和弦课：C、G、Am、Em</option><option value="twinkle">旋律课：小星星</option></select>
+      <button id="teach">开始上课</button>
+      <span id="teachprog" style="color:var(--mute)"></span>
+    </div>
+    <p id="teachmsg"></p>
+    <p class="hint">指板上的橙色圆圈是下一步要按的位置。和弦课：按好以后扫一次弦。旋律课：按好以后拨亮着的那根弦。连续错两次会放慢：和弦改成一根手指一根手指地亮，旋律先由机器弹一遍给你听。教学的判断是规则，不是 AI 模型。</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <strong>合奏机制</strong>
+      <button id="jam">开始合奏</button>
+      <button id="mic">打开话筒</button>
+      <span id="people" style="color:var(--mute)"></span>
+    </div>
+    <p class="hint">灯亮表示这个声部现在由机器演奏。接在琴上的键盘和鼓归机器，拆下来的归人。你弹键盘或者唱歌、超过 4 秒没碰弦时，机器会自己按和弦、自己扫弦；你一碰弦它就让开。</p>
+    <div class="mods">
+      <div class="mod">
+        <h3><span class="lamp" id="lampG"></span>弦</h3>
+        <div class="who" id="whoG"></div>
+        <div class="who" id="tempo"></div>
+        <div class="who" id="heard"></div>
+      </div>
+      <div class="mod">
+        <h3><span class="lamp" id="lampK"></span>键盘<button id="detachK" style="margin-left:auto"></button></h3>
+        <div class="who" id="whoK"></div>
+        <label id="distKwrap">离主体 <input type="range" id="distK" min="0" max="30" value="5"><span class="val" id="distKv"></span></label>
+        <div id="keys"></div>
+      </div>
+      <div class="mod">
+        <h3><span class="lamp" id="lampD"></span>波纹鼓<button id="detachD" style="margin-left:auto"></button></h3>
+        <div class="who" id="whoD"></div>
+        <label id="distDwrap">离主体 <input type="range" id="distD" min="0" max="30" value="5"><span class="val" id="distDv"></span></label>
+        <div id="pads"></div>
+      </div>
+    </div>
+    <div class="orbit">
+      <select id="orbmode"><option value="live">轨道：实时位置</option><option value="demo">轨道：演示加速</option></select>
+      <span style="min-width:190px" id="orbtxt"></span>
+      <div id="track"><div id="dot"></div></div>
+      <label id="speedwrap">加速 <input type="range" id="speed" min="1" max="4" value="2" style="width:80px"><span class="val" id="speedv"></span></label>
+    </div>
+    <p class="status" id="aistatus"></p>
+    <p class="hint">实时模式每 5 秒向 wheretheiss.at 取一次空间站的位置和「阳光下还是阴影里」。空间站绕一圈 92.9 分钟，地面轨迹平均 16.5 秒跨过一条经线，伴奏的速度按这个平均值定，一条经线分成 16 拍。每跨过一条经线响一声低音；实际间隔随纬度变，在赤道附近约 28 秒，飞到最北或最南时约 10 秒。进入地球阴影时伴奏变稀。演示加速模式不取实时数据，把一圈压缩成 24 条经线，方便很快听到进出阴影。键盘拆下后用 <kbd>A</kbd> 到 <kbd>K</kbd> 一排弹，鼓拆下后用 <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> 敲。</p>
+  </div>
+
+  <div class="card">
+    <strong>模型参数</strong>
+    <div class="row" style="margin-top:8px">
+      <label>转动速度 <input type="range" id="spin" min="0" max="100" value="35"><span class="val" id="spinv"></span></label>
+      <label>余音长度 <input type="range" id="decay" min="20" max="100" value="70"><span class="val" id="decayv"></span></label>
+      <label>拨弦力度 <input type="range" id="vel" min="10" max="100" value="70"><span class="val" id="velv"></span></label>
+    </div>
+    <p class="hint">「转动速度」对应第十五节的设想：模块转得越快，声音越亮。它调的是模型里每一圈滤掉多少高频。</p>
+  </div>
+
+  <div class="card">
+    <strong>音高自检</strong>
+    <div class="row" style="margin-top:8px"><button id="test">合成 6 根空弦和第 14 品，测量音高</button><span id="testmsg" style="color:var(--mute)"></span></div>
+    <div id="testout"></div>
+  </div>
+</main>
+
+<script>
+"use strict";
+// ---------- 乐理：标准调弦，6 弦到 1 弦 ----------
+const OPEN_MIDI = [40, 45, 50, 55, 59, 64];          // E2 A2 D3 G3 B3 E4
+const NOTE = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const FRETS = 14, SEAM = 8;                           // 延长颈 1 到 8 品，短颈 9 到 14 品，按组内 CAD 的长度换算
+const CHORDS = {                                      // 6 弦到 1 弦，-1 是不弹
+  C:[-1,3,2,0,1,0], G:[3,2,0,0,0,3], Am:[-1,0,2,2,1,0], Em:[0,2,2,0,0,0],
+  D:[-1,-1,0,2,3,2], F:[1,3,3,2,1,1], E:[0,2,2,1,0,0], A:[-1,0,2,2,2,0], Dm:[-1,-1,0,2,3,1]
+};
+const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+const noteName = m => NOTE[m % 12] + (Math.floor(m / 12) - 1);
+
+const state = { detached:false, capo:0, fret:[0,0,0,0,0,0], muted:[false,false,false,false,false,false] };
+// 物理品位 p 对应的音乐品位：拆下延长颈后，短颈的 9 到 14 品改当 1 到 6 品
+const musicalFret = p => state.detached ? p - SEAM : p;
+// 变调夹：6 根弦一起升高若干个半音，指法不变。雅马哈 EZ-EG 有同样的虚拟变调夹。
+const pitchOf = s => OPEN_MIDI[s] + state.capo + (state.fret[s] ? musicalFret(state.fret[s]) : 0);
+
+// ---------- 拨弦物理模型：Karplus-Strong，带分数延迟 ----------
+// 一小段噪声当作拨弦，在延迟线里循环；每圈过一次单极点低通，高频先衰减。
+// 音高 = 采样率 / 环路总延迟。低通自身有相位延迟，要从延迟线里扣掉。
+function synthPluck(sr, freq, { damping=0.35, sustain=0.996, velocity=0.7, seconds=3 } = {}) {
+  const n = Math.floor(sr * seconds), out = new Float32Array(n);
+  const w0 = 2 * Math.PI * freq / sr;                 // 环路里每个滤波器在这个频率上的相位延迟，单位是采样
+  const lpDelay = Math.atan2(damping * Math.sin(w0), 1 - damping * Math.cos(w0)) / w0;
+  const target = sr / freq - lpDelay, Di = Math.floor(target), fracT = target - Di;
+  // 分数延迟用两点插值 (1-a)·x[n-Di] + a·x[n-Di-1]。它的相位延迟不等于 a，高音区差得多，所以用二分法解出 a。
+  const pd = a => Math.atan2(a * Math.sin(w0), (1 - a) + a * Math.cos(w0)) / w0;
+  let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (pd(mid) < fracT) lo = mid; else hi = mid; }
+  const a = (lo + hi) / 2, size = Di + 4, buf = new Float32Array(size);
+  // 拨弦：噪声先过一次低通，拨得越重保留的高频越多
+  let lp = 0; const bright = 0.25 + 0.7 * velocity;
+  for (let i = 0; i <= Di; i++) { lp += bright * ((Math.random() * 2 - 1) - lp); buf[i] = lp * velocity; }
+  let w = (Di + 1) % size, last = 0;
+  for (let i = 0; i < n; i++) {
+    const s = (1 - a) * buf[(w - Di + size) % size] + a * buf[(w - Di - 1 + size) % size];
+    last = s * (1 - damping) + last * damping;        // 每圈的低通
+    buf[w] = last * sustain; w = (w + 1) % size; out[i] = s;
+  }
+  return out;
+}
+// 自相关法测基频，用来核对合成出来的音高
+function measureHz(x, sr, guess) {
+  // 归一化的自相关。余音衰减得快时，不归一化会把峰推向更短的周期，读数偏高。
+  const start = Math.floor(sr * 0.02), len = Math.floor(sr * 0.2);
+  const lo = Math.floor(sr / (guess * 1.12)), hi = Math.ceil(sr / (guess / 1.12));
+  let e0 = 0; for (let i = start; i < start + len; i++) e0 += x[i] * x[i];
+  let best = -Infinity, bl = lo; const r = [];
+  for (let lag = lo - 1; lag <= hi + 1; lag++) {
+    let acc = 0, e1 = 0; for (let i = start; i < start + len; i++) { acc += x[i] * x[i + lag]; e1 += x[i + lag] * x[i + lag]; }
+    r[lag] = acc / Math.sqrt(e0 * e1 + 1e-30); if (lag >= lo && lag <= hi && r[lag] > best) { best = r[lag]; bl = lag; }
+  }
+  const a = r[bl - 1], b = r[bl], c = r[bl + 1];
+  const shift = (a - c) / (2 * (a - 2 * b + c)) || 0;   // 抛物线插值到亚采样精度
+  return sr / (bl + shift);
+}
+
+// ---------- 发声 ----------
+let ctx = null; const voices = [null,null,null,null,null,null];
+const params = () => {
+  const spin = +spinEl.value / 100, dec = +decayEl.value / 100;
+  return { damping: 0.6 - 0.55 * spin, sustain: 0.985 + 0.0145 * dec, velocity: +velEl.value / 100 };
+};
+function damp(s, t = 0.06) {
+  const v = voices[s]; if (!v || !ctx) return;
+  v.gain.gain.cancelScheduledValues(ctx.currentTime);
+  v.gain.gain.setTargetAtTime(0, ctx.currentTime, t / 3);
+  v.src.stop(ctx.currentTime + t * 2); voices[s] = null;
+  rows[s].classList.remove("ring");
+}
+function pluck(s, velScale = 1, when = 0, machine = false) {
+  if (!ctx || state.muted[s]) return;
+  if (!machine) { touchGuitar(); noteOnset(); }
+  const p = params(); p.velocity = Math.min(1, p.velocity * velScale);
+  const midi = pitchOf(s), data = synthPluck(ctx.sampleRate, midiHz(midi), p);
+  const b = ctx.createBuffer(1, data.length, ctx.sampleRate); b.copyToChannel(data, 0);
+  const t = ctx.currentTime + when;
+  if (voices[s]) { const old = voices[s]; old.gain.gain.setTargetAtTime(0, t, 0.004); old.src.stop(t + 0.05); }
+  const src = ctx.createBufferSource(), gain = ctx.createGain();
+  src.buffer = b; gain.gain.value = 0.5; src.connect(gain).connect(ctx.destination); src.start(t);
+  const v = voices[s] = { src, gain };
+  src.onended = () => { if (voices[s] === v) { voices[s] = null; rows[s].classList.remove("ring"); } };
+  setTimeout(() => { rows[s].classList.add("ring"); labels[s].textContent = noteName(midi) + "  " + midiHz(midi).toFixed(1) + " Hz"; }, when * 1000);
+}
+function strum(down = true, velScale = 1) {
+  const order = down ? [0,1,2,3,4,5] : [5,4,3,2,1,0];
+  order.forEach((s, i) => pluck(s, velScale, i * 0.022));
+  teachOnStrum();
+}
+
+// ---------- 界面 ----------
+const $ = id => document.getElementById(id);
+const spinEl = $("spin"), decayEl = $("decay"), velEl = $("vel"), capoEl = $("capo");
+const neck = $("neck"), strumEl = $("strum"), rows = [], labels = [], cells = [], opens = [];
+const STR_NAMES = ["6 弦 E","5 弦 A","4 弦 D","3 弦 G","2 弦 B","1 弦 E"];
+
+function build() {
+  for (let s = 5; s >= 0; s--) {                       // 上面是 1 弦，和吉他谱一致
+    const r = document.createElement("div"); r.className = "nrow";
+    r.innerHTML = `<div class="sname">${STR_NAMES[s]}</div>`;
+    const o = document.createElement("div"); o.className = "open"; o.textContent = "空";
+    o.onclick = () => { state.muted[s] = !state.muted[s]; if (state.muted[s]) { state.fret[s] = 0; damp(s); } render(); };
+    r.appendChild(o); opens[s] = o; cells[s] = [];
+    for (let f = 1; f <= FRETS; f++) {
+      const c = document.createElement("div"); c.className = "cell" + (f === SEAM ? " seam" : "");
+      c.onclick = () => setFret(s, state.fret[s] === f ? 0 : f);
+      r.appendChild(c); cells[s][f] = c;
+    }
+    neck.appendChild(r);
+  }
+  for (let s = 5; s >= 0; s--) {
+    const r = document.createElement("div"); r.className = "srow";
+    r.innerHTML = `<span>${STR_NAMES[s]}</span><i></i><span></span>`;
+    strumEl.appendChild(r); rows[s] = r; labels[s] = r.lastChild;
+  }
+  for (const name in CHORDS) {
+    const b = document.createElement("button"); b.textContent = name; b.dataset.chord = name;
+    b.onclick = () => { touchGuitar(); setChord(name); }; $("chords").appendChild(b);
+  }
+  const clr = document.createElement("button"); clr.textContent = "全部松开"; clr.onclick = () => { touchGuitar(); setChord(null); }; $("chords").appendChild(clr);
+}
+function setFret(s, f) { touchGuitar(); if (state.fret[s] !== f) { state.fret[s] = f; state.muted[s] = false; damp(s); } render(); }
+function setChord(name) {
+  const shape = name ? CHORDS[name] : [0,0,0,0,0,0];
+  shape.forEach((m, s) => {
+    const muted = m < 0, phys = m > 0 ? (state.detached ? m + SEAM : m) : 0;
+    if (state.fret[s] !== phys || state.muted[s] !== muted) damp(s);
+    state.fret[s] = phys; state.muted[s] = muted;
+  });
+  document.querySelectorAll("#chords button").forEach(b => b.classList.toggle("on", b.dataset.chord === name));
+  render();
+}
+function render() {
+  const tg = teachTargets();
+  $("teachprog").textContent = teach.on ? `第 ${teach.i + 1} 步，共 ${LESSONS[teach.id].steps.length} 步${teach.slow ? " · 已放慢" : ""}` : "";
+  for (let s = 0; s < 6; s++) {
+    opens[s].classList.toggle("target", tg.some(([ts, tp]) => ts === s && tp === 0));
+    opens[s].classList.toggle("muted", state.muted[s]); opens[s].textContent = state.muted[s] ? "闷" : "空";
+    for (let f = 1; f <= FRETS; f++) {
+      cells[s][f].classList.toggle("hold", state.fret[s] === f);
+      cells[s][f].classList.toggle("ai", !!jam.aiChord);
+      cells[s][f].classList.toggle("target", tg.some(([ts, tp]) => ts === s && tp === f));
+      cells[s][f].classList.toggle("gone", state.detached && f <= SEAM);
+    }
+    if (!voices[s]) labels[s].textContent = state.muted[s] ? "不弹" : noteName(pitchOf(s));
+  }
+  $("fretno").innerHTML = Array.from({ length: FRETS }, (_, i) => {
+    const f = i + 1; return `<span>${state.detached ? (f > SEAM ? f - SEAM : "") : f}</span>`;
+  }).join("");
+  $("mode").textContent = state.detached ? "延长颈已拆下：短颈的六个品位改当第 1 到 6 品" : "延长颈接着：第 1 到 14 品";
+  $("detach").textContent = state.detached ? "接上延长颈" : "拆下延长颈";
+  $("detach").classList.toggle("on", state.detached);
+  $("capov").textContent = state.capo ? "第 " + state.capo + " 品" : "不用";
+  $("spinv").textContent = spinEl.value; $("decayv").textContent = decayEl.value; $("velv").textContent = velEl.value;
+}
+$("detach").onclick = () => {
+  state.detached = !state.detached;
+  for (let s = 0; s < 6; s++) { state.fret[s] = 0; damp(s); }
+  document.querySelectorAll("#chords button").forEach(b => b.classList.remove("on"));
+  render(); renderJam();
+};
+$("start").onclick = async () => {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  await ctx.resume(); $("start").textContent = "声音已打开"; $("start").classList.remove("primary");
+};
+[spinEl, decayEl, velEl].forEach(e => e.oninput = render);
+capoEl.oninput = () => { state.capo = +capoEl.value; for (let s = 0; s < 6; s++) damp(s); render(); };
+
+// 扫弦：按住划过哪一根就拨哪一根，速度决定力度
+let dragging = false, lastRow = -1, lastT = 0, lastY = 0;
+const rowAt = y => { const r = strumEl.getBoundingClientRect(); const k = Math.floor((y - r.top - 6) / 30); return k >= 0 && k < 6 ? 5 - k : -1; };
+let swept = new Set();
+strumEl.addEventListener("pointerdown", e => { dragging = true; strumEl.setPointerCapture(e.pointerId); lastRow = rowAt(e.clientY); lastT = performance.now(); lastY = e.clientY; swept = new Set(); if (lastRow >= 0) { pluck(lastRow); swept.add(lastRow); } });
+strumEl.addEventListener("pointermove", e => {
+  if (!dragging) return; const s = rowAt(e.clientY); if (s < 0 || s === lastRow) return;
+  const now = performance.now(), speed = Math.abs(e.clientY - lastY) / Math.max(1, now - lastT);   // 像素每毫秒
+  const step = s > lastRow ? 1 : -1;
+  for (let k = lastRow < 0 ? s : lastRow + step; k !== s + step; k += step) { pluck(k, Math.min(1.4, 0.5 + speed)); swept.add(k); }
+  lastRow = s; lastT = now; lastY = e.clientY;
+});
+["pointerup","pointercancel"].forEach(t => strumEl.addEventListener(t, () => { if (dragging) { if (swept.size >= 4) teachOnStrum(); else if (swept.size === 1) teachOnPluck([...swept][0]); } dragging = false; lastRow = -1; }));
+addEventListener("keydown", e => {
+  if (e.repeat) return;
+  if (e.code === "Space") { e.preventDefault(); strum(!e.shiftKey); }
+  else if (/^Digit[1-6]$/.test(e.code)) { const s = +e.code.slice(5) - 1; pluck(s); teachOnPluck(s); }
+});
+
+// 音高自检：离线合成，不需要打开声音
+$("test").onclick = () => {
+  const sr = ctx ? ctx.sampleRate : 48000, rowsOut = []; let worst = 0;
+  for (const dampK of [0.05, 0.3, 0.6]) for (let s = 0; s < 6; s++) for (const f of [0, 14]) {
+    const midi = OPEN_MIDI[s] + f, want = midiHz(midi);
+    const got = measureHz(synthPluck(sr, want, { damping: dampK, seconds: 0.6 }), sr, want);
+    const cents = 1200 * Math.log2(got / want); worst = Math.max(worst, Math.abs(cents));
+    rowsOut.push(`<tr><td>${dampK}</td><td>${STR_NAMES[s]}</td><td>${f}</td><td>${noteName(midi)}</td><td>${want.toFixed(2)}</td><td>${got.toFixed(2)}</td><td class="${Math.abs(cents) < 5 ? "ok" : "bad"}">${cents.toFixed(2)}</td></tr>`);
+  }
+  $("testmsg").textContent = `采样率 ${sr} Hz，最大偏差 ${worst.toFixed(2)} 音分。人耳一般分辨不出 5 音分以内的偏差。`;
+  $("testout").innerHTML = `<table><tr><th>低通系数</th><th>弦</th><th>品</th><th>音名</th><th>目标 Hz</th><th>测得 Hz</th><th>偏差 音分</th></tr>${rowsOut.join("")}</table>`;
+  window.__worstCents = worst;
+};
+
+// ================= 合奏机制 =================
+// 机器只读物理状态：模块接着还是拆下、离主体多远、转动、空间站飞到哪里，再加上人正在弹什么、唱什么。
+const ORBIT_MIN = 92.9, ECLIPSE_MIN = 35;                              // 周期和每圈约 35 分钟阴影，出处见文档第二十五节
+const EARTH_DEG_PER_SEC = 360 / (23.934 * 3600);
+const TRACK_DEG_PER_SEC = 360 / (ORBIT_MIN * 60) - EARTH_DEG_PER_SEC;  // 地面轨迹每秒走过的经度
+const SEC_PER_MERIDIAN = 1 / TRACK_DEG_PER_SEC;
+const BEATS_PER_MERIDIAN = 16, DAY_FRACTION = 1 - ECLIPSE_MIN / ORBIT_MIN, LAP = 24, IDLE = 4;
+const jam = { on:false, drumOff:false, beat:0, nextT:0, timer:null, lon:0, lastMer:null, night:false, mers:0,
+  guitarAt:-1e9, keysAt:-1e9, voiceAt:-1e9, onsets:[], humanBeat:0, lastOnset:-1e9,
+  aiChord:null, mel:[], bar:null, nextBar:null, genBusy:false, fallback:true, lastChord:"C" };
+const orbit = { ok:false, lon:null, lat:null, rate:0, t:0, vis:"", tried:false };
+const ai = { state:"off", rnn:null, msg:"" };
+const now = () => performance.now() / 1000;
+const distGain = d => 1 / ((1 + d) * (1 + d));
+function tone(t, hz, { type="triangle", dur=0.5, gain=0.12 } = {}) {
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = hz;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function drum(t, kind, gain = 1) {
+  if (kind === "kick") {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+    g.gain.setValueAtTime(0.5 * gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.25);
+  } else {
+    const len = kind === "snare" ? 0.16 : 0.04, b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = "highpass"; f.frequency.value = kind === "snare" ? 1200 : 6000; g.gain.value = (kind === "snare" ? 0.22 : 0.08) * gain;
+    src.buffer = b; src.connect(f).connect(g).connect(ctx.destination); src.start(t);
+  }
+}
+
+// ---------- 认和弦：用音级的权重去比 24 个大小三和弦 ----------
+const TRIADS = []; for (let r = 0; r < 12; r++) { TRIADS.push({ name: NOTE[r].replace("♯","#"), pcs:[r,(r+4)%12,(r+7)%12] }); TRIADS.push({ name: NOTE[r].replace("♯","#") + "m", pcs:[r,(r+3)%12,(r+7)%12] }); }
+function bestChord(weights, candidates, prev) {
+  let best = null, bs = -Infinity;
+  for (const c of candidates) { let sc = 0; for (let pc = 0; pc < 12; pc++) if (weights[pc]) sc += c.pcs.includes(pc) ? weights[pc] : -0.6 * weights[pc];
+    if (c.name === prev) sc += 0.25; if (sc > bs) { bs = sc; best = c; } }
+  return bs > 0 ? best : null;
+}
+const heldWeights = () => { const w = new Array(12).fill(0); for (let s = 0; s < 6; s++) if (!state.muted[s]) w[pitchOf(s) % 12] += 1; return w; };
+function melodyWeights() {
+  const t = now(), w = new Array(12).fill(0); jam.mel = jam.mel.filter(m => t - m.t < 8);
+  for (const m of jam.mel) w[m.pc] += m.w * Math.pow(0.5, (t - m.t) / 2); return w;
+}
+// 机器按得出来的和弦：9 个指法，按当前变调夹换算成实际的音
+const shapeCandidates = () => Object.keys(CHORDS).map(shape => {
+  const w = new Array(12).fill(0); CHORDS[shape].forEach((m, s) => { if (m >= 0) w[(OPEN_MIDI[s] + state.capo + m) % 12] += 1; });
+  const tri = bestChord(w, TRIADS, null); return { shape, name: tri.name, pcs: tri.pcs };
+});
+function currentChordName() {
+  const c = jam.aiChord ? null : bestChord(heldWeights(), TRIADS, jam.lastChord);
+  if (jam.aiChord) return jam.lastChord; if (c) jam.lastChord = c.name; return jam.lastChord;
+}
+
+// ---------- 跟人的速度：最近几次扫弦的间隔 ----------
+function noteOnset() {
+  const t = ctx.currentTime; if (t - jam.lastOnset < 0.2) return; jam.lastOnset = t; jam.onsets.push(t); if (jam.onsets.length > 5) jam.onsets.shift();
+  const iv = []; for (let i = 1; i < jam.onsets.length; i++) iv.push(jam.onsets[i] - jam.onsets[i - 1]);
+  const recent = iv.slice(-3); if (recent.length < 3) return;
+  const m = [...recent].sort((a, b) => a - b)[1];
+  if (m >= 0.3 && m <= 1.6 && recent.every(x => Math.abs(x - m) < 0.25 * m)) {
+    jam.humanBeat = m;
+    if (jam.on) { let k = 1; while (t + k * m < ctx.currentTime + 0.05) k++; jam.nextT = t + k * m; }   // 把下一拍对到人的拍点上
+  }
+}
+const orbitBeat = () => SEC_PER_MERIDIAN / BEATS_PER_MERIDIAN / ($("orbmode").value === "live" && orbit.ok ? 1 : +$("speed").value);
+const following = () => jam.humanBeat && ctx && ctx.currentTime - jam.lastOnset < 6;
+const beatSec = () => following() ? jam.humanBeat : orbitBeat();
+
+// ---------- 空间站实时位置 ----------
+async function pollOrbit() {
+  try { const r = await fetch("https://api.wheretheiss.at/v1/satellites/25544", { cache:"no-store" }); const j = await r.json();
+    const t = now();                                                    // 经度的变化率随纬度变，用相邻两次的实测值来外推
+    if (orbit.ok && t - orbit.t < 20) { let d = j.longitude - orbit.lon; if (d < -180) d += 360; if (d > 180) d -= 360; if (d > 0 && d < 3) orbit.rate = d / (t - orbit.t); }
+    orbit.lon = j.longitude; orbit.lat = j.latitude; orbit.t = t; orbit.vis = j.visibility; orbit.ok = true;
+  } catch (e) { orbit.ok = false; } orbit.tried = true; renderJam();
+}
+const liveLon = () => orbit.lon + (now() - orbit.t) * (orbit.rate || TRACK_DEG_PER_SEC);
+const bell = t => tone(t, 55, { type:"sine", dur:1.6, gain:0.22 });
+
+// ---------- 键盘声部的 AI 模型：Magenta 的 ImprovRNN，文件都在本地 ----------
+async function loadModel() {
+  if (ai.state !== "off") return;
+  if (!location.protocol.startsWith("http")) { ai.state = "none"; ai.msg = "这个页面是直接双击 index.html 打开的，浏览器不让读本地的模型文件。用「启动.command」打开才能加载。"; return renderJam(); }
+  ai.state = "loading"; renderJam();
+  try {
+    await new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "vendor/magentamusic.js"; s.onload = ok; s.onerror = () => bad(new Error("库文件没找到")); document.head.appendChild(s); });
+    ai.rnn = new mm.MusicRNN(new URL("models/chord_pitches_improv", location.href).href); await ai.rnn.initialize();
+    await genBar("C"); ai.state = "ready";
+  } catch (e) { ai.state = "none"; ai.msg = "模型没加载成功：" + e.message; }
+  renderJam();
+}
+async function genBar(chord) {
+  if (!ai.rnn || jam.genBusy) return; jam.genBusy = true;
+  try {
+    const root = Math.max(0, NOTE.map(n => n.replace("♯","#")).indexOf(chord.replace("m","")));
+    const last = jam.bar && jam.bar.notes.length ? jam.bar.notes[jam.bar.notes.length - 1].pitch : 60 + root;
+    const seed = { notes:[{ pitch:last, quantizedStartStep:0, quantizedEndStep:2 }], quantizationInfo:{ stepsPerQuarter:4 }, totalQuantizedSteps:2 };
+    const seq = await ai.rnn.continueSequence(seed, 16, jam.night ? 0.8 : 1.1, [chord]);
+    const off = seq.notes.length ? Math.min(2, seq.notes[0].quantizedStartStep) : 0;      // 模型返回的步数带着种子的 2 步，扣掉
+    jam.nextBar = { chord, notes: seq.notes.map(n => ({ pitch:n.pitch, a:n.quantizedStartStep - off, b:Math.min(16, n.quantizedEndStep - off) })).filter(n => n.a < 16) };
+  } catch (e) { ai.msg = "生成出错：" + e.message; } jam.genBusy = false;
+}
+
+// ---------- 谁在弹 ----------
+function who() {
+  const t = now(), other = t - jam.keysAt < IDLE || t - jam.voiceAt < IDLE;
+  return { keys: jam.on && !state.detached, drum: jam.on && !jam.drumOff, guitar: jam.on && other && t - jam.guitarAt > IDLE };
+}
+function touchGuitar() { jam.guitarAt = now(); if (jam.aiChord) { jam.aiChord = null; render(); } }
+function machineGuitar(t, b, bs, w) {
+  if (!w.guitar) { if (jam.aiChord) { jam.aiChord = null; render(); } return; }
+  if (b % 4 === 0) {
+    const pick = bestChord(melodyWeights(), shapeCandidates(), jam.lastChord);
+    if (pick && pick.shape !== jam.aiChord) { setChord(pick.shape); jam.aiChord = pick.shape; jam.lastChord = pick.name; render(); }
+  }
+  if (jam.aiChord && (b % 4 === 0 || b % 4 === 2)) { const d = Math.max(0, t - ctx.currentTime); [0,1,2,3,4,5].forEach((s, i) => pluck(s, 0.7, d + i * 0.022, true)); }
+}
+function schedule() {
+  const live = $("orbmode").value === "live" && orbit.ok;
+  if (live) { const lon = liveLon(), mer = Math.floor(lon); if (jam.lastMer !== null && mer !== jam.lastMer) { bell(ctx.currentTime + 0.02); jam.mers++; } jam.lastMer = mer; jam.lon = lon; jam.night = orbit.vis === "eclipsed"; }
+  while (jam.nextT < ctx.currentTime + 0.12) {
+    const t = jam.nextT, b = jam.beat, bs = beatSec(), w = who();
+    if (!live) { if (b % BEATS_PER_MERIDIAN === 0) { bell(t); if (b) jam.mers++; } jam.lon = b / BEATS_PER_MERIDIAN; jam.night = (jam.lon % LAP) / LAP > DAY_FRACTION; }
+    if (w.drum) { if (b % 4 === 0) drum(t, "kick"); if (b % 4 === 2 && !jam.night) drum(t, "snare"); if (!jam.night) drum(t + bs / 2, "hat"); }
+    machineGuitar(t, b, bs, w);
+    if (w.keys) {
+      const chord = currentChordName();
+      if (b % 4 === 0) {                                                // 每小节开头：有现成的一小节就用，没有就先用分解和弦顶着
+        jam.bar = jam.nextBar && jam.nextBar.chord === chord ? jam.nextBar : null; jam.nextBar = null; jam.fallback = !jam.bar;
+        if (jam.bar) for (const n of jam.bar.notes) if (!jam.night || n.a % 4 === 0) tone(t + n.a * bs / 4, midiHz(n.pitch), { dur: Math.max(0.18, (n.b - n.a) * bs / 4), gain: 0.07 });
+      }
+      if (b % 4 === 1 || !jam.nextBar) genBar(chord);                   // 提前生成下一小节
+      if (jam.fallback && (!jam.night || b % 2 === 0)) { const ps = heldPitches(); if (ps.length) tone(t, midiHz(ps[(b * 2) % ps.length] + 12), { dur: bs * 0.9, gain: 0.07 }); }
+    }
+    jam.beat++; jam.nextT += bs;
+  }
+  renderJam();
+}
+const heldPitches = () => [0,1,2,3,4,5].filter(s => !state.muted[s]).map(s => pitchOf(s));
+function renderJam() {
+  const w = who(), people = 1 + (state.detached ? 1 : 0) + (jam.drumOff ? 1 : 0);
+  const parts = [w.keys && "键盘", w.drum && "鼓", w.guitar && "弦"].filter(Boolean);
+  $("people").innerHTML = jam.on ? `${people} 个人 · 机器正在演奏：<b class="amber">${parts.length ? parts.join("、") : "没有声部，只对齐速度"}</b>` : "还没开始";
+  $("lampG").classList.toggle("ai", w.guitar); $("lampK").classList.toggle("ai", w.keys); $("lampD").classList.toggle("ai", w.drum);
+  $("whoG").innerHTML = w.guitar ? `<b class="amber">机器</b>在弹，和弦 ${jam.lastChord}` : `<b>人</b>在弹${jam.on ? "，和弦 " + currentChordName() : ""}`;
+  $("whoK").innerHTML = state.detached ? "已拆下，<b>同伴</b>在弹" : (jam.on ? "接在琴上，<b class='amber'>机器</b>在弹" : "接在琴上");
+  $("whoD").innerHTML = jam.drumOff ? "已拆下，<b>同伴</b>在敲" : (jam.on ? "接在琴上，<b class='amber'>机器</b>在敲" : "接在琴上");
+  $("detachK").textContent = state.detached ? "接上" : "拆下"; $("detachD").textContent = jam.drumOff ? "接上" : "拆下";
+  $("distKwrap").style.visibility = state.detached ? "visible" : "hidden"; $("distDwrap").style.visibility = jam.drumOff ? "visible" : "hidden";
+  $("keys").style.opacity = state.detached ? 1 : .25; $("keys").style.pointerEvents = state.detached ? "auto" : "none";
+  $("pads").style.opacity = jam.drumOff ? 1 : .25; $("pads").style.pointerEvents = jam.drumOff ? "auto" : "none";
+  $("distKv").textContent = (+$("distK").value / 10).toFixed(1) + " 米"; $("distDv").textContent = (+$("distD").value / 10).toFixed(1) + " 米";
+  const liveSel = $("orbmode").value === "live", live = liveSel && orbit.ok;
+  $("speedwrap").style.visibility = live ? "hidden" : "visible"; $("speedv").textContent = $("speed").value + " 倍";
+  if (ctx) $("tempo").textContent = following() ? `速度跟着你的扫弦，每分钟 ${Math.round(60 / jam.humanBeat)} 拍` : `速度跟着轨道，每分钟 ${Math.round(60 / orbitBeat())} 拍`;
+  const frac = live ? ((jam.lon % 360) + 360) % 360 / 360 : (jam.lon % LAP) / LAP;
+  $("track").style.setProperty("--day", (live ? 0 : DAY_FRACTION * 100) + "%"); $("track").style.background = live ? (jam.night ? "#3b3540" : "#fff") : "";
+  $("dot").style.left = frac * 100 + "%";
+  $("orbtxt").textContent = live ? `经度 ${jam.lon.toFixed(1)}° · ${jam.night ? "地球阴影里" : "阳光下"} · 已跨 ${jam.mers} 条经线`
+    : (liveSel && orbit.tried ? "连不上实时数据，改用模拟 · " : "") + `模拟 · ${jam.night ? "地球阴影里" : "阳光下"} · 已跨 ${jam.mers} 条经线`;
+  $("aistatus").textContent = "键盘伴奏：" + ({ off:"开始合奏后加载 AI 模型。", loading:"正在加载 AI 模型，先用分解和弦代替。", ready:"由 Magenta 的 ImprovRNN 模型按当前和弦生成，模型文件在本地。鼓是固定节奏型，机器弹弦是按规则选和弦。", none:"用分解和弦代替。" + ai.msg })[ai.state];
+}
+
+// ---------- 同伴的键盘和鼓 ----------
+const KEY0 = 48, WHITE = [0,2,4,5,7,9,11], BLACK = { 1:0, 3:1, 6:3, 8:4, 10:5 };
+function playKey(midi, el) {
+  if (!ctx || !state.detached) return; jam.keysAt = now(); jam.mel.push({ pc: midi % 12, t: now(), w: 1 });
+  tone(ctx.currentTime, midiHz(midi), { dur: 0.9, gain: 0.16 * distGain(+$("distK").value / 10) });
+  if (el) { el.classList.add("down"); setTimeout(() => el.classList.remove("down"), 140); }
+}
+function buildKeys() {
+  const k = $("keys"), ww = 100 / 14;
+  for (let o = 0; o < 2; o++) {
+    WHITE.forEach((semi, i) => { const e = document.createElement("div"); e.className = "w"; e.dataset.midi = KEY0 + o * 12 + semi; e.style.left = (o * 7 + i) * ww + "%"; e.style.width = ww + "%"; k.appendChild(e); });
+    for (const semi in BLACK) { const e = document.createElement("div"); e.className = "b"; e.dataset.midi = KEY0 + o * 12 + +semi; e.style.left = (o * 7 + BLACK[semi] + 0.68) * ww + "%"; e.style.width = ww * 0.64 + "%"; k.appendChild(e); }
+  }
+  k.addEventListener("pointerdown", e => { const m = e.target.dataset.midi; if (m) playKey(+m, e.target); });
+  [["kick","咚"],["snare","嚓"],["hat","嘀"]].forEach(([kind, label]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => hitPad(kind); $("pads").appendChild(b); });
+}
+function hitPad(kind) { if (!ctx || !jam.drumOff) return; drum(ctx.currentTime, kind, 1.4 * distGain(+$("distD").value / 10)); }
+
+// ---------- 话筒：听人唱的音高 ----------
+function detectPitch(buf, sr) {
+  const hi = Math.floor(sr / 80), lo = Math.floor(sr / 800), n = buf.length - hi; if (n < 256) return 0;
+  let e0 = 0; for (let i = 0; i < n; i++) e0 += buf[i] * buf[i]; if (Math.sqrt(e0 / n) < 0.015) return 0;
+  const r = new Float32Array(hi + 2); let rmax = 0;
+  for (let lag = lo; lag <= hi; lag++) { let acc = 0, e1 = 0; for (let i = 0; i < n; i++) { const y = buf[i + lag]; acc += buf[i] * y; e1 += y * y; } r[lag] = acc / Math.sqrt(e0 * e1 + 1e-12); if (r[lag] > rmax) rmax = r[lag]; }
+  if (rmax < 0.8) return 0;
+  for (let lag = lo + 1; lag < hi; lag++) if (r[lag] > 0.9 * rmax && r[lag] >= r[lag - 1] && r[lag] >= r[lag + 1]) {   // 取最短的周期，避免认成低八度
+    const a = r[lag - 1], b = r[lag], c = r[lag + 1], sh = (a - c) / (2 * (a - 2 * b + c)) || 0; return sr / (lag + sh);
+  }
+  return 0;
+}
+const mic = { on:false, an:null, buf:null, last:0, timer:null };
+$("mic").onclick = async () => {
+  if (mic.on) return;
+  try {
+    if (!ctx) await $("start").onclick();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
+    mic.an = ctx.createAnalyser(); mic.an.fftSize = 2048; ctx.createMediaStreamSource(stream).connect(mic.an); mic.buf = new Float32Array(2048);
+    mic.on = true; $("mic").textContent = "话筒已打开"; $("mic").classList.add("on");
+    mic.timer = setInterval(() => {
+      mic.an.getFloatTimeDomainData(mic.buf); const hz = detectPitch(mic.buf, ctx.sampleRate); if (!hz) { mic.last = 0; return; }
+      const midi = Math.round(69 + 12 * Math.log2(hz / 440));
+      if (midi === mic.last) { jam.voiceAt = now(); jam.mel.push({ pc: midi % 12, t: now(), w: 0.5 }); $("heard").textContent = "听到你唱：" + noteName(midi); }
+      mic.last = midi;
+    }, 70);
+  } catch (e) { $("heard").textContent = "话筒打不开：" + e.message; }
+};
+
+// ================= 教学 =================
+const LESSONS = {
+  chords: { steps: ["C","G","Am","Em","C","G","Am","Em"].map(n => ({ chord:n })) },
+  twinkle: { steps: [[1,3],[1,3],[3,0],[3,0],[3,2],[3,2],[3,0],[2,3],[2,3],[2,2],[2,2],[2,0],[2,0],[1,3]].map(([s,f]) => ({ string:s, fret:f })) }   // 小星星，低八度
+};
+const teach = { on:false, id:"chords", i:0, miss:0, slow:false, clean:0 };
+const strLabel = s => STR_NAMES[s].split(" ").slice(0, 2).join(" ");
+const phys = f => f > 0 ? (state.detached ? f + SEAM : f) : 0;
+const curStep = () => teach.on ? LESSONS[teach.id].steps[teach.i] : null;
+function fingersOf(step) { return CHORDS[step.chord].map((m, s) => ({ s, m })).filter(x => x.m > 0); }
+function teachTargets() {                       // 现在要亮哪些位置，返回 [弦, 物理品位]
+  const st = curStep(); if (!st) return [];
+  if (st.chord) { const f = fingersOf(st).map(x => [x.s, phys(x.m)]); return teach.slow ? f.filter(([s, p]) => state.fret[s] !== p).slice(0, 1) : f; }
+  return [[st.string, phys(st.fret)]];
+}
+function teachStart() {
+  teach.id = $("lesson").value; teach.on = true; teach.i = 0; teach.miss = 0; teach.slow = false; teach.clean = 0; teachEnter();
+}
+function teachEnter() {
+  const st = curStep(); for (let s = 0; s < 6; s++) { state.fret[s] = 0; state.muted[s] = st && st.chord ? CHORDS[st.chord][s] < 0 : false; damp(s); }
+  document.querySelectorAll("#chords button").forEach(b => b.classList.remove("on"));
+  teachSay(st.chord ? `按出 ${st.chord} 和弦，然后扫一次弦。` : (st.fret ? `按住亮着的位置，拨 ${strLabel(st.string)}。` : `不用按，拨 ${strLabel(st.string)}的空弦。`));
+  if (teach.slow && !st.chord && ctx) pluckMidi(OPEN_MIDI[st.string] + state.capo + st.fret);     // 放慢后先弹一遍给人听
+  render();
+}
+function teachSay(t, cls = "") { $("teachmsg").textContent = t; $("teachmsg").className = cls; }
+function teachGood() {
+  teach.clean = teach.miss ? 0 : teach.clean + 1; if (teach.clean >= 2) teach.slow = false;     // 连着两步一次按对，恢复正常
+  teach.miss = 0; teach.i++;
+  if (teach.i >= LESSONS[teach.id].steps.length) { teach.on = false; $("teach").textContent = "开始上课"; teachSay("这一课弹完了。点「开始合奏」，机器会跟着你弹。", "ok"); render(); return; }
+  teachEnter();
+}
+function teachBad(why) { teach.miss++; if (teach.miss >= 2 && !teach.slow) { teach.slow = true; teachSay(why + "连续错了两次，放慢：" + (curStep().chord ? "一根手指一根手指地按。" : "先听机器弹一遍。"), "bad"); if (!curStep().chord && ctx) { const st = curStep(); pluckMidi(OPEN_MIDI[st.string] + state.capo + st.fret); } } else teachSay(why, "bad"); render(); }
+function teachOnStrum() {
+  const st = curStep(); if (!st || !st.chord) return;
+  const wrong = CHORDS[st.chord].map((m, s) => m >= 0 && state.fret[s] !== phys(m) ? s : -1).filter(s => s >= 0);
+  wrong.length ? teachBad(`${wrong.map(strLabel).join("、")}还没按对。`) : teachGood();
+}
+function teachOnPluck(s) {
+  const st = curStep(); if (!st || st.chord) return;
+  if (s !== st.string) return teachBad(`拨错弦了，要拨 ${strLabel(st.string)}。`);
+  state.fret[s] === phys(st.fret) ? teachGood() : teachBad(st.fret ? "品位没按对，看橙色圆圈。" : "这个音是空弦，松开手指。");
+}
+function pluckMidi(midi) { const d = synthPluck(ctx.sampleRate, midiHz(midi), params()); const b = ctx.createBuffer(1, d.length, ctx.sampleRate); b.copyToChannel(d, 0); const src = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.4; src.buffer = b; src.connect(g).connect(ctx.destination); src.start(); }
+$("teach").onclick = async () => { if (!ctx) await $("start").onclick(); if (teach.on) { teach.on = false; $("teach").textContent = "开始上课"; teachSay(""); render(); } else { $("teach").textContent = "结束上课"; teachStart(); } };
+
+// ---------- 按钮 ----------
+$("jam").onclick = async () => {
+  if (!ctx) await $("start").onclick();
+  jam.on = !jam.on; $("jam").textContent = jam.on ? "停止合奏" : "开始合奏"; $("jam").classList.toggle("on", jam.on);
+  if (jam.on) { jam.nextT = ctx.currentTime + 0.1; jam.beat = 0; jam.mers = 0; jam.lastMer = null; jam.timer = setInterval(schedule, 25); loadModel(); if (!orbit.tried) pollOrbit(); if (!jam.poll) jam.poll = setInterval(() => { if (jam.on && $("orbmode").value === "live") pollOrbit(); }, 5000); }
+  else clearInterval(jam.timer);
+  renderJam();
+};
+$("detachK").onclick = () => $("detach").click();
+$("detachD").onclick = () => { jam.drumOff = !jam.drumOff; renderJam(); };
+["distK","distD","speed","orbmode"].forEach(id => $(id).oninput = () => { if (id === "orbmode" && $("orbmode").value === "live") pollOrbit(); renderJam(); });
+const KEYROW = { KeyA:0, KeyW:1, KeyS:2, KeyE:3, KeyD:4, KeyF:5, KeyT:6, KeyG:7, KeyY:8, KeyH:9, KeyU:10, KeyJ:11, KeyK:12 };
+addEventListener("keydown", e => {
+  if (e.repeat) return;
+  if (e.code in KEYROW) { const m = KEY0 + 12 + KEYROW[e.code]; playKey(m, document.querySelector(`#keys [data-midi="${m}"]`)); }
+  else if (e.code === "KeyZ") hitPad("kick"); else if (e.code === "KeyX") hitPad("snare"); else if (e.code === "KeyC") hitPad("hat");
+});
+
+build(); buildKeys(); render(); renderJam();
+window.__orbita = { synthPluck, measureHz, midiHz, pitchOf, state, setChord, CHORDS, OPEN_MIDI, jam, who, SEC_PER_MERIDIAN, distGain, detectPitch, bestChord, TRIADS, shapeCandidates, heldWeights, melodyWeights, teach, LESSONS, orbit, ai, pluck, strum, teachOnPluck, playKey, currentChordName, noteOnset, DAY_FRACTION };
+</script>
+</body>
+</html>
