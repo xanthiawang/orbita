@@ -546,16 +546,16 @@ MT = [("传感", "两组钢弦的触摸和压电，36 个品位触点，磁编�
       ("电池", "3 块 1000 毫安时，充电口", "1 块 1000 毫安时", "1 块 1000 毫安时"),
       ("连接", "三组四触点接口，接缝的插槽和弹簧销，铰链", "四触点接口，弹簧销", "四触点接口，磁铁")]
 mt = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{c}</span>' + "".join(f'<div class="box thin" style="padding:5u 10u;font-size:11.5u;line-height:1.35;display:flex;align-items:center">{x}</div>' for x in (a, b, d)) for c, a, b, d in MT)
-BG5 = [("功能样机", "0.4", "全部电子件，打印的壳"), ("外观样机", "2.1", "铝件、塑料件和硅胶鼓面"), ("十台小批量", "9.7", "每台不到 1 万元"), ("备用", "1.2", "前三项的一成")]
-bg5 = "".join(f'<div class="box thin col" style="flex:1;min-width:0;gap:0;padding:6u 11u 7u"><b style="font-size:12.5u">{a}</b><div class="big" style="font-size:23u;white-space:nowrap">{n}<span style="font-size:12u"> 万元</span></div><span class="xs sub">{d}</span></div>' for a, n, d in BG5) + '<div class="box sky thin col" style="flex:1;min-width:0;gap:0;padding:6u 11u 7u"><b style="font-size:12.5u">合计</b><div class="big" style="font-size:23u;white-space:nowrap;color:#000">13.4<span style="font-size:12u"> 万元</span></div><span class="xs">10.4 到 16.4 万元之间</span></div>'
+BG = [("功能样机", ("2227", "电子件 1977，打印的壳 250"), ("848", "电子件 598，打印的壳 250"), ("555", "电子件 305，打印的壳 250")),
+      ("外观样机", ("15600", "铝件 7 件，塑料件 5 件"), ("3100", "铝件 2 件，塑料件 3 件"), ("2170", "塑料件 3 件，硅胶鼓面 1 件"))]
+bg = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{c}</span>' + "".join(f'<div class="box thin" style="padding:4u 10u;display:flex;align-items:baseline;gap:9u"><span class="big" style="font-size:19u;white-space:nowrap">{n}<span style="font-size:11u"> 元</span></span><span class="xs sub">{d}</span></div>' for n, d in x) for c, *x in BG)
 S("bom", f"""<div class="b" style="justify-content:center">
-  <p class="main">三件的配置相同，{hl("全部做出来的预算是 13.4 万元")}。</p>
-  <div style="display:grid;grid-template-columns:64u 1.25fr 1fr 1fr;gap:5u 8u;margin-top:8u;align-items:stretch">
+  <p class="main">三件各做一件，{hl("功能样机共约 3600 元，外观样机共约 2.1 万元")}。</p>
+  <div style="display:grid;grid-template-columns:78u 1.25fr 1fr 1fr;gap:5u 8u;margin-top:8u;align-items:stretch">
     <span></span><b style="font-size:13.5u">主体</b><b style="font-size:13.5u">钢琴颈</b><b style="font-size:13.5u">波纹鼓</b>{mt}
+    <b style="grid-column:1/-1;font-size:13.5u;margin-top:9u">制作预算，每一件各做一个</b>{bg}
   </div>
-  <p style="font-size:13.5u;font-weight:700;margin-top:12u">制作预算</p>
-  <div class="row" style="margin-top:5u;gap:7u;align-items:stretch">{bg5}</div>
-  <p class="cap" style="margin-top:8u">电子件按 12 月 26 日的在售价，外壳按手板厂 2026 年的公开价目，还没有询价。不含人工和开模。</p>
+  <p class="cap" style="margin-top:9u">电子件按 12 月 26 日的在售价，外壳按手板厂 2026 年公开价目的中间值，还没有询价。不含人工。</p>
 </div>""", part=5, sub="图纸、物料和预算")
 
 SM = [("seam", "接缝", "琴头挂 2 千克，下沉 0.36 毫米，应力 12 兆帕"), ("latency", "延迟", "拨弦 5.2 毫秒，按键 5.6 毫秒"), ("touch", "读错弦", "慢弹 0，快弹 3.1%"), ("fret", "品位", "1350 种按法，读错 0")]
@@ -576,7 +576,7 @@ fl = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center
 TS = [("网页演示", "sky", "没人教，会不会玩", "5 人里 4 人自己做完三件事"), ("网页演示", "sky", "教得会吗", "5 人里 4 人按对 3 个和弦"), ("外观样机", "", "琴键做多宽", "窄键的错不到宽键的两倍"), ("外观样机", "", "接缝牢不牢", "挂 2 千克，拆合 200 次不松"),
       ("功能样机", "", "碰弦多久出声", "10 毫秒以内"), ("功能样机", "", "会不会读错弦", "读错不到 2%"), ("合成的样机", "", "朋友会不会拆开一起弹", "5 组里 3 组有人自己递给别人")]
 ts = "".join(f'<div class="box thin col" style="flex:1;min-width:0;gap:4u;padding:8u 9u"><span class="tagb" style="align-self:flex-start;font-size:9.5u;padding:0 7u;{"background:#B6E1F8" if c else ""}">{g}</span><b style="font-size:12.5u;line-height:1.3">{q}</b><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for g, c, q, r in TS)
-ND = [("13.4 万元做样机", "外观和功能各一套，再做十台小批量"), ("二十位试用的人", "十位会乐器，十位买过无弦吉他"), ("航天方向的引荐", "航天展、文昌的民宿、航天 IP 的授权方")]
+ND = [("2.5 万元做样机", "功能样机和外观样机各一套"), ("二十位试用的人", "十位会乐器，十位买过无弦吉他"), ("航天方向的引荐", "航天展、文昌的民宿、航天 IP 的授权方")]
 nd = "".join(f'<div class="box sky thin col" style="flex:1;min-width:0;gap:1u;padding:7u 12u"><b style="font-size:13.5u">{a}</b><span class="sm">{b}</span></div>' for a, b in ND)
 S("flow", f"""<div class="b" style="justify-content:center">
   <p class="main">三条线同时做，过七项测试，{hl("还需要三样东西")}。</p>
