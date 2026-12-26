@@ -94,4 +94,14 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('Wang 和 Ren 2009 手指触摸的接触面', 'https://dl.acm.org/doi/10.1145/1518701.1518864'),
  ('立创商城，电子件的单价', 'https://www.szlcsc.com/'),
  ('中制手板，2026 年 1 月的收费标准', 'https://zhongzhirp.com/list_79/608.html'),
- ('幸狐 Core3506 核心板的规格', 'https://www.luckfox.cn/Core3506')]
+ ('幸狐 Core3506 核心板的规格', 'https://www.luckfox.cn/Core3506'),
+ ('恩雅 Cyber-G Pocket 的规格', 'https://www.enya-music.com/products/cyber-g-pocket'),
+ ('LiberLive C1 的规格', 'https://liberlive.com/products/liberlive-c1-stringless-smart-guitar'),
+ ('TemPolor Melo-D 的规格', 'https://tempolorguitar.com/products/melo-d'),
+ ('Artiphon Chorda 的规格', 'https://www.zzounds.com/item--ARHCHORDA'),
+ ('Kånken 书包的尺寸', 'https://scandinavianoutdoor.com/fjallraven/gear/backpacks-and-bags/backpacks/kanken/'),
+ ('磁流体的来历', 'https://en.wikipedia.org/wiki/Ferrofluid'),
+ ('Space.com 记升空时的失重玩偶', 'https://www.space.com/spacex-crew-dragon-tremor-dinosaur-doll.html'),
+ ('载人龙飞船返回时的过载', 'https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2'),
+ ('NASA 空间站日报 抬高轨道', 'https://www.nasa.gov/blogs/stationreport/2022/01/12/iss-daily-summary-report-1-12-2022'),
+ ('Omnichord 的滑动面', 'https://www.omnichord-heaven.com/downloads/manuals/OM-108_Owners_Guide.html')]
