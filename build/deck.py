@@ -1,11 +1,11 @@
 # 生成 ORBITA 的路演稿页面。版式按 Zixin 的幻灯片风格。
-# 顺序：总，1 场景，2 产品，3 太空，4 商业，5 计划，总。每一部分先总览再分述。
+# 顺序：总，1 场景，2 产品，3 太空，4 商业，5 制作，总。每一部分先总览再分述。
 # 用法：python3 build/deck.py        单页检查：index.html?only=页名
 import re, pathlib, importlib.util
 
 here = pathlib.Path(__file__).parent
 root = here.parent
-PARTS = ["场景", "产品", "太空", "商业", "计划"]
+PARTS = ["场景", "产品", "太空", "商业", "制作"]
 LOGO = '<svg class="logo" viewBox="0 0 36 36" aria-label="ORBITA"><ellipse cx="18" cy="18" rx="15" ry="7.2" fill="none" stroke="#000" stroke-width="2.2" transform="rotate(-28 18 18)"/><circle cx="18" cy="18" r="5.2" fill="#000"/><circle cx="29.6" cy="11.4" r="2.9" fill="#7DC8E8" stroke="#000" stroke-width="1.2"/></svg>'
 CN = "零一二三四五六七八九十"
 
@@ -73,7 +73,7 @@ S("one", f'''<div class="one" style="top:112u;font-size:32u"><b>ORBITA</b> 是�
 <p class="oneb" style="top:392u">地面卖琴和航天合作同时推进。合作谈成，就是这把琴的宣传 IP。</p>''', lab="一句话")
 
 MAP = [("p1", "1 场景", "谁在什么时候需要它", "朋友聚在一起，一个人会弹，其他人只能听。"), ("p2", "2 产品", "它是什么，怎么玩", "三件乐器，加一个会伴奏、会教、会写歌的 AI。"),
-       ("p3", "3 太空", "它从哪来", "上过太空的乐器，和它在轨道上的用法。"), ("p4", "4 商业", "怎么卖，怎么推", "地面卖琴，航天合作同时推进。"), ("p5", "5 计划", "做到哪，下一步", "演示能弹，下一步是能拆的样机。")]
+       ("p3", "3 太空", "它从哪来", "上过太空的乐器，和它在轨道上的用法。"), ("p4", "4 商业", "怎么卖，怎么推", "地面卖琴，航天合作同时推进。"), ("p5", "5 制作", "怎么做出来，怎么测", "外观和功能分开做，再合成一台。")]
 mp = '<span class="ar">→</span>'.join(f'<a class="box grow col {"sky" if i == 3 else ""}" href="#{a}" style="gap:5u;text-decoration:none"><span class="tagb" style="align-self:flex-start">{b}</span><b style="font-size:15u">{c}</b><p class="sm">{d}</p></a>' for i, (a, b, c, d) in enumerate(MAP))
 S("map", f'''<div class="b" style="justify-content:center">
   <p class="mainc">全稿五个部分，一环接一环。</p>
@@ -478,8 +478,8 @@ S("road", f'''<div class="b" style="justify-content:center">
   <p class="cap" style="margin-top:14u">反过来，卖出去的琴和用户是谈下一步合作的底气。航天这三步都还没有接触过，价格都不公开。</p>
 </div>''', part=4, sub="怎么推")
 
-# ================================================================ 5 计划
-P5 = [("tested", "已经验证的", "发声和结构，怎么测的"), ("iter", "下一步的五版样机", "每一版只验证一件事"), ("need", "我们需要什么", "三样东西")]
+# ================================================================ 5 制作
+P5 = [("tested", "已经验证的", "发声和结构，怎么测的"), ("make", "制作方案", "外观和功能分开做，再合成一台"), ("test", "测试方案", "七个测试，都用手边的东西"), ("iter", "先后和需要的东西", "五版样机，三样东西")]
 S("p5", f'''<div class="b" style="flex-direction:row;gap:30u">
   <div class="col" style="width:54%;gap:10u;justify-content:center">
     <div class="box thin sky"><b>已经能用</b><p class="sm">网页演示。页面就是三件乐器，直接在弦、琴键和鼓面上弹。有 AI 伴奏、两节课和话筒测音高。</p></div>
@@ -487,8 +487,8 @@ S("p5", f'''<div class="b" style="flex-direction:row;gap:30u">
     <div class="box thin"><b>还没做</b><p class="sm">实物样机，用户访谈，成本核算，发布专辑的软件。</p></div>
   </div>
   <div class="col grow" style="justify-content:center;gap:12u">
-    <p class="main" style="font-size:21u">演示已经能弹，{hl("下一步是能拆的样机")}。</p>
-    <p class="sm sub">这一部分讲三件事</p>{idx(P5)}
+    <p class="main" style="font-size:21u">演示已经能弹，{hl("下一步把它做成实物")}。</p>
+    <p class="sm sub">这一部分讲四件事</p>{idx(P5)}
   </div>
 </div>''', part=5, sub="总览")
 
@@ -505,20 +505,83 @@ S("tested", f'''<div class="b" style="flex-direction:row;gap:26u">
   <div class="col grow" style="gap:6u;justify-content:center"><img class="fig" src="img/strings.png" alt="弦版沿琴长方向的布局，按 CAD 尺寸绘制" style="height:auto"><p class="cap">这张图按 CAD 的尺寸和比例绘制。</p></div>
 </div>''', part=5, sub="已经验证的")
 
+MK = [("第 1 版", "外观样机", "不通电", "img/cut/s_stand.webp", "3D 打印加激光切割，喷漆。尺寸和 CAD 一样。", "大小合不合手，拆和装顺不顺。"),
+      ("第 2 版", "功能样机", "不好看", "img/demo_page.jpg", "电路铺在一块平板上，用线连到电脑，电脑上的网页发声。", "弹起来跟不跟手，会不会漏和误触。")]
+mk = "".join(f'<div class="box thin row" style="gap:12u;align-items:center;flex:1;min-height:0"><img src="{im}" alt="{b}" style="width:96u;height:100%;object-fit:contain;flex:none"><div class="col" style="gap:4u"><div class="row" style="gap:7u;align-items:center"><span class="tagb">{a}</span>{st(c)}</div><b style="font-size:16u">{b}</b><p class="sm"><b>怎么做</b> {d}</p><p class="sm"><b>回答什么</b> {e}</p></div></div>' for a, b, c, im, d, e in MK)
+S("make", f"""<div class="b" style="justify-content:center">
+  <p class="main">外观和功能{hl("分开做")}，最后合成一台。</p>
+  <div class="row" style="margin-top:16u;align-items:stretch;gap:10u;height:300u">
+    <div class="col" style="width:52%;gap:10u">{mk}</div>
+    <span class="ar">→</span>
+    <div class="box sky col grow" style="gap:5u"><div class="row" style="gap:7u;align-items:center"><span class="tagb">第 3 版</span>{st("能拆的三件套", "done")}</div><b style="font-size:16u">集成样机</b>
+      <div class="grow" style="min-height:0;display:flex;align-items:center;justify-content:center"><img src="img/cut/s_flat.webp" alt="三件摆开" style="max-width:100%;max-height:100%;object-fit:contain"></div>
+      <p class="sm"><b>怎么做</b> 前两版都过关以后，把电路装进外壳。</p><p class="sm"><b>回答什么</b> 朋友会不会自己拆开一起弹。</p></div>
+  </div>
+  <p class="cap" style="margin-top:14u">分开做的好处是互不耽误。外壳要返工时电路照常调，电路出问题时外壳照常打磨。</p>
+</div>""", part=5, sub="制作方案")
+
+CH = ["手指碰弦、键、鼓", "传感零件", "主控板", "一根 USB 线", "电脑上的网页", "出声"]
+ch = '<span class="ar">→</span>'.join(f'<span class="pill s2 {"sky" if i == 4 else ""}" style="white-space:nowrap">{c}</span>' for i, c in enumerate(CH))
+CT = [("6 根弦，6 个和弦键，12 个琴键", "电容触摸模块 MPR121", "2 块，共 24 路"), ("波纹鼓的 5 道波纹", "压电片", "5 片"), ("转盘", "旋转编码器", "1 只"), ("教学时亮的位置", "串好线的灯珠", "1 串"), ("把这些翻成消息发给电脑", "主控板 ESP32-S3", "1 块")]
+ct = "".join(f'<div style="grid-template-columns:1.25fr 1fr 0.7fr;padding:8u 0"><b>{a}</b><span>{b}</span><span class="sub">{c}</span></div>' for a, b, c in CT)
+S("circuit", f"""<div class="b" style="justify-content:center">
+  <p class="main">功能样机只做传感和灯，{hl("声音和 AI 留在电脑上")}。</p>
+  <div class="row" style="margin-top:14u;gap:5u;align-items:center;flex-wrap:nowrap">{ch}</div>
+  <div class="row" style="margin-top:16u;gap:26u;align-items:stretch;height:250u">
+    <div class="col" style="width:44%;gap:6u"><div class="scene grow" style="min-height:0"><img src="img/demo_page.jpg" alt="网页演示的画面" style="object-fit:contain;background:#fff"></div><p class="cap">电脑上跑的就是现在这个网页演示。它已经会发声、伴奏和教。</p></div>
+    <div class="col grow" style="justify-content:center"><div class="rows"><div style="grid-template-columns:1.25fr 1fr 0.7fr"><span>琴上的东西</span><span>用什么零件</span><span>数量</span></div>{ct}</div></div>
+  </div>
+  <p class="cap" style="margin-top:12u">这套零件是组里为上一版方案选好并复核过的，换一个外壳接着用。24 路不够做真品位，这一版先做和弦键，琴键先做一个八度。</p>
+</div>""", part=5, sub="制作方案")
+
+# 外壳：每个零件最长的一边，对照两种设备能做多大。尺寸来自 CAD
+SH = [("主体的中轴和右框", 290.5, "激光切割亚克力，几层叠起来"), ("左弧框", 332.4, "激光切割。打印的话要分两段"), ("钢琴颈", 252.0, "3D 打印，一次打完"), ("波纹鼓", 159.4, "3D 打印，波纹面一次成形"), ("短颈", 134.4, "3D 打印")]
+K = 0.62
+bars = "".join(f'<text x="0" y="{26 + i * 34}" font-size="12" font-weight="700">{n}</text><rect x="118" y="{14 + i * 34}" width="{v * K:.1f}" height="16" rx="4" fill="{"#B6E1F8" if v <= 256 else "#7DC8E8"}" stroke="#000" stroke-width="1.2"/><text x="{118 + v * K + 7:.1f}" y="{26 + i * 34}" font-size="11.5">{v:g} 毫米</text>' for i, (n, v, _) in enumerate(SH))
+sh = "".join(f'<div style="grid-template-columns:0.8fr 1.2fr;padding:8u 0"><b>{n}</b><span>{d}</span></div>' for n, _, d in SH)
+S("shell", f"""<div class="b" style="flex-direction:row;gap:26u">
+  <div class="col" style="width:55%;gap:8u;justify-content:center">
+    <p class="main">外壳用{hl("激光切割和 3D 打印")}就能做，超出打印机的两件用激光切割。</p>
+    <svg viewBox="0 0 470 196" style="width:100%;margin-top:6u" role="img" aria-label="五个零件最长的一边，和打印机能打的 256 毫米比">{bars}
+      <line x1="{118 + 256 * K:.1f}" y1="4" x2="{118 + 256 * K:.1f}" y2="182" stroke="#FF7FBF" stroke-width="2" stroke-dasharray="5 4"/><text x="{118 + 256 * K - 4:.1f}" y="194" font-size="11" text-anchor="end" fill="#5A5A5A">常见桌面打印机一次能打 256 毫米</text></svg>
+    <p class="cap" style="text-align:left">每条是这个零件最长的一边，按 CAD 量的。激光切割不受这条线限制，组里切过直径 710 毫米的板。</p>
+  </div>
+  <div class="col grow" style="justify-content:center;gap:8u">
+    <div class="rows"><div style="grid-template-columns:0.8fr 1.2fr"><span>零件</span><span>怎么做</span></div>{sh}</div>
+    <div class="li" style="margin-top:6u">{st("弦和键的表面")}<div class="sm">贴铜箔当触点，上面盖一层 0.2 毫米的塑料薄片。</div></div>
+    <div class="li">{st("还没定")}<div class="sm">铝的质感先用喷漆代替。卡扣的做法要等第 1 版试过再定。</div></div>
+  </div>
+</div>""", part=5, sub="制作方案")
+
+TS = [("现在就能测", "sky", "没人教，会不会玩", "5 个没见过它的人各做三件事，弹一个和弦、让 AI 伴奏、上完和弦课。不提示，录屏。", "5 人里 4 人三件都自己做完"),
+      ("现在就能测", "sky", "教得会吗", "5 个不会吉他的人上和弦课，关掉提示再弹 C、G、Am、Em。", "4 人按对 3 个以上"),
+      ("要第 1 版", "", "琴键做多宽", "打两条样条，键宽 16.6 和 19.3 毫米。10 个人各按同一段音，数按错的次数。", "窄的错得不到宽的两倍，就留 24 键"),
+      ("要第 1 版", "", "接缝牢不牢", "在琴头挂 2 千克的水，是设计受力的两倍。再拆合 200 次。", "不松，不响，不裂"),
+      ("要第 2 版", "", "碰到弦多久出声", "一只手机同时录下手指敲弦的声音和喇叭的声音，在波形上量间隔，量 30 次。", "20 毫秒以内，目标 10 毫秒"),
+      ("要第 2 版", "", "会不会漏和误触", "每根弦、每个键各碰 50 次，数漏掉的和串到旁边的。", "两样加起来不到 2%"),
+      ("要第 3 版", "", "朋友会不会拆开一起弹", "5 组朋友，每组一个会弹的带两个不会的。不讲解，玩 15 分钟。", "3 组以上有人自己把一件递给别人")]
+ts = "".join(f'<div style="grid-template-columns:86u 150u 1fr 190u;padding:6.5u 0;font-size:11.5u"><span><span class="pill s2 {c}" style="font-size:10.5u;padding:1u 9u">{g}</span></span><b>{q}</b><span>{h}</span><span class="sub">{r}</span></div>' for g, c, q, h, r in TS)
+S("test", f"""<div class="b" style="justify-content:center">
+  <p class="main">测试只做我们做得动的，{hl("一个测试回答一个问题")}，过关线先写好。</p>
+  <div class="rows" style="margin-top:10u"><div style="grid-template-columns:86u 150u 1fr 190u"><span>什么时候能测</span><span>要回答的问题</span><span>怎么测</span><span>过关线</span></div>{ts}</div>
+  <div class="row" style="margin-top:10u;gap:8u;align-items:baseline">{st("为什么 5 个人")}<span class="sm">尼尔森的可用性研究里，5 个人能找出大约 85% 的问题。做三轮小的，比做一轮大的更有用。</span></div>
+  <div class="row" style="margin-top:6u;gap:8u;align-items:baseline">{st("测不了的")}<span class="sm">失重下怎么握，只能站着、不靠桌面试。两个月后还弹不弹，要等十台小批量。过关线都是我们自己定的。</span></div>
+</div>""", part=5, sub="测试方案")
+
 IT = [("第 0 版", "网页演示", "已有", "done", "发声和玩法通不通。", "已经通了。", "sky"),
-      ("第 1 版", "3D 打印的手感样条", "一周能做", "wip", "琴键做 24 个还是 20 个。", "先按 24 个做。十个人试弹，错键多就减到 20 个。", ""),
-      ("第 2 版", "短颈加拨弦的电路小样", "零件已有", "wip", "短弦的手感行不行。", "行就先做弦版，不行就先做电子版。", ""),
-      ("第 3 版", "能拆的三件套样机", "外壳打印", "", "朋友会不会自己拆开一起弹。", "五组朋友试玩，有人不用提醒就把一件递给别人。", ""),
+      ("第 1 版", "外观样机和手感样条", "打印和切割", "wip", "大小、键宽、接缝。", "键宽和接缝两个测试。", ""),
+      ("第 2 版", "功能样机", "零件已选好", "wip", "跟不跟手，漏不漏。", "延迟和误触两个测试。", ""),
+      ("第 3 版", "集成样机", "等前两版", "", "朋友会不会自己拆开一起弹。", "朋友试玩的测试。", ""),
       ("第 4 版", "十台小批量", "借出两个月", "", "两个月后还弹不弹。", "多数人每周还在弹，再开众筹。", "")]
 it = '<span class="ar">→</span>'.join(f'<div class="box grow col {c}" style="gap:5u;padding:10u 11u"><div class="row" style="gap:6u;align-items:center"><span class="tagb">{a}</span>{st(b2, b3)}</div><b style="font-size:13.5u;line-height:1.35">{b}</b><p class="xs"><b>验证</b> {q}</p><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for a, b, b2, b3, q, r, c in IT)
 EX = [("预售页", "有多少人肯付订金"), ("问卷", "国内会乐器的人想不想要"), ("两版页面", "讲不讲航天，哪一版预约的人多"), ("谈一家场馆", "愿不愿意放一台")]
 ex = "".join(f'<span class="row" style="gap:6u;align-items:baseline"><span class="pill s2">{a}</span><span class="sm">{b}</span></span>' for a, b in EX)
 S("iter", f'''<div class="b" style="justify-content:center">
-  <p class="main">下一步是五版样机，{hl("每一版只验证一件事")}。</p>
+  <p class="main">一共五版样机。{hl("第 1 版和第 2 版同时做")}，都过关再合成第 3 版。</p>
   <div class="row" style="margin-top:16u;align-items:stretch;gap:5u;height:200u">{it}</div>
   <p class="sm sub" style="margin-top:16u">另外四件事不用等样机</p>
   <div class="row" style="margin-top:6u;gap:8u 22u;flex-wrap:wrap">{ex}</div>
-</div>''', part=5, sub="下一步的五版样机")
+</div>''', part=5, sub="先后和需要的东西")
 
 ND = [("样机", "打样和电子件", "做到第 3 版能拆的三件套，再做十台小批量。"), ("人", "二十位试用的人", "十位会乐器、常带朋友玩的人，十位买过无弦吉他的人。"), ("引荐", "航天方向的门", "航天展、文昌的民宿和观礼点、航天 IP 的授权方。")]
 nd = "".join(f'<div class="box grow col" style="gap:6u"><span class="pill lime nob" style="align-self:flex-start">{a}</span><b style="font-size:15.5u">{b}</b><p class="sm">{c}</p></div>' for a, b, c in ND)
@@ -526,7 +589,7 @@ S("need", f'''<div class="b" style="justify-content:center">
   <p class="main">要做完这五版，{hl("我们需要三样东西")}。</p>
   <div class="row" style="margin-top:18u;align-items:stretch;height:150u">{nd}</div>
   <div class="row" style="margin-top:18u;gap:8u;align-items:baseline">{st("还没算")}<span class="sm">需要多少钱，要等三件乐器的成本算出来。海外众筹还要一个香港的公司主体。</span></div>
-</div>''', part=5, sub="我们需要什么")
+</div>''', part=5, sub="先后和需要的东西")
 
 # ================================================================ 总
 S("end", f'''<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12u">
@@ -587,7 +650,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested iter need end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested make circuit shell test iter need end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))

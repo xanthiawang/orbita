@@ -82,4 +82,7 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('The Space Review 记 NASA 的商业价目', 'https://www.thespacereview.com/article/4152/1'),
  ('MIT 记 2017 年的失重飞行', 'https://www.media.mit.edu/posts/rhapsody-in-zero-g/'),
  ('Hadfield 的 Space Oddity 视频', 'https://www.youtube.com/watch?v=KaOC9danxNo'),
- ('Larrivée P-01 ISS', 'https://www.larrivee.com/news?page=6')]
+ ('Larrivée P-01 ISS', 'https://www.larrivee.com/news?page=6'),
+ ('尼尔森 记五个人的可用性测试', 'https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/'),
+ ('斯坦福 CCRMA 记乐器延迟的 10 毫秒目标', 'https://ccrma.stanford.edu/groups/osc/files/osc-best-practices-final.pdf'),
+ ('Bambu Lab P1S 的成型范围', 'https://marketplace.createeducation.com/wp-content/uploads/2023/11/bambu-lab-P1S-tech-specs.pdf')]
