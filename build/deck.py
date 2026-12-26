@@ -170,12 +170,16 @@ S("three", f'''<div class="b">
   <p class="cap" style="margin-top:8u">每一件都自带扬声器、电池和 AI 芯片，拿走能自己响。后两张是示意图。</p>
 </div>''', part=2, sub="三件乐器")
 
-FM = [("img/form_slab.webp", "fit", "拼成一块", "钢琴颈、主体和鼓并排，同样厚，平放在桌上。几个人围着一起弹。"), ("img/form_stick.jpg", "", "只留琴身", "拆掉两侧边框，长 651 毫米。转盘固定在琴身上，一直都在。"), ("img/form_guitar.jpg", "", "装上边框", "左弧框和右框扣上，就是吉他的外形，能搁在腿上弹。")]
-fm = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b>{d}</div></div>' for f, c, n, d in FM)
+FM = [("slab", "拼成一块", "三件并排，平放在桌上。短颈折进背面，电子版的和弦键就换到触屏上。"), ("stick", "只留琴身", "拆掉边框，转盘还在。弦版长 651 毫米。电子版不接琴颈也能弹，399 毫米。"), ("guitar", "装上边框", "左弧框和右框扣上，就是吉他的外形，能搁在腿上弹。两个版本用同一副边框。")]
+lab = lambda n, x: f'<span class="pill s2" style="position:absolute;left:{x}%;top:7u;transform:translateX(-50%);background:#fff">{n}</span>'
+def forms_img(k):
+    if k == "slab": return "".join(f'<div style="flex:1;min-width:0;height:100%;padding:36u 0 8u"><img src="img/{f}.webp" alt="{n}拼成一块" style="object-fit:contain"></div>' for f, n in (("form_slab", "弦版"), ("form_e_slab", "电子版")))
+    return f'<img src="img/form_{k}.jpg" alt="左边弦版，右边电子版">'
+fm = "".join(f'<div class="tile" style="flex:{1.42 if k == "slab" else 1};min-width:0"><div class="ti" style="position:relative;{"gap:12u;padding:0 12u" if k == "slab" else ""}">{forms_img(k)}{lab("弦版", 25)}{lab("电子版", 75)}</div><div class="tt" style="min-height:66u"><b>{n}</b>{d}</div></div>' for k, n, d in FM)
 S("forms", f'''<div class="b">
-  <p class="mainc">同一台琴有三种装法，{hl("桌上一块、手里一条、腿上一把吉他")}。</p>
+  <p class="mainc">两个版本都有三种装法，{hl("桌上一块、手里一条、腿上一把吉他")}。</p>
   <div class="row grow" style="margin-top:12u;align-items:stretch;gap:16u">{fm}</div>
-  <p class="cap" style="margin-top:8u">三张都是示意图。两侧边框里没有电路，装不装都能弹。</p>
+  <p class="cap" style="margin-top:8u">都是示意图。两侧边框里没有电路，装不装都能弹。</p>
 </div>''', part=2, sub="三件乐器")
 
 S("versions", f'''<div class="b">
@@ -664,7 +668,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three forms versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 slab draw2 draw3 bom sim sim2 flow end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions forms drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 slab draw2 draw3 bom sim sim2 flow end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
