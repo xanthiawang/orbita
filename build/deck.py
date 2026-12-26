@@ -479,13 +479,13 @@ S("road", f'''<div class="b" style="justify-content:center">
 </div>''', part=4, sub="怎么推")
 
 # ================================================================ 5 制作
-# 总：总览。分：设计，图纸和物料，仿真，流程和测试。总：我们需要什么
-P5 = [("bench", "设计", "同行的做法，系统框图，功能对照"), ("draw1", "图纸和物料", "总装、细节、爆炸、零件"), ("sim", "仿真", "四项，每项一段视频"), ("flow", "流程和测试", "五步，七项测试"), ("need", "我们需要什么", "三样东西")]
+# 总：总览。分：设计，图纸和物料，仿真。总：流程、测试和需要的东西
+P5 = [("bench", "设计", "同行的做法，系统框图，功能对照"), ("draw1", "图纸和物料", "总装、细节、爆炸、零件"), ("sim", "仿真", "四项，每项一段视频"), ("flow", "流程、测试和需要的东西", "怎么做，怎么测，还缺什么")]
 S("p5", f"""<div class="b" style="flex-direction:row;gap:30u">
   <div style="width:56%;display:grid;grid-template-columns:1fr 1fr;gap:10u;align-content:center"><img src="img/make/wiring.svg" alt="系统框图" style="width:100%;display:block"><img src="img/make/assembly.svg" alt="总装图" style="width:100%;display:block"><img src="img/make/details.svg" alt="细节图" style="width:100%;display:block"><img src="img/make/explode.svg" alt="爆炸图" style="width:100%;display:block"></div>
   <div class="col grow" style="justify-content:center;gap:12u">
     <p class="main" style="font-size:21u">演示已经能弹，{hl("下一步照图做成实物")}。</p>
-    <p class="sm sub">这一部分讲五件事</p>{idx(P5)}
+    <p class="sm sub">这一部分讲四件事</p>{idx(P5)}
   </div>
 </div>""", part=5, sub="总览")
 
@@ -572,24 +572,21 @@ fl = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center
 TS = [("网页演示", "sky", "没人教，会不会玩", "5 人里 4 人自己做完三件事"), ("网页演示", "sky", "教得会吗", "5 人里 4 人按对 3 个和弦"), ("外观样机", "", "琴键做多宽", "窄键的错不到宽键的两倍"), ("外观样机", "", "接缝牢不牢", "挂 2 千克，拆合 200 次不松"),
       ("功能样机", "", "碰弦多久出声", "10 毫秒以内"), ("功能样机", "", "会不会读错弦", "读错不到 2%"), ("合成的样机", "", "朋友会不会拆开一起弹", "5 组里 3 组有人自己递给别人")]
 ts = "".join(f'<div class="box thin col" style="flex:1;min-width:0;gap:4u;padding:8u 9u"><span class="tagb" style="align-self:flex-start;font-size:9.5u;padding:0 7u;{"background:#B6E1F8" if c else ""}">{g}</span><b style="font-size:12.5u;line-height:1.3">{q}</b><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for g, c, q, r in TS)
+ND = [("样机", "外观和功能各一套，再做十台小批量"), ("二十位试用的人", "十位会乐器，十位买过无弦吉他"), ("航天方向的引荐", "航天展、文昌的民宿、航天 IP 的授权方")]
+nd = "".join(f'<div class="box sky thin col" style="flex:1;min-width:0;gap:1u;padding:7u 12u"><b style="font-size:13.5u">{a}</b><span class="sm">{b}</span></div>' for a, b in ND)
 S("flow", f"""<div class="b" style="justify-content:center">
-  <p class="main">外壳、电路、程序三条线同时做，{hl("合成一台后过七项测试")}。</p>
-  <div style="display:grid;grid-template-columns:54u 1fr 1fr 1fr 18u 0.8fr;gap:6u 8u;margin-top:12u;align-items:stretch">
+  <p class="main">三条线同时做，过七项测试，{hl("还需要三样东西")}。</p>
+  <div style="display:grid;grid-template-columns:54u 1fr 1fr 1fr 18u 0.8fr;gap:5u 8u;margin-top:8u;align-items:stretch">
     <span></span><span class="sm sub"><b style="color:#000">1</b> 备料和出图</span><span class="sm sub"><b style="color:#000">2</b> 加工</span><span class="sm sub"><b style="color:#000">3</b> 单件检查</span><span></span><span class="sm sub"><b style="color:#000">4</b> 总装</span>
     {fl}
     <span class="ar" style="grid-column:5;grid-row:2/5;align-self:center">→</span>
-    <div class="box sky" style="grid-column:6;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;gap:4u;font-size:12u"><b style="font-size:15u">合成一台</b>电路装进外壳，三件接上。</div>
+    <div class="box thin" style="grid-column:6;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;gap:4u;font-size:12u"><b style="font-size:15u">合成一台</b>电路装进外壳，三件接上。</div>
   </div>
-  <p class="sm sub" style="margin-top:14u"><b style="color:#000">5</b> 测试，七项的过关线都已定好。不过关的退回第 2 步。</p>
-  <div class="row" style="margin-top:6u;align-items:stretch;gap:6u;height:112u">{ts}</div>
-</div>""", part=5, sub="流程和测试")
-
-ND = [("样机", "打样和电子件", "外观样机一套，功能样机一套，再做十台小批量。"), ("人", "二十位试用的人", "十位会乐器、常带朋友玩的人，十位买过无弦吉他的人。"), ("引荐", "航天方向的门", "航天展、文昌的民宿和观礼点、航天 IP 的授权方。")]
-nd = "".join(f'<div class="box grow col" style="gap:6u"><span class="pill lime nob" style="align-self:flex-start">{a}</span><b style="font-size:15.5u">{b}</b><p class="sm">{c}</p></div>' for a, b, c in ND)
-S("need", f"""<div class="b" style="justify-content:center">
-  <p class="main">图纸、物料、仿真都有了。要做出来，{hl("我们需要三样东西")}。</p>
-  <div class="row" style="margin-top:18u;align-items:stretch;height:150u">{nd}</div>
-</div>""", part=5, sub="我们需要什么")
+  <p class="sm sub" style="margin-top:12u"><b style="color:#000">5</b> 测试，不过关的退回第 2 步</p>
+  <div class="row" style="margin-top:5u;align-items:stretch;gap:6u;height:100u">{ts}</div>
+  <p class="sm sub" style="margin-top:12u"><b style="color:#000">我们需要</b></p>
+  <div class="row" style="margin-top:5u;align-items:stretch;gap:8u">{nd}</div>
+</div>""", part=5, sub="流程、测试和需要的东西")
 
 # ================================================================ 总
 S("end", f'''<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12u">
@@ -650,7 +647,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 draw2 draw3 bom sim sim2 flow need end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 draw2 draw3 bom sim sim2 flow end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
