@@ -92,4 +92,6 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('NXP 的 MPR121 数据手册', 'https://www.nxp.com/docs/en/data-sheet/MPR121.pdf'),
  ('乐鑫 ESP32-S3-DevKitC-1 用户指南', 'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html'),
  ('6063-T5 铝合金的性能', 'https://www.allianceorg.com/pdfs/alumext/6063t5.pdf'),
- ('Wang 和 Ren 2009 手指触摸的接触面', 'https://dl.acm.org/doi/10.1145/1518701.1518864')]
+ ('Wang 和 Ren 2009 手指触摸的接触面', 'https://dl.acm.org/doi/10.1145/1518701.1518864'),
+ ('立创商城，电子件的单价', 'https://www.szlcsc.com/'),
+ ('中制手板，2026 年 1 月的收费标准', 'https://zhongzhirp.com/list_79/608.html')]
