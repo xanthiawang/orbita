@@ -202,7 +202,7 @@ S("ai3", f'''<div class="b">
 CM = [("哼一句", "对着琴哼几个小节。"), ("它听出旋律和调", "话筒测出每个音有多高。"), ("三件各写一段", "吉他写和弦，钢琴接旋律，鼓配节奏。"), ("不满意就自己弹", "比如鼓写得不好，拿起鼓自己打一遍。"), ("录成一首歌", "自动录下，分轨都在。")]
 cm = '<span class="ar">→</span>'.join(f'<div class="box thin grow col ctr" style="gap:4u;{"background:#B6E1F8" if i == 2 else ""}"><b style="font-size:14u">{a}</b><span class="xs">{b}</span></div>' for i, (a, b) in enumerate(CM))
 S("compose", f'''<div class="b" style="justify-content:center">
-  <p class="main">写歌是这样的，{hl("哼一句，三件乐器各接一段")}。</p>
+  <p class="main">{hl("哼一句，三件乐器各接一段")}，就是一首歌。</p>
   <div class="row" style="margin-top:20u;align-items:stretch;gap:6u;height:104u">{cm}</div>
   <div class="row" style="margin-top:22u;gap:8u;align-items:baseline">{st("已经能用", "done")}<span class="sm">演示里的话筒能测出唱的音高，AI 模型能按和弦接着写键盘的旋律。</span></div>
   <div class="row" style="margin-top:8u;gap:8u;align-items:baseline">{st("有需求", "wip")}<span class="sm">腾讯音乐的 AI 作歌工具有超过一千万人用过。它靠图片、模板和对话来写，没有哼唱，也没有乐器。</span></div>
@@ -283,7 +283,7 @@ S("parts", f'''<div class="b" style="right:49%">
 INNER = [("钢琴颈", "s2", "短弦、指板、传感板、电池、扬声器、琴键"), ("主体", "s3", "触屏和主板、电池、转盘、两只扬声器"), ("波纹鼓", "s4", "击打面、传感膜、电池和扬声器"), ("右手模块", "s5", "弦版和电子版，底壳相同")]
 inner = "".join(f'<div><span class="pill lime nob">{n}</span><div class="im"><img src="img/cut/{f}.webp" alt="{n}的分层结构"></div><p>{d}</p></div>' for n, f, d in INNER)
 S("inner", f'''<div class="b">
-  <p class="mainc">每一件拆开来看，里面是这些。</p>
+  <p class="mainc">每一件里都有{hl("自己的扬声器、电池和芯片")}。</p>
   <div class="up" style="grid-template-columns:repeat(4,1fr);margin-top:10u;gap:14u">{inner}</div>
   <p class="cap" style="margin-top:6u">四张都是示意图，只表示零件和层次。</p>
 </div>''', part=2, sub="里面是什么")
@@ -480,7 +480,7 @@ S("road", f'''<div class="b" style="justify-content:center">
 
 # ================================================================ 5 制作
 # 总：总览。分：设计，图纸和物料，仿真，流程和测试。总：我们需要什么
-P5 = [("bench", "设计", "同行的做法，系统框图，功能对照"), ("draw1", "图纸和物料", "总装、细节、爆炸、零件"), ("sim", "仿真", "四项，每项一段视频"), ("flow", "流程和测试", "五步，七个测试"), ("need", "我们需要什么", "三样东西")]
+P5 = [("bench", "设计", "同行的做法，系统框图，功能对照"), ("draw1", "图纸和物料", "总装、细节、爆炸、零件"), ("sim", "仿真", "四项，每项一段视频"), ("flow", "流程和测试", "五步，七项测试"), ("need", "我们需要什么", "三样东西")]
 S("p5", f"""<div class="b" style="flex-direction:row;gap:30u">
   <div style="width:56%;display:grid;grid-template-columns:1fr 1fr;gap:10u;align-content:center"><img src="img/make/wiring.svg" alt="系统框图" style="width:100%;display:block"><img src="img/make/assembly.svg" alt="总装图" style="width:100%;display:block"><img src="img/make/details.svg" alt="细节图" style="width:100%;display:block"><img src="img/make/explode.svg" alt="爆炸图" style="width:100%;display:block"></div>
   <div class="col grow" style="justify-content:center;gap:12u">
@@ -518,12 +518,12 @@ S("func", f"""<div class="b" style="justify-content:center">
 </div>""", part=5, sub="设计")
 
 S("draw1", f"""<div class="b" style="justify-content:center">
-  <p class="main">总装图，按 1 比 3 画，{hl("线稿由组内的 CAD 模型投影得到")}。</p>
+  <p class="main">整琴{hl("长 672、宽 298、厚 55 毫米")}，总装图按 1 比 3 画。</p>
   <div class="grow" style="min-height:0;margin-top:6u"><img class="fig" src="img/make/assembly.svg" alt="总装图，主视图和俯视图，带尺寸"></div>
 </div>""", part=5, sub="图纸和物料")
 
 S("draw2", f"""<div class="b" style="justify-content:center">
-  <p class="main">细节图。{hl("密的斜线是铝，疏的斜线是塑料")}。</p>
+  <p class="main">四处关键尺寸都定了，{hl("弦距 8.4，侧轨插接 12 毫米")}。</p>
   <div class="grow" style="min-height:0;margin-top:6u"><img class="fig" src="img/make/details.svg" alt="钢琴颈剖面、拨弦区、鼓的叠层、接缝的插接"></div>
 </div>""", part=5, sub="图纸和物料")
 
@@ -557,38 +557,31 @@ S("bom", f"""<div class="b" style="justify-content:center">
 SM = [("seam", "接缝", "琴头挂 2 千克，下沉 0.36 毫米，应力 12 兆帕"), ("latency", "延迟", "拨弦 5.2 毫秒，按键 5.6 毫秒"), ("touch", "读错弦", "慢弹 0，快弹 3.1%"), ("fret", "品位", "1350 种按法，读错 0")]
 def simtile(f, a, d): return f'<div class="col grow" style="gap:6u;min-width:0"><div class="scene" style="aspect-ratio:16/9;border-width:1.5u;border-radius:10u"><video class="screenonly" src="img/sim/{f}.mp4" poster="img/sim/{f}.png" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:contain;display:block;background:#fff"></video><img class="printonly" src="img/sim/{f}.png" alt="{a}的仿真" style="width:100%;height:100%;object-fit:contain"></div><p style="font-size:14u"><b>{a}</b> {d}</p></div>'
 S("sim", f"""<div class="b" style="justify-content:center">
-  <p class="main">仿真，{hl("结构和延迟")}。</p>
+  <p class="main">琴头挂 2 千克只下沉 0.36 毫米，{hl("拨弦 5.2 毫秒出声")}。</p>
   <div class="row" style="margin-top:12u;gap:18u;align-items:flex-start">{simtile(*SM[0])}{simtile(*SM[1])}</div>
   <p class="cap" style="margin-top:12u">接缝用有限元，3168 个单元。延迟抽了 20 万次。</p>
 </div>""", part=5, sub="仿真")
 S("sim2", f"""<div class="b" style="justify-content:center">
-  <p class="main">仿真，{hl("弦和品位读得准不准")}。</p>
+  <p class="main">{hl("1350 种按法全部读对")}，慢弹不读错弦。</p>
   <div class="row" style="margin-top:12u;gap:18u;align-items:flex-start">{simtile(*SM[2])}{simtile(*SM[3])}</div>
   <p class="cap" style="margin-top:12u">另外算过 480 种按法的音高，最多偏 2.6 音分。15 项结构按 CAD 核对过。</p>
 </div>""", part=5, sub="仿真")
 
 FL = [("外壳", ["出零件图，定颜色和表面", "手板厂加工和表面处理", "试装，量尺寸，对颜色"]), ("电路", ["备料，到货验收", "焊三块主控板，接传感", "逐路看读数"]), ("程序", ["定三件之间的消息", "写固件，接上 AI", "按一个键出一个声"])]
-fl = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{lane}</span>' + "".join(f'<div class="box thin" style="padding:9u 11u;font-size:12.5u;display:flex;align-items:center">{c}</div>' for c in cells) for lane, cells in FL)
+fl = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{lane}</span>' + "".join(f'<div class="box thin" style="padding:6u 10u;font-size:12u;display:flex;align-items:center">{c}</div>' for c in cells) for lane, cells in FL)
+TS = [("网页演示", "sky", "没人教，会不会玩", "5 人里 4 人自己做完三件事"), ("网页演示", "sky", "教得会吗", "5 人里 4 人按对 3 个和弦"), ("外观样机", "", "琴键做多宽", "窄键的错不到宽键的两倍"), ("外观样机", "", "接缝牢不牢", "挂 2 千克，拆合 200 次不松"),
+      ("功能样机", "", "碰弦多久出声", "10 毫秒以内"), ("功能样机", "", "会不会读错弦", "读错不到 2%"), ("合成的样机", "", "朋友会不会拆开一起弹", "5 组里 3 组有人自己递给别人")]
+ts = "".join(f'<div class="box thin col" style="flex:1;min-width:0;gap:4u;padding:8u 9u"><span class="tagb" style="align-self:flex-start;font-size:9.5u;padding:0 7u;{"background:#B6E1F8" if c else ""}">{g}</span><b style="font-size:12.5u;line-height:1.3">{q}</b><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for g, c, q, r in TS)
 S("flow", f"""<div class="b" style="justify-content:center">
-  <p class="main">制作流程。{hl("三条线同时走")}，到第四步合在一起。</p>
-  <div style="display:grid;grid-template-columns:54u 1fr 1fr 1fr 16u 0.9fr 16u 0.9fr;gap:9u 8u;margin-top:16u;align-items:stretch">
-    <span></span><span class="sm sub"><b style="color:#000">1</b> 备料和出图</span><span class="sm sub"><b style="color:#000">2</b> 加工</span><span class="sm sub"><b style="color:#000">3</b> 单件检查</span><span></span><span class="sm sub"><b style="color:#000">4</b> 总装</span><span></span><span class="sm sub"><b style="color:#000">5</b> 测试</span>
+  <p class="main">外壳、电路、程序三条线同时做，{hl("合成一台后过七项测试")}。</p>
+  <div style="display:grid;grid-template-columns:54u 1fr 1fr 1fr 18u 0.8fr;gap:6u 8u;margin-top:12u;align-items:stretch">
+    <span></span><span class="sm sub"><b style="color:#000">1</b> 备料和出图</span><span class="sm sub"><b style="color:#000">2</b> 加工</span><span class="sm sub"><b style="color:#000">3</b> 单件检查</span><span></span><span class="sm sub"><b style="color:#000">4</b> 总装</span>
     {fl}
     <span class="ar" style="grid-column:5;grid-row:2/5;align-self:center">→</span>
-    <div class="box sky" style="grid-column:6;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;gap:6u;font-size:12.5u"><b style="font-size:15u">合成一台</b>电路装进外壳，三件接上。</div>
-    <span class="ar" style="grid-column:7;grid-row:2/5;align-self:center">→</span>
-    <div class="box" style="grid-column:8;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;gap:6u;font-size:12.5u"><b style="font-size:15u">七个测试</b>不过关的退回第 2 步。</div>
+    <div class="box sky" style="grid-column:6;grid-row:2/5;display:flex;flex-direction:column;justify-content:center;gap:4u;font-size:12u"><b style="font-size:15u">合成一台</b>电路装进外壳，三件接上。</div>
   </div>
-</div>""", part=5, sub="流程和测试")
-
-TG = [("用网页演示", "sky", [("没人教，会不会玩", "5 个人，不提示，录屏", "4 人自己做完三件事"), ("教得会吗", "5 个不会吉他的人上和弦课", "4 人按对 3 个和弦")]),
-      ("用外观样机", "", [("琴键做多宽", "两条样条，10 个人试", "窄的错得不到宽的两倍"), ("接缝牢不牢", "琴头挂 2 千克，拆合 200 次", "不松，不响，不裂")]),
-      ("用功能样机", "", [("碰弦多久出声", "手机录音，量 30 次", "10 毫秒以内"), ("会不会读错弦", "每根弦点 50 次", "读错不到 2%")]),
-      ("用合成的样机", "", [("朋友会不会拆开一起弹", "5 组朋友，玩 15 分钟", "3 组有人自己递给别人")])]
-tg = "".join(f'<div class="col grow" style="gap:8u;min-width:0"><span class="pill s2 {c}" style="align-self:flex-start">{g}</span>' + "".join(f'<div class="box thin col" style="gap:4u;padding:10u 12u;flex:1"><b style="font-size:14u;line-height:1.3">{q}</b><p class="sm">{h}</p><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for q, h, r in cards) + '</div>' for g, c, cards in TG)
-S("test", f"""<div class="b" style="justify-content:center">
-  <p class="main">实物做出来以后测七项，{hl("一项只回答一个问题")}。</p>
-  <div class="row" style="margin-top:14u;align-items:stretch;gap:10u;height:250u">{tg}</div>
+  <p class="sm sub" style="margin-top:14u"><b style="color:#000">5</b> 测试，七项的过关线都已定好。不过关的退回第 2 步。</p>
+  <div class="row" style="margin-top:6u;align-items:stretch;gap:6u;height:112u">{ts}</div>
 </div>""", part=5, sub="流程和测试")
 
 ND = [("样机", "打样和电子件", "外观样机一套，功能样机一套，再做十台小批量。"), ("人", "二十位试用的人", "十位会乐器、常带朋友玩的人，十位买过无弦吉他的人。"), ("引荐", "航天方向的门", "航天展、文昌的民宿和观礼点、航天 IP 的授权方。")]
@@ -657,7 +650,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 draw2 draw3 bom sim sim2 flow test need end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 draw2 draw3 bom sim sim2 flow need end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
