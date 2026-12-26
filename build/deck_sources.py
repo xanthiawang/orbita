@@ -93,4 +93,5 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('6063-T5 铝合金的性能', 'https://www.allianceorg.com/pdfs/alumext/6063t5.pdf'),
  ('Wang 和 Ren 2009 手指触摸的接触面', 'https://dl.acm.org/doi/10.1145/1518701.1518864'),
  ('立创商城，电子件的单价', 'https://www.szlcsc.com/'),
- ('中制手板，2026 年 1 月的收费标准', 'https://zhongzhirp.com/list_79/608.html')]
+ ('中制手板，2026 年 1 月的收费标准', 'https://zhongzhirp.com/list_79/608.html'),
+ ('幸狐 Core3506 核心板的规格', 'https://www.luckfox.cn/Core3506')]
