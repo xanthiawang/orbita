@@ -85,4 +85,7 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('Larrivée P-01 ISS', 'https://www.larrivee.com/news?page=6'),
  ('尼尔森 记五个人的可用性测试', 'https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/'),
  ('斯坦福 CCRMA 记乐器延迟的 10 毫秒目标', 'https://ccrma.stanford.edu/groups/osc/files/osc-best-practices-final.pdf'),
- ('Bambu Lab P1S 的成型范围', 'https://marketplace.createeducation.com/wp-content/uploads/2023/11/bambu-lab-P1S-tech-specs.pdf')]
+ ('LiberLive C1 的规格', 'https://liberlive.com/products/liberlive-c1-stringless-smart-guitar'),
+ ('Lava Genie 的规格，Guitar Center', 'https://www.guitarcenter.com/LAVA-MUSIC/LAVA-GENIE-Stringless-Smart-Guitar-With-Custom-Travel-Case-White-1500000462373.gc'),
+ ('恩雅 Cyber-G 的规格', 'https://enyamusicglobal.com/products/cyber-g'),
+ ('AeroBand Guitar 的规格', 'https://www.aeroband.net/products/aeroband-midi-guitar')]

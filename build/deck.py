@@ -479,12 +479,12 @@ S("road", f'''<div class="b" style="justify-content:center">
 </div>''', part=4, sub="怎么推")
 
 # ================================================================ 5 制作
-P5 = [("tested", "已经验证的", "发声和结构"), ("draw1", "制作图", "总装、细节、爆炸、接线"), ("flow", "制作流程", "三条线，五步"), ("test", "测试", "七个，都用手边的东西")]
+P5 = [("tested", "已经验证的", "发声和结构"), ("bench", "同行怎么做", "材料、扬声器、声音"), ("draw1", "制作图", "总装、细节、爆炸、接线"), ("flow", "制作流程", "三条线，五步"), ("test", "测试", "七个，都用手边的东西")]
 S("p5", f'''<div class="b" style="flex-direction:row;gap:30u">
   <div class="col" style="width:56%;gap:6u;justify-content:center"><img class="fig" src="img/make/explode.svg" alt="按 CAD 画的爆炸图" style="height:auto"><p class="cap">爆炸图，由组内的 CAD 模型投影得到。</p></div>
   <div class="col grow" style="justify-content:center;gap:12u">
     <p class="main" style="font-size:21u">演示已经能弹，{hl("下一步照图做成实物")}。</p>
-    <p class="sm sub">这一部分讲四件事</p>{idx(P5)}
+    <p class="sm sub">这一部分讲五件事</p>{idx(P5)}
   </div>
 </div>''', part=5, sub="总览")
 
@@ -501,29 +501,42 @@ S("tested", f'''<div class="b" style="flex-direction:row;gap:26u">
   <div class="col grow" style="gap:6u;justify-content:center"><img class="fig" src="img/strings.png" alt="弦版沿琴长方向的布局，按 CAD 尺寸绘制" style="height:auto"><p class="cap">这张图按 CAD 的尺寸和比例绘制。</p></div>
 </div>''', part=5, sub="已经验证的")
 
+BN = [("liberlive", "LiberLive C1", "免喷涂的 ABS 加 PC，铝件喷砂阳极氧化", "硅胶", "20 瓦低音加 5 瓦高音", "吉他采样", "鼓和贝斯自动伴奏"),
+      ("lava", "Lava Genie", "PC 加 ABS", "硅胶触控指板", "20 瓦低音加 12 瓦", "录音采样", "按歌生成和弦谱"),
+      ("enya", "恩雅 Cyber-G", "ABS", "硅胶指板", "20 瓦低音加 10 瓦高音", "24 种内置音色", "亮灯提示，自动伴奏"),
+      ("aeroband", "AeroBand", "ABS 和 PC", "硅胶指板，右手是钢弦", "30 瓦", "传感触发合成的音色", "自动和弦")]
+bn = "".join(f'<div style="grid-template-columns:128u 1.25fr 0.9fr 0.95fr 0.85fr 0.9fr;padding:6.5u 0;font-size:11.5u"><span class="row" style="gap:8u;align-items:center"><img class="th" src="img/market/{im}.jpg" alt=""><b>{n}</b></span><span>{a}</span><span>{b}</span><span>{c}</span><span>{d}</span><span class="sub">{e}</span></div>' for im, n, a, b, c, d, e in BN)
+S("bench", f"""<div class="b" style="justify-content:center">
+  <p class="main">同行的做法很一致，{hl("塑料壳、铝件、硅胶触面、采样音色")}。</p>
+  <div class="rows" style="margin-top:10u"><div style="grid-template-columns:128u 1.25fr 0.9fr 0.95fr 0.85fr 0.9fr"><span>产品</span><span>外壳</span><span>手碰的地方</span><span>扬声器</span><span>声音从哪来</span><span>AI 做什么</span></div>{bn}
+    <div style="grid-template-columns:128u 1.25fr 0.9fr 0.95fr 0.85fr 0.9fr;padding:7u 6u;font-size:11.5u;background:#B6E1F8;border-radius:8u;margin-top:4u"><b>ORBITA 照着做</b><span>免喷涂的 ABS 加 PC，铝框喷砂阳极氧化</span><span>钢弦，硅胶鼓面</span><b>还没定</b><span>拨弦物理模型，再加采样</span><span>伴奏、教、写歌</span></div></div>
+  <div class="row" style="margin-top:12u;gap:8u;align-items:baseline">{st("差距在扬声器", "wip")}<span class="sm">同行用 3 英寸的低音单元，机身厚 81 毫米。我们的琴厚 55 毫米，弯月里只有 52 立方厘米，低音会弱。这是下一步要先解决的。</span></div>
+  <div class="row" style="margin-top:6u;gap:8u;align-items:baseline">{st("弦只当触发")}<span class="sm">带弦的两款都不靠弦发声，所以不用调音。AeroBand 自己说拨弦到出信号约 9 毫秒。</span></div>
+</div>""", part=5, sub="同行怎么做")
+
 S("draw1", f"""<div class="b" style="justify-content:center">
-  <p class="main">总装图。{hl("全长 672，宽 298，厚 55")}，单位毫米。</p>
-  <div class="grow" style="min-height:0;margin-top:8u"><img class="fig" src="img/make/assembly.svg" alt="正视和侧视，带尺寸"></div>
-  <p class="cap" style="margin-top:6u">线稿由组内的 CAD 模型投影得到，尺寸是在模型上量的。</p>
+  <p class="main">总装图，按 1 比 3 画，{hl("线稿由组内的 CAD 模型投影得到")}。</p>
+  <div class="grow" style="min-height:0;margin-top:6u"><img class="fig" src="img/make/assembly.svg" alt="总装图，主视图和俯视图，带尺寸"></div>
 </div>""", part=5, sub="制作图")
 
 S("draw2", f"""<div class="b" style="justify-content:center">
-  <p class="main">细节图。{hl("四处要照着尺寸做的地方")}。</p>
-  <div class="grow" style="min-height:0;margin-top:8u"><img class="fig" src="img/make/details.svg" alt="钢琴颈截面、拨弦区、鼓的叠层、接缝受力"></div>
-  <p class="cap" style="margin-top:6u">数字来自 CAD 和结构验算，单位毫米。</p>
+  <p class="main">细节图。{hl("密的斜线是铝，疏的斜线是塑料")}。</p>
+  <div class="grow" style="min-height:0;margin-top:6u"><img class="fig" src="img/make/details.svg" alt="钢琴颈剖面、拨弦区、鼓的叠层、接缝受力"></div>
 </div>""", part=5, sub="制作图")
 
-BOM = [("1", "钢琴颈", "PLA 塑料，两条 2 毫米铝条", "3D 打印"), ("2", "短颈", "PLA 塑料", "3D 打印"), ("3", "触屏", "打印的屏幕贴图", "贴"),
-       ("4", "转盘", "旋转编码器，PLA 旋钮", "3D 打印"), ("5", "弦和横条", "6 条铜箔，0.2 毫米塑料薄片", "贴，焊线"), ("6", "中轴和右框", "3 毫米亚克力", "激光切割，叠层"),
-       ("7", "左弧框", "3 毫米亚克力", "激光切割"), ("8", "波纹鼓", "PLA 塑料，5 片 27 毫米压电片", "3D 打印"), ("9", "专辑片", "PLA 塑料", "3D 打印")]
-bom = "".join(f'<div style="grid-template-columns:22u 0.8fr 1.5fr 0.9fr;padding:5.5u 0;font-size:11.5u"><span class="num">{n}</span><b>{a}</b><span>{m}</span><span class="sub">{w}</span></div>' for n, a, m, w in BOM)
-S("draw3", f"""<div class="b" style="flex-direction:row;gap:22u">
-  <div class="col" style="width:52%;gap:6u;justify-content:center">
-    <p class="main">爆炸图，{hl("九个零件各用什么做")}。</p>
-    <img class="fig" src="img/make/explode.svg" alt="爆炸图，九个零件带编号" style="height:auto;margin-top:6u">
-    <p class="cap" style="text-align:left">这是样机的用料。量产时外壳换成铝。</p>
+BOM = [("1", "钢琴颈", "铝合金侧轨，ABS 加 PC 的外壳和琴键", "铝件喷砂阳极氧化"), ("2", "短颈", "铝合金侧轨，ABS 加 PC 指板，不锈钢品丝", "塑料免喷涂，哑光"),
+       ("3", "触屏", "4 英寸电容触摸屏，玻璃盖板", "黑色"), ("4", "转盘", "铝合金，里面是旋转编码器", "车削，喷砂阳极氧化"),
+       ("5", "弦和横条", "6 根钢弦，铝合金横条", "弦只当触发"), ("6", "中轴和右框", "铝合金框，ABS 加 PC 面板", "喷砂阳极氧化"),
+       ("7", "左弧框", "铝合金", "喷砂阳极氧化"), ("8", "波纹鼓", "硅胶击打面，ABS 加 PC 中框，透明 PC 背板", "背板抛光"), ("9", "专辑片", "ABS 加 PC", "免喷涂")]
+bom = "".join(f'<div style="grid-template-columns:22u 0.72fr 1.75fr 1fr;padding:5.5u 0;font-size:11.5u"><span class="num">{n}</span><b>{a}</b><span>{m}</span><span class="sub">{w}</span></div>' for n, a, m, w in BOM)
+S("draw3", f"""<div class="b" style="flex-direction:row;gap:20u">
+  <div class="col" style="width:47%;gap:6u;justify-content:center">
+    <p class="main">爆炸图和用料，{hl("照着效果图的质感定")}。</p>
+    <img class="fig" src="img/make/explode.svg" alt="爆炸图，九个零件带编号" style="height:auto;margin-top:4u">
   </div>
-  <div class="col grow" style="justify-content:center"><div class="rows"><div style="grid-template-columns:22u 0.8fr 1.5fr 0.9fr"><span></span><span>零件</span><span>材料</span><span>工艺</span></div>{bom}</div></div>
+  <div class="col grow" style="justify-content:center;gap:8u"><div class="rows"><div style="grid-template-columns:22u 0.72fr 1.75fr 1fr"><span></span><span>零件</span><span>材料</span><span>表面</span></div>{bom}</div>
+    <div class="li">{st("外观样机")}<div class="sm">请手板厂用同样的材料和表面做，才看得出效果图的质感。</div></div>
+    <div class="li">{st("功能样机")}<div class="sm">只为通电，用亚克力和 PLA，不好看也不耐用。</div></div></div>
 </div>""", part=5, sub="制作图")
 
 S("draw4", f"""<div class="b" style="justify-content:center">
@@ -532,7 +545,7 @@ S("draw4", f"""<div class="b" style="justify-content:center">
   <p class="cap" style="margin-top:6u">零件和引脚沿用组里复核过的那一套。24 路触摸正好分给 12 个琴键、6 根弦、6 个和弦键。</p>
 </div>""", part=5, sub="制作图")
 
-FL = [("外壳", ["拆件，排切割图", "激光切割，3D 打印", "打磨，试装，量尺寸"]), ("电路", ["备料，到货验收", "贴铜箔，焊线，接板", "逐路看读数"]), ("程序", ["定好消息的格式", "写固件，网页接消息", "按一个键出一个声"])]
+FL = [("外壳", ["出零件图，定颜色和表面", "手板厂加工和表面处理", "试装，量尺寸，对颜色"]), ("电路", ["备料，到货验收", "贴铜箔，焊线，接板", "逐路看读数"]), ("程序", ["定好消息的格式", "写固件，网页接消息", "按一个键出一个声"])]
 fl = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{lane}</span>' + "".join(f'<div class="box thin" style="padding:9u 11u;font-size:12.5u;display:flex;align-items:center">{c}</div>' for c in cells) for lane, cells in FL)
 S("flow", f"""<div class="b" style="justify-content:center">
   <p class="main">制作流程。{hl("三条线同时走")}，到第四步合在一起。</p>
@@ -548,7 +561,7 @@ S("flow", f"""<div class="b" style="justify-content:center">
 </div>""", part=5, sub="制作流程")
 
 TG = [("现在就能测", "sky", "用网页演示", [("没人教，会不会玩", "5 个人，不提示，录屏", "4 人自己做完三件事"), ("教得会吗", "5 个不会吉他的人上和弦课", "4 人按对 3 个和弦")]),
-      ("要外观样机", "", "打印件和样条", [("琴键做多宽", "两条样条，10 个人试", "窄的错得不到宽的两倍"), ("接缝牢不牢", "琴头挂 2 千克水，拆合 200 次", "不松，不响，不裂")]),
+      ("要外观样机", "", "手板和样条", [("琴键做多宽", "两条样条，10 个人试", "窄的错得不到宽的两倍"), ("接缝牢不牢", "琴头挂 2 千克水，拆合 200 次", "不松，不响，不裂")]),
       ("要功能样机", "", "电路连电脑", [("碰弦多久出声", "手机录音，量 30 次", "20 毫秒以内"), ("会不会漏和误触", "每处碰 50 次", "不到 2%")]),
       ("要合成的样机", "", "三件能拆", [("朋友会不会拆开一起弹", "5 组朋友，玩 15 分钟", "3 组有人自己递给别人")])]
 tg = "".join(f'<div class="col grow" style="gap:8u;min-width:0"><div class="col" style="gap:2u"><span class="pill s2 {c}" style="align-self:flex-start">{g}</span><span class="xs sub" style="padding-left:4u">{d}</span></div>' + "".join(f'<div class="box thin col" style="gap:4u;padding:10u 12u;flex:1"><b style="font-size:14u;line-height:1.3">{q}</b><p class="sm">{h}</p><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for q, h, r in cards) + '</div>' for g, c, d, cards in TG)
@@ -559,7 +572,7 @@ S("test", f"""<div class="b" style="justify-content:center">
 </div>""", part=5, sub="测试")
 
 IT = [("第 0 版", "网页演示", "已有", "done", "发声和玩法通不通。", "已经通了。", "sky"),
-      ("第 1 版", "外观样机和手感样条", "打印和切割", "wip", "大小、键宽、接缝。", "键宽和接缝两个测试。", ""),
+      ("第 1 版", "外观样机和手感样条", "手板厂加工", "wip", "大小、键宽、接缝。", "键宽和接缝两个测试。", ""),
       ("第 2 版", "功能样机", "零件已选好", "wip", "跟不跟手，漏不漏。", "延迟和误触两个测试。", ""),
       ("第 3 版", "集成样机", "等前两版", "", "朋友会不会自己拆开一起弹。", "朋友试玩的测试。", ""),
       ("第 4 版", "十台小批量", "借出两个月", "", "两个月后还弹不弹。", "多数人每周还在弹，再开众筹。", "")]
@@ -640,7 +653,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested draw1 draw2 draw3 draw4 flow test iter need end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested bench draw1 draw2 draw3 draw4 flow test iter need end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
