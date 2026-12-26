@@ -113,7 +113,7 @@ S("peers", f'''<div class="b" style="justify-content:center">
 
 # 对手分四类。每类的产品各占一行，四个圆点按公开介绍填；右边两栏按类写
 GC = [("无弦吉他", [("liberlive", "LiberLive C1", "y", "", "", ""), ("enya", "恩雅 Cyber-G", "y", "", "", "h"), ("lava", "Lava Genie", "y", "", "", ""), ("melod", "TemPolor Melo-D", "y", "", "", "")],
-       "朋友来了拆开一起弹。换一截琴颈就能学真指法。", "价格。它们两千元上下，<br>我们一套 3299 元。"),
+       "朋友来了拆开一起弹。换一截琴颈就能学真指法。", "销量和口碑。<br>它们已经卖开了。"),
       ("教真指法的<br>智能吉他", [("aeroband", "AeroBand", "y", "y", "", ""), ("jammy", "Jammy", "", "y", "", "")],
        "同样的真指法，多两件乐器和一支 AI 乐队。", "它们已经量产。"),
       ("掌上的<br>多乐器设备", [("orba2", "Artiphon Orba 2", "y", "", "", "")],
@@ -343,7 +343,7 @@ S("orbit", f'''<div class="b" style="flex-direction:row;gap:24u">
 </div>''', part=3, sub="在轨道上怎么用")
 
 # ================================================================ 4 商业
-P4 = [("mkt", "市场", "9.68 亿元", "无弦吉他一年的销售额"), ("line", "卖什么", "3299 元", "三件套，另有配件、会员和专辑"),
+P4 = [("mkt", "市场", "9.68 亿元", "无弦吉他一年的销售额"), ("line", "卖什么", "六样", "三件套，另有弦颈套件、装饰包和会员"),
       ("mk0", "怎么推", "三个阶段", "攒名单，众筹，直播。航天合作同时推进"), ("growth", "怎么长大", "三步", "直播起量，朋友加购，进场馆和出海")]
 p4t = '<span class="ar">→</span>'.join(f'<a class="box grow col {"sky" if i == 2 else ""}" href="#{a}" style="gap:4u;text-decoration:none"><span class="num">{i + 1}</span><b style="font-size:15u;margin-top:4u">{t}</b><div class="big" style="font-size:21u;white-space:nowrap;{"color:#000" if i == 2 else ""}">{n}</div><p class="xs" style="margin-top:auto">{d}</p></a>' for i, (a, t, n, d) in enumerate(P4))
 S("p4", f'''<div class="b" style="justify-content:center">
@@ -371,14 +371,14 @@ S("mkt", f'''<div class="b" style="flex-direction:row;gap:30u">
   </div>
 </div>''', part=4, sub="市场")
 
-LN = [("img/cut/p_body.webp", "fit", "主体", "2199 元", "会打碟的短吉他", "参照无弦吉他的均价 2234 元"), ("img/cut/p_keys.webp", "fit", "钢琴颈", "799 元", "小钢琴加口袋吉他", "参照恩雅的键盘模块 699 到 999 元"), (pic("img/drum_back.jpg", "img/cut/p_drum.webp"), "", "波纹鼓", "599 元", "看得见机芯的手鼓", "参照 Orba 2 的 120 到 150 美元"),
-      ("img/cut/p_strings.webp", "fit", "弦颈套件", "899 元", "把按键换成真吉他的指法", "参照恩雅的弦模块约 160 美元"), ("img/drum_window_one.jpg", "", "鼓的装饰包", "49 元", "细沙、干花、流苏，装进鼓的夹层", "参照徽章这类小周边的 20 到 100 元"),
-      ("img/cut/p_screen.webp", "fit", "AI 会员", "一年 298 元", "新歌、课程和写歌", "参照 Simply Piano 一年 398 元")]
-ln = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b><span class="price">{p}</span><br>{w}<br><span class="sub xs">{d}</span></div></div>' for f, c, n, p, w, d in LN)
+LN = [("img/cut/p_body.webp", "fit", "主体", "会打碟的短吉他"), ("img/cut/p_keys.webp", "fit", "钢琴颈", "小钢琴加口袋吉他"), (pic("img/drum_back.jpg", "img/cut/p_drum.webp"), "", "波纹鼓", "看得见机芯的手鼓"),
+      ("img/cut/p_strings.webp", "fit", "弦颈套件", "把按键换成真吉他的指法"), ("img/drum_window_one.jpg", "", "鼓的装饰包", "细沙、干花、流苏，装进鼓的夹层"),
+      ("img/cut/p_screen.webp", "fit", "AI 会员", "新歌、课程和写歌")]
+ln = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b>{w}</div></div>' for f, c, n, w in LN)
 S("line", f'''<div class="b">
-  <p class="main">拆开卖六样。{hl("三件套 3299 元")}，价格参照对手来定。</p>
+  <p class="main">拆开卖六样。{hl("先买一件乐器就能弹")}，其余随时加购。</p>
   <div class="row grow" style="margin-top:12u;align-items:stretch;gap:10u">{ln}</div>
-  <p class="cap" style="margin-top:8u">三件套是主体、钢琴颈和鼓，分开买是 3597 元。专辑片随主体送一张。六个都是建议价，成本还没有核算。</p>
+  <p class="cap" style="margin-top:8u">三件套是主体、钢琴颈和鼓。专辑片随主体送一张。</p>
 </div>''', part=4, sub="卖什么")
 
 
@@ -392,8 +392,8 @@ S("bmc", f'''<div class="b">
     <div style="grid-column:7/9;grid-row:1/2"><h5>客户关系</h5><b>会员订阅</b> 每周的新歌和课。<br><b>用户社区</b> 发布和交换专辑。<br><b>线下合奏局</b> 朋友带朋友。</div>
     <div style="grid-column:7/9;grid-row:2/3"><h5>渠道</h5><b>线上直营</b> 众筹、电商、品牌直播间。<br><b>线下体验</b> 琴行、航天展、文昌。<br><b>机构直销</b> 场馆和航天机构。</div>
     <div style="grid-column:9/11;grid-row:1/3;border-right:none"><h5>客户细分</h5><b>① 会弹、想带朋友玩的人</b><br>先做。<br><br><b>② 学过又放下的人</b><br><br><b>③ 想写歌、想发歌的人</b><br><br><b>④ 航天展、科技馆、民宿和航天机构</b></div>
-    <div style="grid-column:1/6;grid-row:3/4;border-bottom:none"><h5>成本结构</h5><b>研发和模具</b>，<b>物料和代工</b>，<b>内容制作</b>，<b>营销投放和平台抽成</b>，<b>IP 授权费</b>。成本还没有核算。</div>
-    <div style="grid-column:6/11;grid-row:3/4;border-bottom:none;border-right:none"><h5>收入来源</h5><b>硬件销售</b> 主体 2199 元，模块 599 到 899 元。<b>配件</b> 鼓的装饰包 49 元。<b>会员订阅</b> 一年 298 元。<b>专辑发布的抽成</b>。<b>场馆租售</b>。<b>联名授权</b>。</div>
+    <div style="grid-column:1/6;grid-row:3/4;border-bottom:none"><h5>成本结构</h5><b>研发和模具</b>，<b>物料和代工</b>，<b>内容制作</b>，<b>营销投放和平台抽成</b>，<b>IP 授权费</b>。量产成本还没有核算。</div>
+    <div style="grid-column:6/11;grid-row:3/4;border-bottom:none;border-right:none"><h5>收入来源</h5><b>硬件销售</b> 主体、钢琴颈、鼓和弦颈套件。<b>配件</b> 鼓的装饰包。<b>会员订阅</b> 新歌、课程和写歌。<b>专辑发布的抽成</b>。<b>场馆租售</b>。<b>联名授权</b>。</div>
   </div>
 </div>''', part=4, sub="收拢")
 
