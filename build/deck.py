@@ -186,7 +186,7 @@ S("versions", f'''<div class="b">
   <p class="mainc">主体有两种，{hl("琴颈和右手的模块可以互换")}。</p>
   <div class="up" style="grid-template-columns:1fr 1fr;margin-top:10u">
     <div><span class="pill lime nob">弦版</span><div class="im"><img src="img/cut/s_stand.webp" alt="弦版效果图"></div><p>6 根短弦，指法和真吉他相同。给会弹的人。</p></div>
-    <div><span class="pill lime nob">电子版</span><div class="im"><img src="img/cut/e_stand.webp" alt="电子版效果图"></div><p>6 个和弦键，一根手指一个和弦。给刚开始的人。</p></div>
+    <div><span class="pill lime nob">电子版</span><div class="im"><img src="img/cut/e_stand.webp" alt="电子版效果图"></div><p>左手一根手指按一个和弦，右手拨片扫弦，6 个触垫就是 6 根弦。给刚开始的人。</p></div>
   </div>
 </div>''', part=2, sub="三件乐器")
 
@@ -279,7 +279,7 @@ S("say", f'''<div class="b" style="justify-content:center">
 
 PINS = {1: (44.4, 12.4), 2: (44.4, 29), 3: (34.9, 43.4), 4: (44.4, 84), 5: (34.3, 69.5), 6: (57.8, 54.8), 7: (83.9, 62), 8: (13.4, 54.6), 9: (70.4, 62), 10: (40.2, 66)}
 pins = "".join(f'<span class="pin" data-k="{k}" style="left:{x}%;top:{y}%">{k}</span>' for k, (x, y) in PINS.items())
-PARTLIST = [("钢琴颈", "一面是第 1 到 8 品，另一面是 24 个琴键"), ("短颈", "第 9 到 14 品。向后折，嵌进触屏背后"), ("触屏", "显示歌、和弦和谁在弹"), ("主体", "弦下面是 AI 主板和一块电池，下端一只扬声器"), ("右手模块", "弦版是 6 根拨弦，电子版是拨片加触垫"),
+PARTLIST = [("钢琴颈", "一面是第 1 到 8 品，另一面是 24 个琴键"), ("短颈", "第 9 到 14 品。向后折，嵌进触屏背后"), ("触屏", "显示歌、和弦和谁在弹"), ("主体", "弦下面是 AI 主板和一块电池，下端一只扬声器"), ("右手模块", "弦版是 6 根拨弦，电子版是拨片加 6 个触垫"),
             ("转盘", "打碟，也能手动变调。底座里两块电池、一只扬声器"), ("波纹鼓", "接着时 AI 来敲，拆下交给同伴"), ("左弧框", "扣上才是吉他的外形，随时可拆"), ("右框", "连着底部的弯月，同样可拆"), ("专辑片", "在主体背面，存录下的音乐，能取下带走")]
 plist = "".join(f'<div class="li" data-k="{i + 1}"><span class="num">{i + 1}</span><div><b>{a}</b> <span>{b}</span></div></div>' for i, (a, b) in enumerate(PARTLIST))
 S("parts", f'''<div class="b" style="right:49%">
