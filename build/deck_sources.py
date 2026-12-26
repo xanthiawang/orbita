@@ -88,4 +88,8 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('LiberLive C1 的规格', 'https://liberlive.com/products/liberlive-c1-stringless-smart-guitar'),
  ('Lava Genie 的规格，Guitar Center', 'https://www.guitarcenter.com/LAVA-MUSIC/LAVA-GENIE-Stringless-Smart-Guitar-With-Custom-Travel-Case-White-1500000462373.gc'),
  ('恩雅 Cyber-G 的规格', 'https://enyamusicglobal.com/products/cyber-g'),
- ('AeroBand Guitar 的规格', 'https://www.aeroband.net/products/aeroband-midi-guitar')]
+ ('AeroBand Guitar 的规格', 'https://www.aeroband.net/products/aeroband-midi-guitar'),
+ ('NXP 的 MPR121 数据手册', 'https://www.nxp.com/docs/en/data-sheet/MPR121.pdf'),
+ ('乐鑫 ESP32-S3-DevKitC-1 用户指南', 'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html'),
+ ('6063-T5 铝合金的性能', 'https://www.allianceorg.com/pdfs/alumext/6063t5.pdf'),
+ ('Wang 和 Ren 2009 手指触摸的接触面', 'https://dl.acm.org/doi/10.1145/1518701.1518864')]

@@ -479,7 +479,7 @@ S("road", f'''<div class="b" style="justify-content:center">
 </div>''', part=4, sub="怎么推")
 
 # ================================================================ 5 制作
-P5 = [("tested", "已经验证的", "发声和结构"), ("bench", "同行怎么做", "材料、扬声器、声音"), ("draw1", "制作图", "总装、细节、爆炸、接线"), ("flow", "制作流程", "三条线，五步"), ("test", "测试", "七个，都用手边的东西")]
+P5 = [("tested", "已经验证的", "发声和结构"), ("bench", "同行怎么做", "材料、扬声器、声音"), ("draw1", "制作图", "总装、细节、爆炸、物料、接线"), ("flow", "制作流程", "三条线，五步"), ("test", "测试", "七个，四项先用仿真跑过")]
 S("p5", f'''<div class="b" style="flex-direction:row;gap:30u">
   <div class="col" style="width:56%;gap:6u;justify-content:center"><img class="fig" src="img/make/explode.svg" alt="按 CAD 画的爆炸图" style="height:auto"><p class="cap">爆炸图，由组内的 CAD 模型投影得到。</p></div>
   <div class="col grow" style="justify-content:center;gap:12u">
@@ -539,10 +539,36 @@ S("draw3", f"""<div class="b" style="flex-direction:row;gap:20u">
     <div class="li">{st("功能样机")}<div class="sm">只为通电，用亚克力和 PLA，不好看也不耐用。</div></div></div>
 </div>""", part=5, sub="制作图")
 
+MT = [("外壳", "铝合金的中轴、右框、左弧框，ABS 加 PC 面板", "两条铝侧轨，ABS 加 PC 壳", "ABS 加 PC 中框，透明 PC 背板"),
+      ("手碰的地方", "两组钢弦各 6 根，品丝，铝转盘，4 英寸触屏", "24 个琴键，6 根钢弦，品丝", "硅胶击打面"),
+      ("传感", "弦和品位的传感板，编码器，话筒", "琴键和品位的传感板", "5 片压电片，保护电路"),
+      ("主控和电池", "主控模组，3 块电池，充电口", "主控模组，1 块电池", "主控模组，1 块电池"),
+      ("发声", "2 只扬声器，功放", "1 只扬声器，功放", "1 只扬声器，功放"),
+      ("连接", "两组顶针接口，卡扣，铰链，快拆件", "顶针接口，卡扣", "顶针接口，磁铁")]
+mt = "".join(f'<span class="pill s2" style="justify-self:start;align-self:center">{c}</span>' + "".join(f'<div class="box thin" style="padding:7u 10u;font-size:11.5u;line-height:1.4;display:flex;align-items:center">{x}</div>' for x in (a, b, d)) for c, a, b, d in MT)
+S("bom", f"""<div class="b" style="justify-content:center">
+  <p class="main">物料清单，{hl("三件乐器各六类")}。</p>
+  <div style="display:grid;grid-template-columns:84u 1.25fr 1fr 1fr;gap:6u 8u;margin-top:12u;align-items:stretch">
+    <span></span><b style="font-size:13.5u">主体</b><b style="font-size:13.5u">钢琴颈</b><b style="font-size:13.5u">波纹鼓</b>{mt}
+  </div>
+  <div class="row" style="margin-top:12u;gap:8u;align-items:baseline">{st("一共多少")}<span class="sm">整机 51 项，功能样机要买的 38 项，都列在物料清单的表格里。价格还没有报。</span></div>
+  <div class="row" style="margin-top:6u;gap:8u;align-items:baseline">{st("还没定", "wip")}<span class="sm">51 项里有 30 项的型号或做法没定，主要是扬声器、卡扣、铰链、触屏和几块传感板。</span></div>
+</div>""", part=5, sub="制作图")
+
 S("draw4", f"""<div class="b" style="justify-content:center">
-  <p class="main">接线图。{hl("样机只读传感和点灯")}，声音由电脑上的网页发。</p>
-  <div class="grow" style="min-height:0;margin-top:8u"><img class="fig" src="img/make/wiring.svg" alt="接线图，主控、两块触摸模块、压电片、编码器、灯"></div>
-  <p class="cap" style="margin-top:6u">零件和引脚沿用组里复核过的那一套。24 路触摸正好分给 12 个琴键、6 根弦、6 个和弦键。</p>
+  <p class="main">接线框图。{hl("样机只读传感和点灯")}，引脚沿用组里复核过的那一套。</p>
+  <div class="grow" style="min-height:0;margin-top:6u"><img class="fig" src="img/make/wiring.svg" alt="接线图，主控、两块触摸模块、压电片、编码器、灯"></div>
+  
+</div>""", part=5, sub="制作图")
+
+CK = [("接线图本来就支持", "sky", [("扫弦和拨弦", ""), ("鼓的五道波纹", "带轻重"), ("转盘变调", ""), ("教学亮灯", "要 46 颗，有 48 颗"), ("AI 伴奏、教、写歌", "在电脑上"), ("话筒和录音", "在电脑上")]),
+      ("加了零件以后支持", "", [("24 个琴键", "触摸模块从 2 块加到 4 块"), ("反面的口袋吉他", "同上，一共用掉 44 路"), ("拿走哪一件归谁", "加 2 根拆开检测的线")]),
+      ("这一版做不了", "", [("真品位", "整根品丝会把横按的弦连在一起，要 84 个分开的触点"), ("单拨一根弦的轻重", "触摸只分碰和没碰"), ("拆开后不连线也能用", "每件要自己的主控和电池"), ("琴上的触屏和扬声器", "先用电脑的")])]
+ck = "".join(f'<div class="col" style="flex:{1.05 if i == 2 else 1};gap:6u;min-width:0"><span class="pill s2 {c}" style="align-self:flex-start">{g}</span>' + "".join(f'<div class="box thin col" style="padding:7u 11u;gap:1u"><b style="font-size:13u">{a}</b>' + (f'<span class="xs sub">{b}</span>' if b else "") + '</div>' for a, b in items) + '</div>' for i, (g, c, items) in enumerate(CK))
+S("check", f"""<div class="b" style="justify-content:center">
+  <p class="main">接线核对。十三项功能，{hl("这一版能做九项")}。</p>
+  <div class="row" style="margin-top:14u;align-items:flex-start;gap:14u">{ck}</div>
+  <p class="cap" style="margin-top:14u">引脚用掉 16 个，没有冲突。四块触摸模块读一圈约 0.5 毫秒。</p>
 </div>""", part=5, sub="制作图")
 
 FL = [("外壳", ["出零件图，定颜色和表面", "手板厂加工和表面处理", "试装，量尺寸，对颜色"]), ("电路", ["备料，到货验收", "贴铜箔，焊线，接板", "逐路看读数"]), ("程序", ["定好消息的格式", "写固件，网页接消息", "按一个键出一个声"])]
@@ -562,13 +588,25 @@ S("flow", f"""<div class="b" style="justify-content:center">
 
 TG = [("现在就能测", "sky", "用网页演示", [("没人教，会不会玩", "5 个人，不提示，录屏", "4 人自己做完三件事"), ("教得会吗", "5 个不会吉他的人上和弦课", "4 人按对 3 个和弦")]),
       ("要外观样机", "", "手板和样条", [("琴键做多宽", "两条样条，10 个人试", "窄的错得不到宽的两倍"), ("接缝牢不牢", "琴头挂 2 千克水，拆合 200 次", "不松，不响，不裂")]),
-      ("要功能样机", "", "电路连电脑", [("碰弦多久出声", "手机录音，量 30 次", "20 毫秒以内"), ("会不会漏和误触", "每处碰 50 次", "不到 2%")]),
+      ("要功能样机", "", "电路连电脑", [("碰弦多久出声", "手机录音量整条链，扣掉电脑出声", "琴到电脑 10 毫秒以内"), ("会不会漏和误触", "取读数最大的一路，每处碰 50 次", "不到 2%")]),
       ("要合成的样机", "", "三件能拆", [("朋友会不会拆开一起弹", "5 组朋友，玩 15 分钟", "3 组有人自己递给别人")])]
 tg = "".join(f'<div class="col grow" style="gap:8u;min-width:0"><div class="col" style="gap:2u"><span class="pill s2 {c}" style="align-self:flex-start">{g}</span><span class="xs sub" style="padding-left:4u">{d}</span></div>' + "".join(f'<div class="box thin col" style="gap:4u;padding:10u 12u;flex:1"><b style="font-size:14u;line-height:1.3">{q}</b><p class="sm">{h}</p><p class="xs" style="margin-top:auto"><b>过关</b> {r}</p></div>' for q, h, r in cards) + '</div>' for g, c, d, cards in TG)
 S("test", f"""<div class="b" style="justify-content:center">
   <p class="main">七个测试，{hl("一个只回答一个问题")}，都用手边的东西。</p>
   <div class="row" style="margin-top:14u;align-items:stretch;gap:10u;height:262u">{tg}</div>
-  <p class="cap" style="margin-top:12u">过关线是我们自己定的。失重下怎么握测不了，只能站着、不靠桌面试。</p>
+  <p class="cap" style="margin-top:12u">过关线是我们自己定的。接缝、延迟、误触先用仿真跑过，结果在下一页。</p>
+</div>""", part=5, sub="测试")
+
+SM = [("接缝", "0.32", "毫米", "琴头挂 2 千克，铝侧轨下沉 0.32 毫米，应力 13 兆帕，离屈服还有 7 倍。", "卡扣这时受力 247 牛，正好是设计值。卡扣还没有设计，实物重点测它。"),
+      ("延迟", "26.6", "毫秒", "电脑网页发声时的中位数。电脑出声占 21 毫秒，琴到电脑只要 3.5 毫秒。触摸芯片用出厂设置是 56.5 毫秒。", "过关线只看琴到电脑这一段。量产要在琴上发声。"),
+      ("误触", "20", "%", "弦距 7.2 毫米，指尖偏 2.4 毫米就碰到旁边一根。瞄准偏差按 2 毫米算，五次里有一次。", "不能只看碰没碰，要取读数最大的一路。"),
+      ("品位", "F", "和弦读错", "整根金属品丝会把横按的几根弦连在一起，F 和弦有 4 根弦读错。", "品丝每格分开，一共 84 个触点。")]
+sm = "".join(f'<div class="box grow col" style="gap:5u;min-width:0"><span class="tagb" style="align-self:flex-start">{a}</span><div class="big" style="font-size:36u;white-space:nowrap;margin-top:2u">{n}<span style="font-size:14u"> {u}</span></div><p class="sm">{d}</p><p class="sm" style="margin-top:auto"><b>要改</b> {f}</p></div>' for a, n, u, d, f in SM)
+S("sim", f"""<div class="b" style="justify-content:center">
+  <p class="main">四项先用仿真跑了一遍，{hl("每一项都找出一处要改")}。</p>
+  <div class="row" style="margin-top:14u;align-items:stretch;gap:9u;height:236u">{sm}</div>
+  <div class="row" style="margin-top:12u;gap:8u;align-items:baseline">{st("怎么跑的")}<span class="sm">接缝用有限元，3024 个单元，和梁的公式只差 0.4%。延迟和误触各抽 20 万次。延迟里的 21 毫秒是在一台电脑上量的。</span></div>
+  <div class="row" style="margin-top:6u;gap:8u;align-items:baseline">{st("仿真不了的")}<span class="sm">会不会玩、教不教得会、朋友会不会拆开一起弹，这三项只能找真人。琴键做多宽，仿真只能说窄键更容易碰到旁边。</span></div>
 </div>""", part=5, sub="测试")
 
 IT = [("第 0 版", "网页演示", "已有", "done", "发声和玩法通不通。", "已经通了。", "sky"),
@@ -653,7 +691,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested bench draw1 draw2 draw3 draw4 flow test iter need end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 three versions drumwin ai3 say teach compose parts inner pack p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 tested bench draw1 draw2 draw3 bom draw4 check flow test sim iter need end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
