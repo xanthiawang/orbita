@@ -72,7 +72,7 @@ S("cover", '''<div class="cover">
 S("one", f'''<div class="one" style="top:112u;font-size:32u"><b>ORBITA</b> 是一把{hl("能拆给朋友一起弹")}的 AI 吉他。<br>哼一句，它写成一首歌。<br>拆开，你们一起弹。<br>录下来，发成{hl("自己的专辑", True)}。</div>
 <p class="oneb" style="top:392u">地面卖琴和航天合作同时推进。合作谈成，就是这把琴的宣传 IP。</p>''', lab="一句话")
 
-MAP = [("p1", "1 场景", "谁在什么时候需要它", "朋友聚在一起，一个人会弹，其他人只能听。"), ("p2", "2 产品", "它是什么，怎么玩", "三件乐器，加一个会伴奏、会教、会写歌的 AI。"),
+MAP = [("p1", "1 场景", "谁在什么时候需要它", "朋友聚在一起，一个人会弹，其他人只能听。"), ("p2", "2 产品", "它是什么，怎么玩", "弦版和电子版两种琴，加一个会伴奏、会教、会写歌的 AI。"),
        ("p3", "3 太空", "它从哪来", "上过太空的乐器，和它在轨道上的用法。"), ("p4", "4 商业", "怎么卖，怎么推", "地面卖琴，航天合作同时推进。"), ("p5", "5 制作", "怎么做出来，怎么测", "有图纸、物料和仿真，再做实物来测。")]
 mp = '<span class="ar">→</span>'.join(f'<a class="box grow col {"sky" if i == 3 else ""}" href="#{a}" style="gap:5u;text-decoration:none"><span class="tagb" style="align-self:flex-start">{b}</span><b style="font-size:15u">{c}</b><p class="sm">{d}</p></a>' for i, (a, b, c, d) in enumerate(MAP))
 S("map", f'''<div class="b" style="justify-content:center">
@@ -113,7 +113,7 @@ S("peers", f'''<div class="b" style="justify-content:center">
 
 # 对手分四类。每类的产品各占一行，四个圆点按公开介绍填；右边两栏按类写
 GC = [("无弦吉他", [("liberlive", "LiberLive C1", "y", "", "", ""), ("enya", "恩雅 Cyber-G", "y", "", "", "h"), ("lava", "Lava Genie", "y", "", "", ""), ("melod", "TemPolor Melo-D", "y", "", "", "")],
-       "朋友来了拆开一起弹。换一截琴颈就能学真指法。", "销量和口碑。<br>它们已经卖开了。"),
+       "朋友来了拆开一起弹。弦版学的就是真指法。", "销量和口碑。<br>它们已经卖开了。"),
       ("教真指法的<br>智能吉他", [("aeroband", "AeroBand", "y", "y", "", ""), ("jammy", "Jammy", "", "y", "", "")],
        "同样的真指法，多两件乐器和一支 AI 乐队。", "它们已经量产。"),
       ("掌上的<br>多乐器设备", [("orba2", "Artiphon Orba 2", "y", "", "", "")],
@@ -147,10 +147,10 @@ S("gapmx", f"""<div class="b" style="justify-content:center">
 </div>""", part=1, sub="对手没做到什么")
 
 # ================================================================ 2 产品
-P2 = [("three", "三件乐器", "每一件单买都有用处"), ("ai3", "AI 做的三件事", "伴奏、教、写歌"), ("parts", "弦版里面是什么", "十个零件，拼起来比 A4 纸小"), ("esplit", "电子版", "月环和蕉叶两种造型，液体窗跟着航行变")]
+P2 = [("versions", "两个版本", "弦版学真指法，电子版放进包就走"), ("three", "弦版", "三件乐器，十个零件"), ("esplit", "电子版", "月环和蕉叶两种造型，中间有液体窗"), ("ai3", "AI 做的三件事", "伴奏、教、写歌")]
 S("p2", f'''<div class="b" style="right:49%">
   <div class="col" style="justify-content:center;flex:1;gap:12u">
-    <p class="main" style="font-size:22u">一把琴，拆开是{hl("三件乐器", True)}，里面的 AI 会伴奏、会教、会写歌。</p>
+    <p class="main" style="font-size:22u">一把琴，{hl("拆开就能几个人一起弹", True)}，里面的 AI 会伴奏、会教、会写歌。</p>
     <p class="sm sub">这一部分讲四件事</p>{idx(P2)}
   </div>
 </div>
@@ -165,18 +165,18 @@ S("p2", f'''<div class="b" style="right:49%">
 TH = [("img/cut/p_body.webp", "fit", "主体", "会打碟的短吉他。触屏在这一件上，一个人就能弹唱、学琴、写歌。"), ("img/pocket.jpg", "", "钢琴颈", "一面是 24 键的小钢琴。翻过来是口袋吉他，左手按住一品就是一个和弦，右手扫弦。"), ("img/drum_clear.jpg", "", "波纹鼓", "正面是乳白色的击打面。背面透明，看得见里面的机芯，还有一层能自己装东西的夹层。")]
 th = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b>{d}</div></div>' for f, c, n, d in TH)
 S("three", f'''<div class="b">
-  <p class="mainc">三件乐器，{hl("每一件单买都有用处")}。</p>
+  <p class="mainc">弦版是三件乐器，{hl("每一件单买都有用处")}。</p>
   <div class="row grow" style="margin-top:12u;align-items:stretch;gap:16u">{th}</div>
-  <p class="cap" style="margin-top:8u">每一件都自带扬声器、电池和 AI 芯片，拿走能自己响。后两张是示意图。</p>
-</div>''', part=2, sub="三件乐器")
+  <p class="cap" style="margin-top:8u">每一件都自带扬声器、电池和主控，拿走能自己响。后两张是示意图。</p>
+</div>''', part=2, sub="弦版")
 
-FM = [("slab", "拼成一块", "三件并排，平放在桌上。短颈折进背面。"), ("stick", "只留琴身", "拆掉边框，转盘还在，长 651 毫米。"), ("guitar", "装上边框", "左弧框和右框扣上，就是吉他的外形，能搁在腿上弹。")]
+FM = [("slab", "拼成一块", "三件并排，平放在桌上，264 × 203 毫米，比 A4 纸小。短颈折进屏背后。"), ("stick", "只留琴身", "拆掉边框，转盘还在，长 651 毫米。"), ("guitar", "装上边框", "左弧框和右框扣上，就是吉他的外形，能搁在腿上弹。")]
 fm = "".join(f'<div class="tile" style="flex:{1.42 if k == "slab" else 1};min-width:0"><div class="ti"{' style="padding:14u"' if k == "slab" else ""}><img src="img/{f}" alt="弦版{n}"{' style="object-fit:contain"' if k == "slab" else ""}></div><div class="tt" style="min-height:66u"><b>{n}</b>{d}</div></div>' for (k, n, d), f in zip(FM, ("form_slab.webp", "form_stick_s.jpg", "form_guitar_s.jpg")))
 S("forms", f'''<div class="b">
   <p class="mainc">弦版有三种装法，{hl("桌上一块、手里一条、腿上一把吉他")}。</p>
   <div class="row grow" style="margin-top:12u;align-items:stretch;gap:16u">{fm}</div>
   <p class="cap" style="margin-top:8u">都是示意图。两侧边框里没有电路，装不装都能弹。</p>
-</div>''', part=2, sub="三件乐器")
+</div>''', part=2, sub="弦版")
 
 S("versions", f'''<div class="b">
   <p class="mainc">ORBITA 有两个版本，{hl("弦版学真指法，电子版放进包就走")}。</p>
@@ -184,7 +184,7 @@ S("versions", f'''<div class="b">
     <div><span class="pill lime nob">弦版</span><div class="im"><img src="img/cut/s_stand.webp" alt="弦版效果图"></div><p>6 根短弦，指法和真吉他相同，能拆成三件。给会弹的人。</p></div>
     <div><span class="pill lime nob">电子版</span><div class="im" style="gap:34u"><img src="img/e/slim_full.webp" alt="电子版月环造型"><img src="img/e/leaf_full.webp" alt="电子版蕉叶造型"></div><p>一根手指一个和弦，拨片一拨就是扫弦，能拆成两件。给刚开始的人。</p></div>
   </div>
-</div>''', part=2, sub="三件乐器")
+</div>''', part=2, sub="两个版本")
 
 FILL = [("颗粒", "细沙和珠子。摇起来沙沙响，鼓多出一种沙锤的声音。"), ("干花和植物", "压在夹层里不动，不出声。"), ("流苏", "挂在夹层里，跟着敲击晃。")]
 fill = "".join(f'<div class="li"><span class="tagb">{a}</span><div class="sm">{b}</div></div>' for a, b in FILL)
@@ -197,7 +197,7 @@ S("drumwin", f'''<div class="b" style="flex-direction:row;gap:26u">
     <div class="li">{st("材料")}<div class="sm">用透明的聚碳酸酯，看起来像玻璃。真玻璃重一倍，敲的时候会碎。</div></div>
     <div class="li">{st("怎么卖")}<div class="sm">夹层能打开换。装的东西做成装饰包，单独卖。</div></div>
   </div>
-</div>''', part=2, sub="三件乐器")
+</div>''', part=2, sub="弦版")
 
 A3 = [(pic("img/sc_voice.jpg", "img/scene.jpg"), "", "伴奏", "没人弹的那几件，它来弹。"), (pic("img/sc_learn.jpg", "img/scene.jpg"), "", "教", "亮点告诉你按哪里，按对了才往下走。"), (pic("img/sc_compose.jpg", "img/sc_voice.jpg"), "", "写歌", "哼一句，吉他、钢琴和鼓各接着写自己的那一段。")]
 a3 = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b>{d}</div></div>' for f, c, n, d in A3)
@@ -264,7 +264,7 @@ S("say", f'''<div class="b" style="justify-content:center">
     <div class="box grow col" style="gap:5u"><span class="tagb" style="align-self:flex-start">拿走一件</span><p style="font-size:14u">拿走哪一件，哪一件就归你弹。</p></div>
   </div>
   <p style="margin-top:16u">不管用哪一种，结果都一样。{hl("没人弹的那几件，AI 来弹")}。</p>
-  <div class="grid5" style="grid-template-columns:1.2fr 1fr 1fr 1fr;margin-top:6u">
+  <div class="grid5 whoplays" style="grid-template-columns:1.2fr 1fr 1fr 1fr;margin-top:6u">
     <span class="h"></span>
     <span class="h c" style="align-items:center;gap:6u"><img class="th" src="img/cut/p_body.webp" alt="">主体</span>
     <span class="h c" style="align-items:center;gap:6u"><img class="th" src="img/cut/p_keys.webp" alt="">钢琴颈</span>
@@ -275,7 +275,7 @@ S("say", f'''<div class="b" style="justify-content:center">
 
 PINS = {1: (44.4, 12.4), 2: (44.4, 29), 3: (34.9, 43.4), 4: (44.4, 84), 5: (34.3, 69.5), 6: (57.8, 54.8), 7: (83.9, 62), 8: (13.4, 54.6), 9: (70.4, 62), 10: (40.2, 66)}
 pins = "".join(f'<span class="pin" data-k="{k}" style="left:{x}%;top:{y}%">{k}</span>' for k, (x, y) in PINS.items())
-PARTLIST = [("钢琴颈", "一面是第 1 到 8 品，另一面是 24 个琴键"), ("短颈", "第 9 到 14 品。向后折，嵌进触屏背后"), ("触屏", "显示歌、和弦和谁在弹"), ("主体", "弦下面是 AI 主板和一块电池，下端一只扬声器"), ("右手模块", "6 根拨弦，右手在这里扫弦"),
+PARTLIST = [("钢琴颈", "一面是第 1 到 8 品，另一面是 24 个琴键"), ("短颈", "第 9 到 14 品。向后折，嵌进触屏背后"), ("触屏", "显示歌、和弦和谁在弹"), ("主体", "弦下面是 AI 主板和一块电池，下端一只扬声器"), ("拨弦区", "6 根拨弦，右手在这里扫弦"),
             ("转盘", "打碟，也能手动变调。底座里两块电池、一只扬声器"), ("波纹鼓", "接着时 AI 来敲，拆下交给同伴"), ("左弧框", "扣上才是吉他的外形，随时可拆"), ("右框", "连着底部的弯月，同样可拆"), ("专辑片", "在主体背面，存录下的音乐，能取下带走")]
 plist = "".join(f'<div class="li" data-k="{i + 1}"><span class="num">{i + 1}</span><div><b>{a}</b> <span>{b}</span></div></div>' for i, (a, b) in enumerate(PARTLIST))
 S("parts", f'''<div class="b" style="right:49%">
@@ -286,24 +286,16 @@ S("parts", f'''<div class="b" style="right:49%">
 <div style="position:absolute;right:0;top:0;bottom:0;width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6u;padding:58u 18u 24u">
   <div class="anat" id="anat" style="width:100%;aspect-ratio:3/2;background:#fff;border-radius:14u;overflow:hidden"><img src="img/cut/s1.webp" alt="整体爆炸图" style="width:100%;height:100%;object-fit:contain">{pins}<span class="tagb" style="position:absolute;left:49.5%;top:25%">向后折</span><span class="tagb" style="position:absolute;left:3%;top:36%">可拆下</span><span class="tagb" style="position:absolute;left:62%;top:82%">可拆下</span></div>
   <p class="cap">弦版的爆炸示意图，比例不精确。专辑片装在背面，图上看不到。</p>
-</div>''', part=2, sub="里面是什么", block="l")
+</div>''', part=2, sub="弦版", block="l")
 
-INNER = [("钢琴颈", "s2", "短弦、指板、传感板、电池、扬声器、琴键"), ("主体", "s3", "触屏、主板、三块电池、转盘、两只扬声器"), ("波纹鼓", "s4", "击打面、传感膜、电池和扬声器"), ("右手模块", "s5_s", "6 根拨弦、传感板和底壳")]
+INNER = [("钢琴颈", "s2", "短弦、指板、传感板、电池、扬声器、琴键"), ("主体", "s3", "触屏、主板、三块电池、转盘、两只扬声器"), ("波纹鼓", "s4", "击打面、传感膜、电池和扬声器")]
 inner = "".join(f'<div><span class="pill lime nob">{n}</span><div class="im"><img src="img/cut/{f}.webp" alt="{n}的分层结构"></div><p>{d}</p></div>' for n, f, d in INNER)
 S("inner", f'''<div class="b">
-  <p class="mainc">每一件里都有{hl("自己的扬声器、电池和芯片")}。</p>
-  <div class="up" style="grid-template-columns:repeat(4,1fr);margin-top:10u;gap:14u">{inner}</div>
-  <p class="cap" style="margin-top:6u">四张都是示意图，只表示零件和层次。</p>
-</div>''', part=2, sub="里面是什么")
+  <p class="mainc">每一件里都有{hl("自己的扬声器、电池和主控")}。</p>
+  <div class="up" style="grid-template-columns:1.2fr 1fr 1fr;margin-top:10u;gap:22u">{inner}</div>
+  <p class="cap" style="margin-top:6u">三张都是示意图，只表示零件和层次。</p>
+</div>''', part=2, sub="弦版")
 
-S("pack", f'''<div class="b">
-  <p class="mainc">短颈折进屏背后，三件拼成一块，{hl("比一张 A4 纸还小")}。</p>
-  <div class="row grow" style="margin-top:12u;align-items:stretch;gap:16u">
-    <div class="tile grow"><div class="ti"><img src="img/pack_fold.jpg" alt="主体的背面，短颈折进凹槽"></div><div class="tt"><b>折进去</b>屏背后有一个凹槽，短颈折进去和背面齐平。拼好是 264 × 203 毫米，厚 20 毫米，转盘处 38 毫米。</div></div>
-    <div class="tile grow"><div class="ti"><img src="img/pack_case.jpg" alt="拼好的一块和两条边框放在登机箱里"></div><div class="tt"><b>放进 20 寸的登机箱</b>拼好的一块和两条边框放在一侧，另一侧照常装行李。登机箱常见的限制是 55 × 40 厘米。</div></div>
-  </div>
-  <p class="cap" style="margin-top:8u">两张都是示意图。尺寸按 CAD 模型量出。</p>
-</div>''', part=2, sub="里面是什么")
 
 # ---------------- 电子版，月环和蕉叶两种造型。尺寸来自 电子版_极简不规则_2026-12-27/pack_check.json，图从 cutout 和 run5 来
 ES = "电子版"
@@ -370,12 +362,12 @@ S("evoyage", f'''<div class="b" style="justify-content:center">
   <div class="up" style="grid-template-columns:repeat(5,1fr);margin-top:10u;gap:14u;flex:none">{ev}</div>
   <div class="li" style="margin-top:12u;justify-content:center">{st("有先例", "done")}<div class="sm">航天员升空时常挂一个小玩偶，它飘起来就是入轨了。1961 年加加林就带了一个。液体窗和琴头的流苏，把它做进了琴里。</div></div>
   <p class="cap" style="margin-top:5u">示意图。液体的形状按每一段的受力算过。</p>
-</div>''', part=2, sub=ES)
+</div>''', part=3, sub="液体窗跟着航行变")
 
 # ================================================================ 3 太空
 OV("p3", 3, "img/scene.jpg", "三个人在太空舱里各拿一件合奏", "场景示意图。航天员在舱里各拿一件。",
    f'太空是这把琴的{hl("来处")}，航天员也用得上它。',
-   [("wall", "六十多年里上过太空的乐器", "都是给地面设计的"), ("cases", "三个案例教给我们的", "三条设计上的约束"), ("orbit", "在轨道上怎么用", "不靠桌面，轨道给节拍")])
+   [("wall", "六十多年里上过太空的乐器", "都是给地面设计的"), ("cases", "三个案例教给我们的", "三条设计上的约束"), ("orbit", "在轨道上怎么用", "不靠桌面，轨道给节拍"), ("evoyage", "液体窗跟着航行变", "从发射台到返回，五个样子")])
 
 WALL = [("1965_harmonica", "1965 口琴", "Schirra，双子座 6A"), ("1965_bells", "1965 小铃铛", "Stafford，双子座 6A"), ("1978_ivanchenko_guitar", "1978 吉他", "Ivanchenko，礼炮 6 号"), ("1984_mcnair_sax", "1984 萨克斯", "McNair，航天飞机"),
         ("1993_ochoa_flute", "1993 长笛", "Ochoa，航天飞机"), ("1995_hadfield_soloette", "1995 能对折的吉他", "Hadfield，和平号"), ("2001_walz_tyurin", "2001 键盘和吉他", "国际空间站"), ("2010_yamazaki_koto", "2010 日本筝", "山崎直子，国际空间站"),
@@ -397,11 +389,11 @@ S("cases", f'''<div class="b" style="justify-content:center">
   <p class="mainc">三个离我们最近的案例，各留下一条约束。</p>
   <div class="up" style="grid-template-columns:repeat(3,1fr);margin-top:14u;flex:none">
     <div><span class="pill lime nob">1995 能对折的吉他</span><div class="im"><div class="ph"><img src="img/real/1995_soloette_fold.jpg" alt="SoloEtte 的产品图和它在航天飞机上的三张照片"></div></div>
-      <p>弦跨过折叠的地方，就要先松弦再调音。</p><p>ORBITA 每一段各绷一组短弦，{hl("拆装不用动弦")}。</p></div>
-    <div><span class="pill lime nob">2018 天地联演</span><div class="im"><div class="ph"><img src="img/real/2018_gerst_kraftwerk.jpg" alt="Gerst 在空间站用平板和 Kraftwerk 联演"></div></div>
-      <p>信号要走 3 到 5 秒，只能太空先弹、地面跟。</p><p>{hl("同舱合奏才是实时的")}。</p></div>
+      <p style="min-height:34u">弦跨过折叠的地方，就要先松弦再调音。</p><p>ORBITA 每一段各绷一组短弦，{hl("拆装不用动弦")}。</p></div>
     <div><span class="pill lime nob">2017 MIT Telemetron</span><div class="im"><div class="ph"><img src="img/market/telemetron.jpg" alt="MIT 的 Telemetron 在失重飞行中"></div></div>
-      <p>为失重设计的乐器只有这一件，只在失重飞机上用过。</p><p>{hl("还没有一件进过轨道")}。</p></div>
+      <p style="min-height:34u">为失重设计的乐器只有这一件，只在失重飞机上用过。</p><p>{hl("还没有一件进过轨道")}。</p></div>
+    <div><span class="pill lime nob">2018 天地联演</span><div class="im"><div class="ph"><img src="img/real/2018_gerst_kraftwerk.jpg" alt="Gerst 在空间站用平板和 Kraftwerk 联演"></div></div>
+      <p style="min-height:34u">信号要走 3 到 5 秒，只能太空先弹、地面跟。</p><p>{hl("同舱合奏才是实时的")}。</p></div>
   </div>
 </div>''', part=3, sub="三个案例")
 
@@ -418,7 +410,7 @@ S("orbit", f'''<div class="b" style="flex-direction:row;gap:24u">
 </div>''', part=3, sub="在轨道上怎么用")
 
 # ================================================================ 4 商业
-P4 = [("mkt", "市场", "9.68 亿元", "无弦吉他一年的销售额"), ("line", "卖什么", "六样", "三件套，另有弦颈套件、装饰包和会员"),
+P4 = [("mkt", "市场", "9.68 亿元", "无弦吉他一年的销售额"), ("line", "卖什么", "六样", "三件套，另有电子版、装饰包和会员"),
       ("mk0", "怎么推", "三个阶段", "攒名单，众筹，直播。航天合作同时推进"), ("growth", "怎么长大", "三步", "直播起量，朋友加购，进场馆和出海")]
 p4t = '<span class="ar">→</span>'.join(f'<a class="box grow col {"sky" if i == 2 else ""}" href="#{a}" style="gap:4u;text-decoration:none"><span class="num">{i + 1}</span><b style="font-size:15u;margin-top:4u">{t}</b><div class="big" style="font-size:21u;white-space:nowrap;{"color:#000" if i == 2 else ""}">{n}</div><p class="xs" style="margin-top:auto">{d}</p></a>' for i, (a, t, n, d) in enumerate(P4))
 S("p4", f'''<div class="b" style="justify-content:center">
@@ -447,11 +439,11 @@ S("mkt", f'''<div class="b" style="flex-direction:row;gap:30u">
 </div>''', part=4, sub="市场")
 
 LN = [("img/cut/p_body.webp", "fit", "主体", "会打碟的短吉他"), ("img/cut/p_keys.webp", "fit", "钢琴颈", "小钢琴加口袋吉他"), (pic("img/drum_back.jpg", "img/cut/p_drum.webp"), "", "波纹鼓", "看得见机芯的手鼓"),
-      ("img/cut/p_strings.webp", "fit", "弦颈套件", "把按键换成真吉他的指法"), ("img/drum_window_one.jpg", "", "鼓的装饰包", "细沙、干花、流苏，装进鼓的夹层"),
+      ("img/e/slim_full.webp", "fit", "电子版", "放进包就走，有月环和蕉叶"), ("img/drum_window_one.jpg", "", "鼓的装饰包", "细沙、干花、流苏，装进鼓的夹层"),
       ("img/cut/p_screen.webp", "fit", "AI 会员", "新歌、课程和写歌")]
 ln = "".join(f'<div class="tile grow"><div class="ti {c}"><img src="{f}" alt="{n}"></div><div class="tt"><b>{n}</b>{w}</div></div>' for f, c, n, w in LN)
 S("line", f'''<div class="b">
-  <p class="main">拆开卖六样。{hl("先买一件乐器就能弹")}，其余随时加购。</p>
+  <p class="main">一共卖六样。{hl("先买一件乐器就能弹")}，其余随时加购。</p>
   <div class="row grow" style="margin-top:12u;align-items:stretch;gap:10u">{ln}</div>
   <p class="cap" style="margin-top:8u">三件套是主体、钢琴颈和鼓。专辑片随主体送一张。</p>
 </div>''', part=4, sub="卖什么")
@@ -463,12 +455,12 @@ S("bmc", f'''<div class="b">
     <div style="grid-column:1/3;grid-row:1/3"><h5>重要伙伴</h5><b>代工厂</b> 珠三角有现成的无弦吉他产线。我们给订单，它们多一个新品类。<br><br><b>音乐博主和吉他老师</b> 带货和课程都分成。<br><br><b>航天 IP 的授权方</b> 收授权费，多一个联名品。<br><br><b>文昌的民宿和航天展</b> 多一个留客的体验项目。</div>
     <div style="grid-column:3/5;grid-row:1/2"><h5>关键业务</h5><b>产品研发</b> 硬件和 AI 软件。<br><b>内容运营</b> 曲库和课程。<br><b>内容营销</b> 短视频和直播。<br><b>线下活动</b> 合奏局和发射日。<br><b>社区运营</b> 用户专辑的发布。</div>
     <div style="grid-column:3/5;grid-row:2/3"><h5>核心资源</h5><b>结构设计</b> 拆开合奏的三件套。<br><b>软件</b> 伴奏、教学和写歌的 AI。<br><b>内容</b> 曲库和用户的专辑。<br><b>品牌</b> 航天合作的 IP。</div>
-    <div class="sky" style="grid-column:5/7;grid-row:1/3"><h5>价值主张</h5><b>① 给会弹的人</b> 一个包里三件乐器，拆开分给朋友，AI 把不会的人补到跟得上。<br><br><b>② 给想学会的人</b> 真指法加一步步的课，学会了不用换琴。<br><br><b>③ 给想写歌的人</b> 哼一句就有一首歌，弹完是一张能发的专辑。<br><br><b>④ 给场馆和航天机构</b> 几个人能同时上手的航天主题乐器。</div>
+    <div class="sky" style="grid-column:5/7;grid-row:1/3"><h5>价值主张</h5><b>① 给会弹、会写歌的人</b> 一个包里三件乐器，拆开分给朋友。哼一句就有一首歌，弹完是一张能发的专辑。<br><br><b>② 给一起唱的朋友和家人</b> 不会也能加入，AI 把他们补到跟得上。<br><br><b>③ 给学过又放下的人</b> 真指法加一步步的课，学会了不用换琴。<br><br><b>④ 给场馆和航天机构</b> 几个人能同时上手的航天主题乐器。</div>
     <div style="grid-column:7/9;grid-row:1/2"><h5>客户关系</h5><b>会员订阅</b> 每周的新歌和课。<br><b>用户社区</b> 发布和交换专辑。<br><b>线下合奏局</b> 朋友带朋友。</div>
     <div style="grid-column:7/9;grid-row:2/3"><h5>渠道</h5><b>线上直营</b> 众筹、电商、品牌直播间。<br><b>线下体验</b> 琴行、航天展、文昌。<br><b>机构直销</b> 场馆和航天机构。</div>
-    <div style="grid-column:9/11;grid-row:1/3;border-right:none"><h5>客户细分</h5><b>① 会弹、想带朋友玩的人</b><br>先做。<br><br><b>② 学过又放下的人</b><br><br><b>③ 想写歌、想发歌的人</b><br><br><b>④ 航天展、科技馆、民宿和航天机构</b></div>
+    <div style="grid-column:9/11;grid-row:1/3;border-right:none"><h5>客户细分</h5><b>① 会弹、会写歌的人</b><br>先做。<br><br><b>② 想一起唱的朋友和家人</b><br><br><b>③ 学过又放下的人</b><br><br><b>④ 航天展、科技馆、民宿和航天机构</b></div>
     <div style="grid-column:1/6;grid-row:3/4;border-bottom:none"><h5>成本结构</h5><b>研发和模具</b>，<b>物料和代工</b>，<b>内容制作</b>，<b>营销投放和平台抽成</b>，<b>IP 授权费</b>。量产成本还没有核算。</div>
-    <div style="grid-column:6/11;grid-row:3/4;border-bottom:none;border-right:none"><h5>收入来源</h5><b>硬件销售</b> 主体、钢琴颈、鼓和弦颈套件。<b>配件</b> 鼓的装饰包。<b>会员订阅</b> 新歌、课程和写歌。<b>专辑发布的抽成</b>。<b>场馆租售</b>。<b>联名授权</b>。</div>
+    <div style="grid-column:6/11;grid-row:3/4;border-bottom:none;border-right:none"><h5>收入来源</h5><b>硬件销售</b> 主体、钢琴颈、鼓和电子版。<b>配件</b> 鼓的装饰包。<b>会员订阅</b> 新歌、课程和写歌。<b>专辑发布的抽成</b>。<b>场馆租售</b>。<b>联名授权</b>。</div>
   </div>
 </div>''', part=4, sub="收拢")
 
@@ -537,7 +529,7 @@ S("growth", f'''<div class="b" style="justify-content:center">
   <p class="cap" style="margin-top:14u">第二步是别的智能吉他没有的。它们一个人买、一个人用。</p>
 </div>''', part=4, sub="怎么长大")
 
-RD = [("做出样机", "五版样机，一版一版验证。", "拿到授权", "和航天 IP 的授权方谈一个联名款。", "华硕的航天联名笔记本，首日成交超过 4600 万元。", "联名款。众筹时能打航天的名字。"),
+RD = [("做出样机", "功能样机和外观样机各一套。", "拿到授权", "和航天 IP 的授权方谈一个联名款。", "华硕的航天联名笔记本，首日成交超过 4600 万元。", "联名款。众筹时能打航天的名字。"),
       ("众筹首发", "Kickstarter 的音乐类，国内用摩点。", "做出内容", "发射日去文昌办体验。上失重飞机拍一段合奏。", "文昌 2025 年五一接待 37.81 万人次。失重飞机一个座位 7950 欧元。", "宣传片和现场视频。放进直播间。"),
       ("直播间和渠道", "品牌自播间，琴行，出海。", "送上太空", "让琴跟着火箭或飞船上去一次，再争取交给航天员在轨道上弹。", "谷神星一号有 11 次冠名发射。五位中国航天员在轨演奏过，用的都不是商业产品。", "「上过太空的琴」。长期的宣传 IP。")]
 r1 = "".join(f'<div class="box thin sky col" style="gap:2u"><b style="font-size:14u">{a}</b><span class="xs">{b}</span></div>' for a, b, *_ in RD)
@@ -608,8 +600,8 @@ S("draw2", f"""<div class="b" style="justify-content:center">
 </div>""", part=5, sub="图纸、物料和预算")
 
 BOM = [("1", "钢琴颈", "铝侧轨喷砂阳极氧化，ABS 加 PC 的壳和琴键"), ("2", "短颈", "铝侧轨，ABS 加 PC 指板，分段品丝"), ("3", "触屏", "4 英寸窄长触屏，玻璃盖板"),
-       ("4", "转盘", "铝合金，车削，喷砂阳极氧化"), ("5", "弦和横条", "6 根钢弦，铝合金横条"), ("6", "主体", "铝合金，中轴和转盘座一个零件，ABS 加 PC 面板"),
-       ("7", "左弧框", "铝合金，喷砂阳极氧化"), ("8", "波纹鼓", "硅胶击打面，ABS 加 PC 中框，透明 PC 背板"), ("9", "专辑片", "ABS 加 PC，免喷涂"), ("10", "右框", "铝合金，连着底部的弯月，喷砂阳极氧化")]
+       ("4", "主体", "铝合金，中轴和转盘座一个零件，ABS 加 PC 面板"), ("5", "拨弦区", "6 根钢弦，铝合金横条"), ("6", "转盘", "铝合金，车削，喷砂阳极氧化"),
+       ("7", "波纹鼓", "硅胶击打面，ABS 加 PC 中框，透明 PC 背板"), ("8", "左弧框", "铝合金，喷砂阳极氧化"), ("9", "右框", "铝合金，连着底部的弯月，喷砂阳极氧化"), ("10", "专辑片", "ABS 加 PC，免喷涂")]
 DG = "grid-template-columns:22u 0.6fr 2.4fr"
 bom = "".join(f'<div style="{DG};padding:4.6u 0;font-size:12u"><span class="num">{n}</span><b>{a}</b><span>{m}</span></div>' for n, a, m in BOM)
 S("draw3", f"""<div class="b" style="flex-direction:row;gap:20u">
@@ -677,9 +669,8 @@ S("end", f'''<div style="position:absolute;inset:0;display:flex;flex-direction:c
   <img src="img/cut/s_flat.webp" alt="" style="height:34%">
   <p style="font-size:22u"><b>能拆给朋友一起弹的 AI 吉他。</b></p>
   <p style="font-size:13.5u">哼一句，它写成歌。拆开，你们一起弹。录下来，发成自己的专辑。</p>
-  <a class="btn" id="demobtn" target="_blank" rel="noopener" href="demo/index.html">打开能弹的演示</a>
+  <a class="btn screenonly" id="demobtn" target="_blank" rel="noopener" href="demo/index.html">打开能弹的演示</a>
   <p class="sm sub screenonly" id="demonote">现在点开就能弹。AI 弹钢琴用的模型和话筒，要先双击本文件夹里的「打开汇报.command」，从它打开的页面里再点。</p>
-  <p class="sm sub printonly">网页版和能弹的演示在 xanthiawang.github.io/orbita</p>
 </div>''', bare=True)
 
 SRC = load("deck_sources").SRC + getattr(peers, "SRC", []) + cn.SRC
@@ -731,7 +722,7 @@ if (pick) { SAY.forEach((s, i) => { const b = document.createElement("button"); 
 })();
 '''
 
-ORDER = "cover one map p1 who peers gapmx p2 three versions forms drumwin ai3 say teach compose parts inner pack esplit eplay esize ewin evoyage p3 wall cases orbit p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 slab draw2 draw3 bom sim sim2 flow end sources".split()
+ORDER = "cover one map p1 who peers gapmx p2 versions three forms parts inner drumwin esplit eplay ewin esize ai3 say teach compose p3 wall cases orbit evoyage p4 mkt line album mk0 chan road growth bmc p5 bench arch func draw1 slab draw2 draw3 bom sim sim2 flow end sources".split()
 _d = dict(slides); slides = [(k, _d[k]) for k in ORDER]
 
 css = U(re.sub(r"/\*.*?\*/\s*", "", (here / "deck_style.css").read_text(encoding="utf-8"), flags=re.S))
@@ -779,11 +770,10 @@ try:
 except Exception as e:
     print("没进仓库的文件 没查成", e)
 
-# 导出 PDF：python3 build/deck.py --pdf。一页一屏，16 比 9，页内的跳转保留，演示按钮指向线上的演示
+# 导出 PDF：python3 build/deck.py --pdf。一页一屏，16 比 9，页内的跳转保留，演示按钮只在网页里有
 import sys
 if "--pdf" in sys.argv:
     import datetime, fitz
-    LIVE = "https://xanthiawang.github.io/orbita/"
     out = root / f"ORBITA_路演稿_{datetime.date.today().isoformat()}.pdf"
     tmp = pathlib.Path("/tmp/orbita_deck_print.pdf")
     chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -793,7 +783,7 @@ if "--pdf" in sys.argv:
     for pg in doc:
         for l in pg.get_links():
             if l["kind"] == fitz.LINK_LAUNCH or str(l.get("uri", "")).startswith(("file:", "http://127.0.0.1", "http://localhost")):
-                pg.delete_link(l); pg.insert_link({"kind": fitz.LINK_URI, "from": l["from"], "uri": LIVE + "demo/index.html"}); fixed += 1
+                pg.delete_link(l); fixed += 1
     doc.set_metadata({"title": "ORBITA 路演稿", "author": "", "subject": "", "keywords": "", "creator": "", "producer": ""})
     doc.save(out, garbage=3, deflate=True); n = doc.page_count; doc.close()
-    print("PDF", out.name, "页数", n, "改成线上地址的链接", fixed, "大小", round(out.stat().st_size / 1e6, 1), "MB")
+    print("PDF", out.name, "页数", n, "去掉的本机链接", fixed, "大小", round(out.stat().st_size / 1e6, 1), "MB")
