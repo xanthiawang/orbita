@@ -104,4 +104,5 @@ SRC = [('NASA 历史专题 Music on ISS', 'https://www.nasa.gov/history/space-st
  ('Space.com 记升空时的失重玩偶', 'https://www.space.com/spacex-crew-dragon-tremor-dinosaur-doll.html'),
  ('载人龙飞船返回时的过载', 'https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2'),
  ('NASA 空间站日报 抬高轨道', 'https://www.nasa.gov/blogs/stationreport/2022/01/12/iss-daily-summary-report-1-12-2022'),
+ ('古琴的蕉叶式', 'https://www.guqin365.cn/news/32.html'),
  ('Omnichord 的滑动面', 'https://www.omnichord-heaven.com/downloads/manuals/OM-108_Owners_Guide.html')]

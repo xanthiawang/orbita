@@ -147,7 +147,7 @@ S("gapmx", f"""<div class="b" style="justify-content:center">
 </div>""", part=1, sub="对手没做到什么")
 
 # ================================================================ 2 产品
-P2 = [("three", "三件乐器", "每一件单买都有用处"), ("ai3", "AI 做的三件事", "伴奏、教、写歌"), ("parts", "弦版里面是什么", "十个零件，拼起来比 A4 纸小"), ("esplit", "电子版", "拆成两件，液体窗跟着航行变")]
+P2 = [("three", "三件乐器", "每一件单买都有用处"), ("ai3", "AI 做的三件事", "伴奏、教、写歌"), ("parts", "弦版里面是什么", "十个零件，拼起来比 A4 纸小"), ("esplit", "电子版", "月环和蕉叶两种造型，液体窗跟着航行变")]
 S("p2", f'''<div class="b" style="right:49%">
   <div class="col" style="justify-content:center;flex:1;gap:12u">
     <p class="main" style="font-size:22u">一把琴，拆开是{hl("三件乐器", True)}，里面的 AI 会伴奏、会教、会写歌。</p>
@@ -182,7 +182,7 @@ S("versions", f'''<div class="b">
   <p class="mainc">ORBITA 有两个版本，{hl("弦版学真指法，电子版放进包就走")}。</p>
   <div class="up" style="grid-template-columns:1fr 1fr;margin-top:10u">
     <div><span class="pill lime nob">弦版</span><div class="im"><img src="img/cut/s_stand.webp" alt="弦版效果图"></div><p>6 根短弦，指法和真吉他相同，能拆成三件。给会弹的人。</p></div>
-    <div><span class="pill lime nob">电子版</span><div class="im"><img src="img/e/full.webp" alt="电子版效果图"></div><p>一根手指一个和弦，拨片一拨就是扫弦，能拆成两件。给刚开始的人。</p></div>
+    <div><span class="pill lime nob">电子版</span><div class="im" style="gap:34u"><img src="img/e/slim_full.webp" alt="电子版月环造型"><img src="img/e/leaf_full.webp" alt="电子版蕉叶造型"></div><p>一根手指一个和弦，拨片一拨就是扫弦，能拆成两件。给刚开始的人。</p></div>
   </div>
 </div>''', part=2, sub="三件乐器")
 
@@ -305,68 +305,70 @@ S("pack", f'''<div class="b">
   <p class="cap" style="margin-top:8u">两张都是示意图。尺寸按 CAD 模型量出。</p>
 </div>''', part=2, sub="里面是什么")
 
-# ---------------- 电子版。尺寸来自 电子版_液态银_2026-12-27/split_check.json、clear_window_check.json、compare_size.json
+# ---------------- 电子版，月环和蕉叶两种造型。尺寸来自 电子版_极简不规则_2026-12-27/pack_check.json，图从 cutout 和 run5 来
 ES = "电子版"
-S("esplit", f'''<div class="b" style="flex-direction:row;gap:26u">
-  <div class="col" style="width:50%;justify-content:center;align-items:center;min-height:0"><img src="img/e/split.webp" alt="电子版插好、拔开和翻面" style="max-width:100%;height:min(100%,400u);object-fit:contain">
-    <div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;width:62%;text-align:center;margin-top:6u" class="cap"><span>插好</span><span>拔开</span><span>翻面</span></div></div>
-  <div class="col grow" style="gap:12u;justify-content:center">
-    <p class="main">电子版拆成两件，{hl("上面是完整的吉他，下面翻过来是钢琴")}。</p>
-    <div class="li"><span class="tagb">吉他</span><div class="sm">7 个和弦键、液体窗和拨片，左手按、右手拨。AI 主板和话筒也在这一件里。长 25.9 厘米。</div></div>
-    <div class="li"><span class="tagb">两面块</span><div class="sm">一面是圆盘和滑动面，另一面是 17 键钢琴。拔下来翻个面再插回去。长 20.5 厘米。</div></div>
-    <div class="li"><span class="tagb">插好</span><div class="sm">全长 43.9 厘米，宽 5.4，厚 2。液体窗的地方宽 6.4、厚 2.4。</div></div>
-  </div>
+MM = {"slim_full": (82.4, 439.4), "slim_guitar": (75.2, 257.9), "slim_lower": (77.9, 229), "slim_piano": (77.9, 229), "leaf_full": (75.8, 441.9), "leaf_guitar": (76.1, 263.5), "leaf_lower": (68, 201.6), "leaf_piano": (67.7, 202.5)}
+def img_mm(n, x, y): w, h = MM[n]; return f'<image href="img/e/{n}.webp" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"/>'
+def trio(k):                                                  # 插好、拔开、翻面，同一比例，1 单位等于 1 毫米
+    lw, lh = MM[k + "_lower"]; y = 494 - lh; o = img_mm(k + "_full", 0, 10) + img_mm(k + "_guitar", 122, 10) + img_mm(k + "_lower", 122 + (MM[k + "_guitar"][0] - lw) / 2 + 6, y) + img_mm(k + "_piano", 246, y)
+    return f'<svg viewBox="-4 0 336 530" style="height:100%;display:block">{o}' + "".join(f'<text x="{x}" y="524" font-size="19" text-anchor="middle">{t}</text>' for x, t in ((44, "插好"), (164, "拔开"), (285, "翻面"))) + "</svg>"
+EF = [("slim", "月环", "圆窗外面的一圈能拧，下面的月牙托住吉他。只有银、灰、白。", "43.9 × 7.6 × 2 厘米"), ("leaf", "蕉叶", "外形取自古琴的蕉叶式。液体槽是叶脉，流苏挂在叶柄上。", "44.4 × 7.3 × 2 厘米")]
+ef = "".join(f'<div class="row grow" style="gap:16u;align-items:center;min-height:0;min-width:0"><div style="height:330u;flex:none">{trio(k)}</div><div class="col" style="gap:9u"><span class="pill lime nob" style="align-self:flex-start">{n}</span><p class="sm">{d}</p><b style="font-size:13u;white-space:nowrap">{z}</b></div></div>' for k, n, d, z in EF)
+S("esplit", f'''<div class="b">
+  <p class="mainc">电子版有两种造型，{hl("都能拆成一把完整的吉他和一块小钢琴")}。</p>
+  <div class="row grow" style="gap:20u;margin-top:10u;align-items:center">{ef}</div>
+  <div class="li" style="justify-content:center"><div class="sm">上面一件有 7 个和弦点、液体窗、拨片、AI 主板和话筒。下面一件正面滑着弹，背面是 17 键钢琴，拔下来翻个面再插回去。</div></div>
+  <p class="cap" style="margin-top:4u">示意图，两种造型同一比例。</p>
 </div>''', part=2, sub=ES)
 
-EC = [("和弦键", "左手按住一个，就是一个和弦。"), ("拨片", "左右一拨就是扫弦。"), ("滑动面", "手指滑过去，和弦的音一串响起来，怎么滑都在和弦里。"), ("圆盘", "往左转声音空灵，往右转声音电子。")]
-ec = "".join(f'<div style="flex:{w};border-top:1.5u solid #000;padding-top:7u"><b style="font-size:14u">{a}</b><p class="sm" style="margin-top:3u">{b}</p></div>' for (a, b), w in zip(EC, (1, .8, 1.35, 1.1)))
+EC = [("和弦点", "左手按住一个，就是一个和弦。"), ("拨片", "左右一拨就是扫弦。"), ("滑动面", "手指滑过去，和弦的音一串响起来，怎么滑都在和弦里。"), ("旋钮", "月环是窗外那一圈，蕉叶是圆盘。左转空灵，右转电子。")]
+ec = "".join(f'<div style="flex:{w};border-top:1.5u solid #000;padding-top:7u"><b style="font-size:14u">{a}</b><p class="sm" style="margin-top:3u">{b}</p></div>' for (a, b), w in zip(EC, (1, .75, 1.3, 1.35)))
 S("eplay", f'''<div class="b" style="justify-content:center">
   <p class="mainc">一个人弹整根，{hl("两个人各拿一件就能合奏")}。</p>
   <div class="row" style="margin-top:14u;gap:16u">
-    <div class="scene" style="flex:1.932;aspect-ratio:1714/887"><img src="img/e/solo.jpg" alt="一个人把琴放在腿上弹"></div>
-    <div class="scene" style="flex:1.5;aspect-ratio:3/2"><img src="img/e/duo.jpg" alt="两个人各弹一件"></div>
+    <div class="scene" style="flex:1;aspect-ratio:3/2"><img src="img/e/solo.jpg" alt="一个人把月环抱在胸前弹"></div>
+    <div class="scene" style="flex:1;aspect-ratio:3/2"><img src="img/e/duo.jpg" alt="两个人把蕉叶拆开，各弹一件"></div>
   </div>
-  <div class="row" style="gap:18u;margin-top:16u;align-items:stretch">{ec}</div>
-  <p class="cap" style="margin-top:12u">两张都是示意图。</p>
+  <div class="row" style="gap:18u;margin-top:14u;align-items:stretch">{ec}</div>
+  <p class="cap" style="margin-top:8u">左边是月环，右边是蕉叶，都是示意图。</p>
 </div>''', part=2, sub=ES)
 
-EZ = [("TemPolor Melo-D", 468.5, 243, 81), ("LiberLive C1", 416, 164, 81), ("Artiphon Chorda", 440, 59, 29), ("恩雅 Pocket", 231, 73, 95), ("ORBITA 电子版", 258.5, 64, 44)]
+EZ = [("TemPolor Melo-D", 468.5, 243, 81), ("LiberLive C1", 416, 164, 81), ("Artiphon Chorda", 440, 59, 29), ("恩雅 Pocket", 231, 73, 95), ("ORBITA 月环", 258.5, 76.4, 40), ("ORBITA 蕉叶", 264.1, 73.1, 40)]
 def esize_svg():                                              # 1 单位等于 1 毫米，左边是收起来的样子，右边是书包
     x, y, o = 10, 490, []; f = lambda v: f"{v / 10:.1f}".rstrip("0").rstrip(".")
     for n, l, w, t in EZ:
-        me = n.startswith("ORBITA"); c = "#B6E1F8" if me else "#fff"; slot = max(w + t + 10, 196); x0 = x + (slot - w - t - 10) / 2
-        o.append(f'<rect x="{x0}" y="{y - l}" width="{w}" height="{l}" rx="9" fill="{"none" if me else c}" stroke="#000" stroke-width="{0 if me else 2.4}"/>' + (f'<image href="img/e/guitar.webp" x="{x0}" y="{y - l}" width="{w}" height="{l}" preserveAspectRatio="none"/>' if me else "") + f'<rect x="{x0 + w + 10}" y="{y - l}" width="{t}" height="{l}" rx="6" fill="{c}" stroke="#000" stroke-width="2.4"/>')
-        o.append(f'<text x="{x + slot / 2}" y="{y + 32}" font-size="19" font-weight="700" text-anchor="middle">{n}</text><text x="{x + slot / 2}" y="{y + 58}" font-size="18" fill="#5A5A5A" text-anchor="middle">{f(l)} × {f(w)} × {f(t)}</text>'); x += slot + 22
-    x += 30; o.append(f'<line x1="{x - 24}" y1="30" x2="{x - 24}" y2="{y + 60}" stroke="#D1CFCF" stroke-width="2"/><rect x="{x}" y="{y - 380}" width="270" height="380" rx="56" fill="#fff" stroke="#000" stroke-width="2.4"/><image href="img/e/guitar.webp" x="{x + 52}" y="{y - 316}" width="64" height="258.5" preserveAspectRatio="none"/><image href="img/e/synth.webp" x="{x + 152}" y="{y - 288}" width="54" height="205" preserveAspectRatio="none"/>')
-    o.append(f'<text x="{x + 135}" y="{y + 32}" font-size="19" font-weight="700" text-anchor="middle">放进书包</text><text x="{x + 135}" y="{y + 58}" font-size="18" fill="#5A5A5A" text-anchor="middle">书包 38 × 27 × 13</text>')
+        k = {"ORBITA 月环": "slim_guitar", "ORBITA 蕉叶": "leaf_guitar"}.get(n); c = "#B6E1F8" if k else "#fff"; slot = max(w + t + 10, 176); x0 = x + (slot - w - t - 10) / 2
+        o.append((img_mm(k, x0 + w - MM[k][0], y - l) if k else f'<rect x="{x0}" y="{y - l}" width="{w}" height="{l}" rx="9" fill="#fff" stroke="#000" stroke-width="2.4"/>') + f'<rect x="{x0 + w + 10}" y="{y - l}" width="{t}" height="{l}" rx="6" fill="{c}" stroke="#000" stroke-width="2.4"/>')
+        o.append(f'<text x="{x + slot / 2}" y="{y + 34}" font-size="21" font-weight="700" text-anchor="middle">{n}</text><text x="{x + slot / 2}" y="{y + 62}" font-size="19.5" fill="#5A5A5A" text-anchor="middle">{f(l)} × {f(w)} × {f(t)}</text>'); x += slot + 26
+    x += 26; o.append(f'<line x1="{x - 24}" y1="30" x2="{x - 24}" y2="{y + 60}" stroke="#D1CFCF" stroke-width="2"/><rect x="{x}" y="{y - 380}" width="270" height="380" rx="56" fill="#fff" stroke="#000" stroke-width="2.4"/>' + img_mm("slim_guitar", x + 38, y - 318) + img_mm("slim_lower", x + 142, y - 290))
+    o.append(f'<text x="{x + 135}" y="{y + 34}" font-size="21" font-weight="700" text-anchor="middle">放进书包</text><text x="{x + 135}" y="{y + 62}" font-size="19.5" fill="#5A5A5A" text-anchor="middle">书包 38 × 27 × 13</text>')
     return f'<svg viewBox="0 0 {x + 280} 562" style="width:100%;height:100%;display:block">{"".join(o)}</svg>'
 S("esize", f'''<div class="b">
-  <p class="mainc">收起来 25.9 × 6.4 × 4.4 厘米，{hl("体积不到恩雅 Pocket 的一半")}。</p>
+  <p class="mainc">收起来约 26 厘米长、4 厘米厚，{hl("体积约是恩雅 Pocket 的一半")}。</p>
   <div class="grow" style="min-height:0;margin-top:12u">{esize_svg()}</div>
   <p class="cap" style="margin-top:6u">单位厘米，同一比例，每件画正面和侧面。对手的数字来自官网和零售商页面。恩雅 Pocket 的喇叭和电池比我们大。</p>
 </div>''', part=2, sub=ES)
 
-S("ewin", f'''<div class="b" style="flex-direction:row;gap:22u">
-  <div class="row" style="width:60%;gap:14u;align-items:stretch">
-    <div class="scene" style="flex:1"><img src="img/e/leaf.jpg" alt="在地面，透过液体窗看见窗外的绿叶"></div>
-    <div class="scene" style="flex:1"><img src="img/e/space.jpg" alt="在太空舱里，透过液体窗看见地球"></div>
-  </div>
+EW = [("ground.jpg", "地面，月环"), ("space.jpg", "太空，月环"), ("space_leaf.jpg", "太空，蕉叶")]
+ew = "".join(f'<div class="col" style="flex:1;gap:6u;min-width:0"><div class="scene" style="aspect-ratio:2/3"><img src="img/e/{f}" alt="{t}"></div><p class="cap">{t}</p></div>' for f, t in EW)
+S("ewin", f'''<div class="b" style="flex-direction:row;gap:22u;align-items:center">
+  <div class="row" style="width:66%;gap:12u">{ew}</div>
   <div class="col grow" style="gap:12u;justify-content:center">
-    <p class="main">中间是一扇透明的液体窗，{hl("在地面沉底，在太空缩成球")}。</p>
+    <p class="main">中间是一扇透明的液体窗，{hl("在地面沉底，在太空浮起来")}。</p>
     <div class="li"><span class="tagb">是什么</span><div class="sm">两片玻璃夹着清水和一团黑色的磁流体，前后看得穿。</div></div>
     <div class="li"><span class="tagb">弹琴时</span><div class="sm">AI 把和弦名和教学提示显示在玻璃上，液体随鼓点轻轻跳。</div></div>
     <div class="li">{st("有来历", "done")}<div class="sm">磁流体是 1963 年 NASA 的工程师发明的，用来在失重时引导火箭燃料。</div></div>
-    <p class="cap" style="text-align:left">两张都是示意图，还没做实物。</p>
+    <p class="cap" style="text-align:left">三张都是示意图，还没做实物。</p>
   </div>
 </div>''', part=2, sub=ES)
 
-# 每段的受力和形状见 电子版_液态银_2026-12-27/voyage_check.json
-EV = [("1pad", "发射台", "1 倍重力", "沉在底部，液面水平"), ("2up", "起飞", "最高约 4 倍", "被压平，火箭一震，起一层细波纹"), ("3orbit", "入轨", "没有重力", "缩成一颗圆球，浮在中间"), ("4burn", "变轨", "轻轻一推", "空间站点火抬高轨道，它约半分钟飘到一边"), ("5back", "返回", "最高约 4 倍", "重力回来，它斜着落回底部")]
+# 每段的受力和形状见 电子版_极简不规则_2026-12-27/pack_check.json 和 电子版_液态银_2026-12-27/voyage_check.json
+EV = [("1pad", "发射台", "1 倍重力", "沉在底部，液面水平"), ("2up", "起飞", "最高约 4 倍", "被压平，火箭一震，起一层细波纹"), ("3orbit", "入轨", "没有重力", "缩成一颗圆球，浮在中间"), ("4burn", "变轨", "轻轻一推", "空间站点火抬高轨道，它约二十秒飘到一边"), ("5back", "返回", "最高约 4 倍", "重力回来，它斜着落回底部")]
 ev = "".join(f'<div style="gap:5u"><span class="pill s2" style="{"background:#B6E1F8" if k == "3orbit" else ""}">{n}</span><div style="width:100%;aspect-ratio:1/1.5;border:1.5u solid #000;border-radius:12u;overflow:hidden"><img src="img/e/v{k}.jpg" alt="{n}时的液体窗" style="width:100%;height:100%;object-fit:cover;display:block"></div><b style="font-size:13u;margin-top:3u">{g}</b><p>{d}</p></div>' for k, n, g, d in EV)
 S("evoyage", f'''<div class="b" style="justify-content:center">
   <p class="mainc">液体跟着重力和航行变，{hl("从发射台到返回，五段五个样子")}。</p>
   <div class="up" style="grid-template-columns:repeat(5,1fr);margin-top:10u;gap:14u;flex:none">{ev}</div>
-  <div class="li" style="margin-top:12u;justify-content:center">{st("有先例", "done")}<div class="sm">航天员升空时常挂一个小玩偶，它飘起来就是入轨了。1961 年加加林就带了一个。液体窗把它做进了琴里。</div></div>
+  <div class="li" style="margin-top:12u;justify-content:center">{st("有先例", "done")}<div class="sm">航天员升空时常挂一个小玩偶，它飘起来就是入轨了。1961 年加加林就带了一个。液体窗和琴头的流苏，把它做进了琴里。</div></div>
   <p class="cap" style="margin-top:5u">示意图。液体的形状按每一段的受力算过。</p>
 </div>''', part=2, sub=ES)
 
