@@ -11,13 +11,9 @@ html, body { height: 100%; background: #fff; overflow: hidden; }
 body { font-family: Helvetica, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", sans-serif; color: #000; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; touch-action: none; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
 #stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%); }
-.title { position: absolute; left: 60px; top: 30px; }
-.title b { font-size: 30px; letter-spacing: .5px; }
-.title span { font-size: 17px; font-weight: 700; color: #959595; margin-left: 10px; }
-.title p { font-size: 13px; color: #5A5A5A; margin-top: 6px; }
 
 /* 放大的触屏 */
-#panel { position: absolute; left: 60px; top: 112px; width: 380px; height: 760px; background: #0b0b0c; color: #fff; border-radius: 38px; padding: 24px 24px 18px; display: flex; flex-direction: column; box-shadow: 0 0 0 2px #7DC8E8, 0 18px 40px rgba(0,0,0,.16); }
+#panel { position: absolute; left: 60px; top: 122px; width: 380px; height: 748px; background: #0b0b0c; color: #fff; border-radius: 38px; padding: 24px 24px 18px; display: flex; flex-direction: column; box-shadow: 0 0 0 2px #7DC8E8, 0 18px 40px rgba(0,0,0,.16); }
 .plab { position: absolute; left: 76px; top: 880px; font-size: 11.5px; color: #959595; }
 .ptop { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #B8B8B8; }
 .pchord { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; height: 84px; }
@@ -48,6 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .piece svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hit { fill: transparent; cursor: pointer; }
 .tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 11px; border: 1.5px solid #000; border-radius: 99px; background: #fff; font-size: 13.5px; white-space: nowrap; transition: background .15s; }
+.tag:hover { background: #f2f2f2; }
 .tag i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #959595; background: #fff; }
 .tag b { font-weight: 700; }
 .tag.ai { background: #B6E1F8; }
@@ -71,12 +68,74 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .cellTxt { font-size: 11px; fill: #5A5A5A; text-anchor: middle; pointer-events: none; }
 .cellTxt.on { fill: #000; font-weight: 700; }
 .pvib { fill: none; stroke: #FFC93C; stroke-width: 2.2; stroke-linecap: round; opacity: 0; pointer-events: none; }
+/* 顶上的四个入口 */
+.view { display: none; } .view.show { display: block; }
+#head { position: absolute; left: 60px; top: 22px; width: 380px; }
+#head b { font-size: 30px; letter-spacing: .5px; cursor: pointer; } #head > span { font-size: 17px; font-weight: 700; color: #959595; margin-left: 10px; }
+#nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+#nav button { height: 34px; border: 1.5px solid #000; border-radius: 99px; font-size: 14px; background: #fff; }
+#nav button:hover { background: #f2f2f2; } #nav button.on { background: #B6E1F8; font-weight: 700; }
+#stage.home #head { width: 1480px; } #stage.home #nav { display: none; }
+
+/* 第一屏 */
+#vHome h1 { position: absolute; left: 60px; top: 78px; font-size: 27px; font-weight: 700; }
+#vHome h1 mark { background: linear-gradient(transparent 56%, #B6E1F8 56%, #B6E1F8 94%, transparent 94%); color: inherit; }
+.card { position: absolute; top: 158px; width: 346px; height: 690px; text-align: center; cursor: pointer; }
+.card .name { display: inline-block; height: 40px; line-height: 40px; padding: 0 24px; border-radius: 99px; background: #E2FF77; font-size: 18px; font-weight: 700; }
+.card .pic { height: 470px; margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+.card .pic img { display: block; mix-blend-mode: multiply; }
+.card p { font-size: 15px; line-height: 1.6; margin-top: 16px; }
+.card .go { display: inline-block; margin-top: 14px; height: 38px; line-height: 35px; padding: 0 26px; border: 1.5px solid #000; border-radius: 99px; font-size: 15px; background: #fff; transition: background .12s; }
+.card:hover .go { background: #B6E1F8; }
+
+/* 弦版的两种装法 */
+#vString.slab .fG, #vString:not(.slab) .fS { display: none; }
+
+/* 电子版 */
+#epanel { position: absolute; left: 60px; top: 122px; width: 380px; height: 752px; border: 2px solid #000; border-radius: 38px; padding: 18px 22px 14px; display: flex; flex-direction: column; background: #fff; }
+#epanel canvas { display: block; touch-action: none; cursor: grab; }
+#epanel .ptop { color: #5A5A5A; }
+#glassMoon { align-self: center; margin: 2px 0 6px; width: 214px; height: 214px; }
+#glassLeaf { position: absolute; right: 20px; top: 24px; width: 92px; height: 700px; }
+#epanel .sec { color: #5A5A5A; margin: 10px 0 6px; }
+#epanel .chip, #epanel .line { border-color: #000; color: #000; background: #fff; }
+#epanel .chip:hover, #epanel .line:hover { background: #f2f2f2; }
+#epanel .chip.on, #epanel .line.on { background: #B6E1F8; }
+#epanel .chips { gap: 6px; } #epanel .chips .chip { font-size: 13px; }
+#epanel .two { grid-template-columns: 1fr 1fr; }
+#emsg { font-size: 13.5px; line-height: 1.5; min-height: 41px; } #emsg.ok { color: #1f7fa8; } #emsg.bad { color: #d6246e; }
+#ebig { font-size: 60px; font-weight: 500; line-height: 66px; letter-spacing: -1px; }
+#ejam { height: 44px; border-radius: 99px; background: #000; color: #fff; font-size: 16px; font-weight: 700; margin-top: 12px; flex: none; } #ejam.on { background: #B6E1F8; color: #000; }
+.tone { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.tone input { flex: 1; min-width: 0; appearance: none; -webkit-appearance: none; height: 26px; background: linear-gradient(#000, #000) center / 100% 1.5px no-repeat; }
+.tone input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #000; background: #B6E1F8; cursor: grab; }
+.tone input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #000; background: #B6E1F8; }
+#vE.moon #glassLeaf, #vE.moon #ebig, #vE.leaf #glassMoon, #vE:not(.moon) .mMoon, #vE:not(.leaf) .mLeaf { display: none; }
+#vE.leaf #epanel { padding-right: 126px; } #epanel .line { font-size: 12.5px; padding: 0 12px; white-space: nowrap; letter-spacing: -.2px; } #vE.leaf #epanel .chips { grid-template-columns: repeat(3, 1fr); }
+.ep { position: absolute; } .ep img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.ep canvas { position: absolute; pointer-events: none; } .ep svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ep img { filter: drop-shadow(0 10px 13px rgba(0,0,0,.13)); }
+.edot { fill: #7DC8E8; stroke: #fff; stroke-width: 4; } .edot.ai { stroke: #000; stroke-width: 3; }
+.ename { font-size: 27px; fill: #5A5A5A; } .ename.on { fill: #000; font-weight: 700; }
+.flash { fill: #7DC8E8; opacity: 0; pointer-events: none; }
+.note { position: absolute; font-size: 12px; line-height: 1.5; color: #5A5A5A; }
 </style>
 </head>
 <body>
-<div id="stage">
-  <div class="title"><b>ORBITA</b><span>能弹的演示</span><p>合起来是一把琴，拆开是这三件，每件都能直接弹。没人弹的那几件，交给 AI。</p></div>
+<div id="stage" class="home">
+  <div id="head"><b id="goHome">ORBITA</b><span>能弹的演示</span>
+    <div id="nav"><button data-v="guitar">吉他</button><button data-v="slab">拼成一块</button><button data-v="moon">月环</button><button data-v="leaf">蕉叶</button></div>
+  </div>
 
+  <div class="view" id="vHome">
+    <h1>弦版学真指法，<mark>电子版放进包就走</mark>。四种样子都能弹。</h1>
+    <div class="card" style="left:60px" data-v="guitar"><span class="name">弦版 吉他</span><div class="pic"><img src="img/string_flat.webp" alt="弦版拆成三件" style="width:346px"></div><p>6 根短弦，指法和真吉他相同。<br>能拆成三件，三个人一起弹。</p><span class="go">弹这把</span></div>
+    <div class="card" style="left:438px" data-v="slab"><span class="name">弦版 拼成一块</span><div class="pic"><img src="img/slab.webp" alt="弦版三件拼成一块" style="width:330px"></div><p>同样的三件并排，平放在桌上。<br>比一张 A4 纸小。</p><span class="go">弹这块</span></div>
+    <div class="card" style="left:816px" data-v="moon"><span class="name">电子版 月环</span><div class="pic"><img src="img/slim_full.webp" alt="月环" style="height:470px"><img src="img/slim_piano.webp" alt="月环下半件的背面" style="height:245px"></div><p>一根手指一个和弦，拨片一拨就是扫弦。<br>圆窗里的液体跟着重力走。</p><span class="go">弹这把</span></div>
+    <div class="card" style="left:1194px" data-v="leaf"><span class="name">电子版 蕉叶</span><div class="pic"><img src="img/leaf_full.webp" alt="蕉叶" style="height:470px"><img src="img/leaf_piano.webp" alt="蕉叶下半件的背面" style="height:215px"></div><p>外形取自古琴的蕉叶式。<br>液体槽是叶脉，下半件翻过来是钢琴。</p><span class="go">弹这把</span></div>
+  </div>
+
+  <div class="view" id="vString">
   <div id="panel">
     <div class="ptop"><span id="capoTop">原调</span><span id="tempo">每分钟 100 拍</span></div>
     <div class="pchord"><b id="chordBig">空弦</b><span id="chordNext"></span></div>
@@ -94,6 +153,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   </div>
   <div class="plab">触屏，放大来看。琴上那一块显示的是同样的内容。</div>
 
+  <div class="fG">
   <div class="piece" id="pBody" style="left:520px;top:25px;width:506px;height:850px"><img src="img/body.webp" alt="主体" draggable="false"><svg id="svgBody" viewBox="0 0 670 1125"></svg></div>
   <button class="tag" id="tagG" style="left:852px;top:44px"><i></i><b>主体</b><span></span></button>
   <p class="hint" style="left:854px;top:86px">在金色的弦上划过去是扫弦，<br>点一根是拨弦。<br>琴颈上点一下是按住一个品位。<br>转盘点一下升一个调。</p>
@@ -111,6 +171,45 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <div class="piece" id="pDrum" style="left:1062px;top:418px;width:232px;height:424px"><img src="img/drum.webp" alt="波纹鼓的正面" draggable="false"><svg id="svgDrum" viewBox="0 0 349 638"></svg></div>
   <p class="face" style="left:1320px;top:398px"><b>反面</b>透明，看得见机芯和夹层</p>
   <div class="piece" id="pDrumBack" style="left:1318px;top:418px;width:231px;height:424px"><img src="img/drum_back.webp" alt="波纹鼓的反面" draggable="false"><svg id="svgDrumBack" viewBox="0 0 467 857"></svg></div>
+  </div>
+    <div class="piece fS" id="pSlab" style="left:486px;top:62px;width:724px;height:812px"><img src="img/slab.webp" alt="三件拼成一块" draggable="false" style="filter:none"><svg id="svgSlab" viewBox="0 0 913 1024"></svg></div>
+    <div class="fS">
+      <button class="tag" id="tagK2" style="left:1240px;top:120px"><i></i><b>钢琴颈</b><span></span></button>
+      <p class="hint" style="left:1242px;top:162px;width:310px">点琴键，或按电脑键盘的 A 到 J。</p>
+      <button class="tag" id="tagG2" style="left:1240px;top:236px"><i></i><b>主体</b><span></span></button>
+      <p class="hint" style="left:1242px;top:278px;width:310px">短颈折进了屏背后，和弦在触屏上点。<br>在金色的弦上划过去是扫弦，点一根是拨弦。<br>转盘点一下升一个调。</p>
+      <button class="tag" id="tagD2" style="left:1240px;top:388px"><i></i><b>波纹鼓</b><span></span></button>
+      <p class="hint" style="left:1242px;top:430px;width:310px">敲波纹，五道波纹五种声音。</p>
+    </div>
+  </div>
+
+  <div class="view" id="vE">
+    <div id="epanel">
+      <div class="ptop"><span>液体窗，放大来看</span><span id="etempo"></span></div>
+      <div id="ebig"></div>
+      <canvas id="glassMoon" width="428" height="428"></canvas><canvas id="glassLeaf" width="184" height="1400"></canvas>
+      <div id="emsg"></div>
+      <div class="sec">带它飞一趟，液体跟着重力走</div>
+      <div class="chips" id="voyage"></div>
+      <div class="sec">音色，和琴上的旋钮是同一个</div>
+      <div class="tone"><span>空灵</span><input id="eknob" type="range" min="-100" max="100" value="0" aria-label="音色"><span>电子</span></div>
+      <div class="sec">说一句。语音还没有做，先点这三句</div>
+      <div class="lines" id="elines"></div>
+      <button id="ejam">开始合奏</button>
+      <div class="two" style="margin-top:12px"><button class="chip" id="elesson">和弦课</button><button class="chip" id="emic">话筒</button></div>
+      <div class="fine" id="eaistatus"></div>
+    </div>
+    <p class="face" style="left:486px;top:36px"><b>合起来</b>一整根</p>
+    <button class="tag" id="etagG" style="left:724px;top:28px"><i></i><b>吉他</b><span></span></button>
+    <button class="tag" id="etagK" style="left:1030px;top:28px"><i></i><b>小钢琴</b><span></span></button>
+    <button class="tag" id="etagD" style="left:1312px;top:28px"><i></i><b>鼓点</b><span></span></button>
+    <p class="face" style="left:1032px;top:70px"><b>正面</b>滑动面</p><p class="face" style="left:1314px;top:70px"><b>背面</b>17 键钢琴</p>
+    <div id="eMoon" class="mMoon"></div><div id="eLeaf" class="mLeaf"></div>
+    <p class="note mMoon" style="left:1032px;top:790px;width:230px">手指滑过去，和弦的音一串响起来，<br>怎么滑都在和弦里。</p>
+    <p class="note mLeaf" style="left:1032px;top:716px;width:230px">手指滑过去，和弦的音一串响起来，<br>怎么滑都在和弦里。<br>圆盘左转空灵，右转电子。</p>
+    <p class="note mMoon" style="left:1314px;top:790px;width:240px">拔下来翻个面，就是钢琴。<br>点琴键，或按电脑键盘的 A 到 J。</p>
+    <p class="note mLeaf" style="left:1314px;top:716px;width:240px">拔下来翻个面，就是钢琴。<br>点琴键，或按电脑键盘的 A 到 J。</p>
+  </div>
 </div>
 
 <script>
@@ -225,7 +324,7 @@ function drumSound(t, kind, gain = 1) {
 
 // ---------- 界面：主体 ----------
 const svgB = $("svgBody"), svgK = $("svgKeys"), svgKB = $("svgKeysBack"), svgD = $("svgDrum"), svgDB = $("svgDrumBack");
-const ui = {};
+const ui = {}, strSurf = [], screens = [], dials = [], drumSurf = [];
 function buildBody() {
   // 琴上的小触屏：盖住效果图里画死的字，换成实时的内容
   el("rect", { x:SCREEN.x, y:SCREEN.y, width:SCREEN.w, height:SCREEN.h, rx:13, fill:"#0b0b0c", stroke:"#7DC8E8", "stroke-width":2.2 }, svgB);
@@ -234,11 +333,10 @@ function buildBody() {
   ui.sCapo = el("text", { x:349, y:263, "text-anchor":"middle", fill:"#B8B8B8", "font-size":11.5 }, svgB);
   ui.lamps = [318, 338.7, 359.3, 380].map(x => el("circle", { cx:x, cy:397, r:5.5, fill:"#6b6b6b" }, svgB));
   ui.gNeck = el("g", {}, svgB);
-  ui.vib = STR_TOP.map(() => [el("path", { class:"vib" }, svgB), el("path", { class:"vib" }, svgB)]);
-  ui.capoDot = el("circle", { r:6, fill:"#7DC8E8", stroke:"#000", "stroke-width":1.4 }, svgB);
+  strSurf.push({ x0:STR_TOP, x1:STR_BOT, y0:STR_Y0, y1:STR_Y1, vib:STR_TOP.map(() => [el("path", { class:"vib" }, svgB), el("path", { class:"vib" }, svgB)]) });
+  screens.push({ chord:ui.sChord, next:ui.sNext, capo:ui.sCapo, big:38, small:26, lamps:ui.lamps }); dials.push({ dot:el("circle", { r:6, fill:"#7DC8E8", stroke:"#000", "stroke-width":1.4 }, svgB), x:DIAL.x, y:DIAL.y, r:66 });
   // 能点的区域
   const neck = el("rect", { class:"hit", x:292, y:22, width:106, height:200 }, svgB);
-  const strumZone = el("rect", { class:"hit", x:284, y:448, width:130, height:500 }, svgB);
   const dial = el("circle", { class:"hit", cx:DIAL.x, cy:DIAL.y, r:DIAL.r }, svgB);
   neck.addEventListener("pointerdown", e => {
     const p = toSvg(svgB, e); const s = nearest(NECK_X, p.x);
@@ -246,22 +344,25 @@ function buildBody() {
     let f = 1; while (f < FRETS && p.y > FRET_Y[f]) f++;
     setFret(s, state.fret[s] === f ? 0 : f);
   });
+  strumArea(svgB, { x:284, y:448, width:130, height:500 }, (s, y) => { const k = Math.max(0, Math.min(1, (y - STR_Y0) / (STR_Y1 - STR_Y0))); return STR_TOP[s] + (STR_BOT[s] - STR_TOP[s]) * k; }, 9);
+  dial.addEventListener("pointerdown", e => setCapo(e.shiftKey ? state.capo - 1 : state.capo + 1));
+}
+function strumArea(svg, at, xAt, tol) {
+  const strumZone = el("rect", { class:"hit", ...at }, svg);
   // 扫弦：按住划过哪一根就拨哪一根，划得越快声音越大
   let dragging = false, lastX = 0, lastT = 0, swept = new Set();
-  const xAt = (s, y) => { const k = Math.max(0, Math.min(1, (y - STR_Y0) / (STR_Y1 - STR_Y0))); return STR_TOP[s] + (STR_BOT[s] - STR_TOP[s]) * k; };
   strumZone.addEventListener("pointerdown", e => {
-    const p = toSvg(svgB, e); dragging = true; strumZone.setPointerCapture(e.pointerId); lastX = p.x; lastT = performance.now(); swept = new Set();
-    const s = nearest(STR_TOP.map((_, i) => xAt(i, p.y)), p.x); if (Math.abs(xAt(s, p.y) - p.x) < 9) { pluck(s); swept.add(s); }
+    const p = toSvg(svg, e); dragging = true; strumZone.setPointerCapture(e.pointerId); lastX = p.x; lastT = performance.now(); swept = new Set();
+    const s = nearest(STR_TOP.map((_, i) => xAt(i, p.y)), p.x); if (Math.abs(xAt(s, p.y) - p.x) < tol) { pluck(s); swept.add(s); }
   });
   strumZone.addEventListener("pointermove", e => {
-    if (!dragging) return; const p = toSvg(svgB, e), t = performance.now(); if (Math.abs(p.x - lastX) < 1) return;
+    if (!dragging) return; const p = toSvg(svg, e), t = performance.now(); if (Math.abs(p.x - lastX) < 1) return;
     const speed = Math.abs(p.x - lastX) / Math.max(1, t - lastT), lo = Math.min(lastX, p.x), hi = Math.max(lastX, p.x);
     const hit = [0,1,2,3,4,5].filter(s => { const x = xAt(s, p.y); return x > lo && x <= hi; }); if (p.x < lastX) hit.reverse();
     hit.forEach((s, i) => { pluck(s, Math.min(1.4, 0.55 + speed * 1.3), i * 0.012); swept.add(s); });
     lastX = p.x; lastT = t;
   });
   ["pointerup", "pointercancel"].forEach(t => strumZone.addEventListener(t, () => { if (dragging) { if (swept.size >= 4) teachOnStrum(); else if (swept.size === 1) teachOnPluck([...swept][0]); } dragging = false; }));
-  dial.addEventListener("pointerdown", e => setCapo(e.shiftKey ? state.capo - 1 : state.capo + 1));
 }
 const toSvg = (svg, e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
 const nearest = (arr, x) => arr.reduce((b, v, i) => Math.abs(v - x) < Math.abs(arr[b] - x) ? i : b, 0);
@@ -272,11 +373,12 @@ function vibrate(s, when, amp) { setTimeout(() => { vib[s].t0 = performance.now(
 function vibFrame(t) {
   let any = false;
   vib.forEach((v, s) => {
-    const dt = (t - v.t0) / 1000, [a, b] = ui.vib[s];
-    if (v.t0 < 0 || dt > 1.2) { a.style.opacity = b.style.opacity = 0; return; }
-    any = true; const amp = v.amp * Math.exp(-dt * 3.4) * (0.75 + 0.25 * Math.cos(dt * 70)), mx = (STR_TOP[s] + STR_BOT[s]) / 2, my = (STR_Y0 + STR_Y1) / 2;
-    a.setAttribute("d", `M${STR_TOP[s]} ${STR_Y0} Q${mx + amp * 2} ${my} ${STR_BOT[s]} ${STR_Y1}`); b.setAttribute("d", `M${STR_TOP[s]} ${STR_Y0} Q${mx - amp * 2} ${my} ${STR_BOT[s]} ${STR_Y1}`);
-    a.style.opacity = b.style.opacity = Math.min(0.9, 0.25 + amp / 4);
+    const dt = (t - v.t0) / 1000, off = v.t0 < 0 || dt > 1.2, amp = off ? 0 : v.amp * Math.exp(-dt * 3.4) * (0.75 + 0.25 * Math.cos(dt * 70)); if (!off) any = true;
+    for (const S of strSurf) {
+      const [a, b] = S.vib[s]; if (off) { a.style.opacity = b.style.opacity = 0; continue; } const mx = (S.x0[s] + S.x1[s]) / 2, my = (S.y0 + S.y1) / 2;
+      a.setAttribute("d", `M${S.x0[s]} ${S.y0} Q${mx + amp * 2} ${my} ${S.x1[s]} ${S.y1}`); b.setAttribute("d", `M${S.x0[s]} ${S.y0} Q${mx - amp * 2} ${my} ${S.x1[s]} ${S.y1}`);
+      a.style.opacity = b.style.opacity = Math.min(0.9, 0.25 + amp / 4);
+    }
   });
   if (any) requestAnimationFrame(vibFrame); else vibOn = false;
 }
@@ -298,13 +400,13 @@ function render() {
     if (state.fret[s]) el("circle", { class:"dot " + (jam.aiShape ? "ai" : "me"), cx:NECK_X[s], cy:(FRET_Y[state.fret[s] - 1] + FRET_Y[state.fret[s]]) / 2, r:6.2 }, g);
   }
   for (const [s, f] of tg) el("circle", { class:"target", cx:NECK_X[s], cy:f ? (FRET_Y[f - 1] + FRET_Y[f]) / 2 : 32, r:f ? 8.5 : 6 }, g);
-  const ang = (-90 + state.capo * 32) * Math.PI / 180; ui.capoDot.setAttribute("cx", DIAL.x + 66 * Math.cos(ang)); ui.capoDot.setAttribute("cy", DIAL.y + 66 * Math.sin(ang));
+  const ang = (-90 + state.capo * 32) * Math.PI / 180; for (const d of dials) { d.dot.setAttribute("cx", d.x + d.r * Math.cos(ang)); d.dot.setAttribute("cy", d.y + d.r * Math.sin(ang)); }
   const capoTxt = state.capo ? "升 " + state.capo + " 个半音" : "原调";
-  $("capoV").textContent = $("capoTop").textContent = capoTxt; ui.sCapo.textContent = capoTxt;
+  $("capoV").textContent = $("capoTop").textContent = capoTxt; for (const S of screens) S.capo.textContent = capoTxt;
   document.querySelectorAll("#chords .chip").forEach(b => { b.classList.toggle("on", !jam.aiShape && !!state.shape && b.dataset.chord === state.shape); b.classList.toggle("ai", !!jam.aiShape && b.dataset.chord === jam.aiShape); b.classList.toggle("target", teach.on && !!curStep().chord && b.dataset.chord === curStep().chord); });
-  const name = shownChord(); $("chordBig").textContent = ui.sChord.textContent = name;
-  ui.sChord.setAttribute("font-size", name.length > 2 ? 26 : 38);
-  const nx = !teach.on && aiPlays("G") && jam.aiShape && jam.nextShape ? "→ " + transposed(jam.nextShape) : ""; $("chordNext").textContent = ui.sNext.textContent = nx;
+  const name = shownChord(); $("chordBig").textContent = name;
+  for (const S of screens) { S.chord.textContent = name; S.chord.setAttribute("font-size", name.length > 2 ? S.small : S.big); }
+  const nx = !teach.on && aiPlays("G") && jam.aiShape && jam.nextShape ? "→ " + transposed(jam.nextShape) : ""; $("chordNext").textContent = nx; for (const S of screens) S.next.textContent = nx;
 }
 function shownChord() {
   const st = curStep(); if (st) return st.chord ? transposed(st.chord) : NOTE[(OPEN_MIDI[st.string] + state.capo + st.fret) % 12];   // 上课时显示这一步要弹的
@@ -314,27 +416,28 @@ function shownChord() {
 }
 
 // ---------- 界面：钢琴颈和波纹鼓 ----------
-const KEY0 = 48, WHITE = [0,2,4,5,7,9,11], BLACKS = [1,3,6,8,10]; const keyEl = {};
+const KEY0 = 48, WHITE = [0,2,4,5,7,9,11], BLACKS = [1,3,6,8,10]; const keyEls = {};
+function addKey(g, midi, at, before) { const r = el("rect", { class:"hit", ...at, "data-midi":midi }); before ? g.insertBefore(r, before) : g.appendChild(r); (keyEls[midi] = keyEls[midi] || []).push(r); return r; }
+function keyDrag(svg, play) {                         // 按住划过去可以连着弹
+  let down = false; svg.addEventListener("pointerdown", e => { const m = e.target.dataset.midi; if (m) { down = true; if (e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId); play(+m); } });
+  svg.addEventListener("pointerover", e => { if (down && e.buttons) { const m = e.target.dataset.midi; if (m) play(+m); } }); addEventListener("pointerup", () => down = false);
+}
 function buildKeys() {
   const gk = ui.gKeys = el("g", {}, svgK);
-  for (let i = 0; i < 14; i++) { const midi = KEY0 + 12 * Math.floor(i / 7) + WHITE[i % 7]; keyEl[midi] = el("rect", { class:"hit", x:WHITE_X[i], y:18, width:WHITE_X[i + 1] - WHITE_X[i], height:91, rx:4, "data-midi":midi }, gk); }
+  for (let i = 0; i < 14; i++) { const midi = KEY0 + 12 * Math.floor(i / 7) + WHITE[i % 7]; addKey(gk, midi, { x:WHITE_X[i], y:18, width:WHITE_X[i + 1] - WHITE_X[i], height:91, rx:4 }); }
   const gb = el("g", { class:"kb" }, gk);
-  BLACK_X.forEach(([a, b], i) => { const midi = KEY0 + 12 * Math.floor(i / 5) + BLACKS[i % 5]; keyEl[midi] = el("rect", { class:"hit", x:a, y:18, width:b - a, height:48, rx:3, "data-midi":midi }, gb); });
-  let down = false;
-  svgK.addEventListener("pointerdown", e => { down = true; const m = e.target.dataset.midi; if (m) playKey(+m); });
-  svgK.addEventListener("pointerover", e => { if (down && e.buttons) { const m = e.target.dataset.midi; if (m) playKey(+m); } });
-  addEventListener("pointerup", () => down = false);
+  BLACK_X.forEach(([a, b], i) => { const midi = KEY0 + 12 * Math.floor(i / 5) + BLACKS[i % 5]; addKey(gb, midi, { x:a, y:18, width:b - a, height:48, rx:3 }); });
+  keyDrag(svgK, playKey);
 }
-const foldKey = m => { while (m < KEY0) m += 12; while (m > KEY0 + 23) m -= 12; return m; };
+const foldKey = m => { const lo = isE() ? 60 : KEY0, hi = isE() ? 76 : KEY0 + 23; while (m < lo) m += 12; while (m > hi) m -= 12; return m; };
 function flashKey(midi, delay = 0, ms = 160, byAI = false) {
-  const k = keyEl[midi]; if (!k) return;
-  setTimeout(() => { k.classList.add("kdown"); k.classList.toggle("ai", byAI); k.classList.remove("hit"); setTimeout(() => { k.classList.remove("kdown", "ai"); k.classList.add("hit"); }, ms); }, delay);
+  for (const k of keyEls[midi] || []) setTimeout(() => { k.classList.add("kdown"); k.classList.toggle("ai", byAI); k.classList.remove("hit"); setTimeout(() => { k.classList.remove("kdown", "ai"); k.classList.add("hit"); }, ms); }, delay);
 }
 function playKey(midi) {
   audio(); takeOver("K"); jam.keysAt = now(); jam.mel.push({ pc: midi % 12, t: now(), w: 1 });
   keyTone(ctx.currentTime, midi, 0.9, 0.16); flashKey(midi);
 }
-function keyTone(t, midi, dur, gain) { tone(t, midiHz(midi), { dur, gain }); tone(t, midiHz(midi + 12), { type:"sine", dur: dur * 0.6, gain: gain * 0.25 }); }
+function keyTone(t, midi, dur, gain) { if (isE()) { const d = Math.max(0, t - ctx.currentTime) * 1000; eGlow(midi, d); return eVoice(t, midi, 0.42, 1.4); } tone(t, midiHz(midi), { dur, gain }); tone(t, midiHz(midi + 12), { type:"sine", dur: dur * 0.6, gain: gain * 0.25 }); }
 
 // ---------- 钢琴颈的反面：口袋吉他。左手按一格是一个和弦，右手扫 6 根短弦 ----------
 // 品丝按真吉他的位置排：离琴枕的距离是 648 × (1 − 2^(−n/12)) 毫米，琴枕在右端，第 8 品挨着左端的接口
@@ -406,20 +509,20 @@ function shakeDrum() {                                  // 摇一下：沙子先
 function speakerPulse(delay = 0) { setTimeout(() => { const c = ui.spk, t0 = performance.now(); const step = t => { const k = (t - t0) / 260; if (k >= 1) { c.setAttribute("opacity", 0); return; } c.setAttribute("opacity", 0.7 * (1 - k)); c.setAttribute("r", SPEAKER.r + 14 * k); requestAnimationFrame(step); }; requestAnimationFrame(step); }, delay); }
 function buildDrum() {
   const d = el("defs", {}, svgD), cp = el("clipPath", { id:"drumClip" }, d); el("polygon", { points:DRUM_OUTLINE }, cp);
-  ui.gDrum = el("g", { "clip-path":"url(#drumClip)" }, svgD);
+  const surf = { g:el("g", { "clip-path":"url(#drumClip)" }, svgD), xy:ZONE_XY, r:70 }; drumSurf.push(surf);
   const hit = el("polygon", { class:"hit", points:DRUM_OUTLINE }, svgD);
-  hit.addEventListener("pointerdown", e => { const p = toSvg(svgD, e); hitDrum(zoneAt(p.x, p.y), p.x, p.y); });
+  hit.addEventListener("pointerdown", e => { const p = toSvg(svgD, e); hitDrum(zoneAt(p.x, p.y), p.x, p.y, surf); });
 }
 const zoneAt = (x, y) => { const v = y + 0.38 * x; let z = 0; while (z < 4 && v > DRUM_SPLIT[z]) z++; return z; };
 const ZONE_XY = [[110, 100], [160, 150], [170, 265], [165, 372], [150, 480]];
-function ripple(x, y, byAI, delay = 0) {
+function ripple(x, y, byAI, delay = 0, S = drumSurf[0]) {
   setTimeout(() => {
-    const c = el("circle", { class:"ripple", cx:x, cy:y, r:8, stroke: byAI ? "#7DC8E8" : "#5A5A5A" }, ui.gDrum), t0 = performance.now();
-    const step = t => { const k = (t - t0) / 420; if (k >= 1) return c.remove(); c.setAttribute("r", 8 + 70 * k); c.style.opacity = 0.8 * (1 - k); requestAnimationFrame(step); }; requestAnimationFrame(step);
+    const c = el("circle", { class:"ripple", cx:x, cy:y, r:8, stroke: byAI ? "#7DC8E8" : "#5A5A5A" }, S.g), t0 = performance.now();
+    const step = t => { const k = (t - t0) / 420; if (k >= 1) return c.remove(); c.setAttribute("r", 8 + S.r * k); c.style.opacity = 0.8 * (1 - k); requestAnimationFrame(step); }; requestAnimationFrame(step);
   }, delay);
 }
-function hitDrum(zone, x, y) { audio(); takeOver("D"); drumSound(ctx.currentTime, DRUM_KINDS[zone], 1.4); ripple(x, y, false); speakerPulse(); }
-function aiDrum(t, kind) { drumSound(t, kind); const z = DRUM_KINDS.indexOf(kind); const late = Math.max(0, (t - ctx.currentTime) * 1000); ripple(ZONE_XY[z][0], ZONE_XY[z][1], true, late); speakerPulse(late); }
+function hitDrum(zone, x, y, S) { audio(); takeOver("D"); drumSound(ctx.currentTime, DRUM_KINDS[zone], 1.4); S ? ripple(x, y, false, 0, S) : drumSurf.forEach(q => ripple(q.xy[zone][0], q.xy[zone][1], false, 0, q)); speakerPulse(); }
+function aiDrum(t, kind) { drumSound(t, kind); const z = DRUM_KINDS.indexOf(kind); const late = Math.max(0, (t - ctx.currentTime) * 1000); if (isE()) { if (kind !== "hat") setTimeout(() => liquidKick(kind === "kick" ? 1 : 0.6), late); return; } drumSurf.forEach(q => ripple(q.xy[z][0], q.xy[z][1], true, late, q)); speakerPulse(late); }
 
 // ================= 合奏：没人弹的那几件，AI 来弹 =================
 const jam = { on:false, beat:0, nextT:0, timer:null, keysAt:-1e9, voiceAt:-1e9, onsets:[], humanBeat:0, lastOnset:-1e9, aiShape:null, mel:[], bar:null, nextBar:null, genBusy:false, fallback:true, lastChord:"C", loopI:0 };
@@ -428,7 +531,7 @@ const ai = { state:"off", rnn:null, msg:"" };
 const LOOP = ["C", "G", "Am", "F"], BASE_BEAT = 0.6;
 const aiPlays = p => jam.on && aiOn[p];
 // 拿走哪一件，哪一件就归你弹
-function takeOver(p) { if (!jam.on || !aiOn[p]) return; aiOn[p] = false; if (p === "G") { jam.aiShape = null; render(); } renderJam(); }
+function takeOver(p) { if (!jam.on || !aiOn[p]) return; aiOn[p] = false; if (p === "G") { jam.aiShape = null; isE() ? renderE() : render(); } renderJam(); }
 
 // 认和弦：用音级的权重去比 24 个大小三和弦
 const TRIADS = []; for (let r = 0; r < 12; r++) { TRIADS.push({ name: NOTE[r].replace("♯","#"), pcs:[r,(r+4)%12,(r+7)%12] }); TRIADS.push({ name: NOTE[r].replace("♯","#") + "m", pcs:[r,(r+3)%12,(r+7)%12] }); }
@@ -438,11 +541,11 @@ function bestChord(weights, candidates, prev) {
     if (c.name === prev) sc += 0.25; if (sc > bs) { bs = sc; best = c; } }
   return bs > 0 ? best : null;
 }
-const heldWeights = () => { const w = new Array(12).fill(0); for (let s = 0; s < 6; s++) if (!state.muted[s]) w[pitchOf(s) % 12] += 1; return w; };
-const heldPitches = () => [0,1,2,3,4,5].filter(s => !state.muted[s]).map(s => pitchOf(s));
+const heldWeights = () => { const w = new Array(12).fill(0); if (isE()) { ePcs(E.deg).forEach(p => w[p] = 1); return w; } for (let s = 0; s < 6; s++) if (!state.muted[s]) w[pitchOf(s) % 12] += 1; return w; };
+const heldPitches = () => isE() ? eVoicing(E.deg) : [0,1,2,3,4,5].filter(s => !state.muted[s]).map(s => pitchOf(s));
 function melodyWeights() { const t = now(), w = new Array(12).fill(0); jam.mel = jam.mel.filter(m => t - m.t < 8); for (const m of jam.mel) w[m.pc] += m.w * Math.pow(0.5, (t - m.t) / 2); return w; }
 const shapeCandidates = () => Object.keys(CHORDS).map(shape => { const w = new Array(12).fill(0); CHORDS[shape].forEach((m, s) => { if (m >= 0) w[(OPEN_MIDI[s] + state.capo + m) % 12] += 1; }); const tri = bestChord(w, TRIADS, null); return { shape, name: tri.name, pcs: tri.pcs }; });
-function currentChordName() { if (jam.aiShape) return jam.lastChord; const c = bestChord(heldWeights(), TRIADS, jam.lastChord); if (c) jam.lastChord = c.name; return jam.lastChord; }
+function currentChordName() { if (isE()) return jam.lastChord = E_NAMES[E.deg]; if (jam.aiShape) return jam.lastChord; const c = bestChord(heldWeights(), TRIADS, jam.lastChord); if (c) jam.lastChord = c.name; return jam.lastChord; }
 
 // 跟人的速度：最近几次扫弦的间隔
 function noteOnset() {
@@ -470,7 +573,7 @@ async function loadModel() {
 async function genBar(chord) {
   if (!ai.rnn || jam.genBusy) return; jam.genBusy = true;
   try {
-    const root = Math.max(0, NOTE.map(n => n.replace("♯","#")).indexOf(chord.replace("m","")));
+    const root = Math.max(0, NOTE.map(n => n.replace("♯","#")).indexOf(chord.replace(/dim$|m$/, "")));
     const last = jam.bar && jam.bar.notes.length ? jam.bar.notes[jam.bar.notes.length - 1].pitch : 60 + root;
     const seed = { notes:[{ pitch:last, quantizedStartStep:0, quantizedEndStep:2 }], quantizationInfo:{ stepsPerQuarter:4 }, totalQuantizedSteps:2 };
     const seq = await ai.rnn.continueSequence(seed, 16, 1.1, [chord]);
@@ -494,7 +597,7 @@ function schedule() {
   while (jam.nextT < ctx.currentTime + 0.12) {
     const t = jam.nextT, b = jam.beat, bs = beatSec();
     if (aiOn.D) { if (b % 4 === 0) aiDrum(t, "kick"); if (b % 4 === 2) aiDrum(t, "snare"); aiDrum(t + bs / 2, "hat"); }
-    if (aiOn.G) machineGuitar(t, b); else if (jam.aiShape) { jam.aiShape = null; render(); }
+    if (aiOn.G) isE() ? machineE(t, b) : machineGuitar(t, b); else if (jam.aiShape) { jam.aiShape = null; render(); }
     if (!aiOn.G && !aiOn.K && !aiOn.D) tone(t, b % 4 === 0 ? 1500 : 1100, { type:"sine", dur:0.04, gain:0.035 });   // 三件都有人弹，只给一个很轻的拍点
     if (aiOn.K) {
       const chord = currentChordName(), late = Math.max(0, t - ctx.currentTime) * 1000;
@@ -511,18 +614,20 @@ function schedule() {
 }
 const LINES = [["「我弹吉他，钢琴和鼓交给你。」", { G:false, K:true, D:true }], ["「我只弹钢琴，你用吉他和鼓配。」", { G:true, K:false, D:true }], ["「三件我们自己弹，你只管对齐。」", { G:false, K:false, D:false }]];
 function renderJam() {
-  for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"]]) { const on = aiPlays(p); $(id).classList.toggle("ai", on); $(id).lastChild.textContent = on ? "AI 在弹" : "你来弹"; }
-  ["G", "K", "D"].forEach((p, i) => ui.lamps[i].setAttribute("fill", aiPlays(p) ? "#FDDE03" : "#6b6b6b")); ui.lamps[3].setAttribute("fill", mic.on ? "#FF7FBF" : "#6b6b6b");
+  const EV = isE();
+  for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"], ["G", "tagG2"], ["K", "tagK2"], ["D", "tagD2"], ["G", "etagG"], ["K", "etagK"], ["D", "etagD"]]) { const on = aiPlays(p); $(id).classList.toggle("ai", on); $(id).lastChild.textContent = id === "etagD" ? (on ? "AI 在打" : "没有开") : on ? "AI 在弹" : "你来弹"; }
+  for (const S of screens) { ["G", "K", "D"].forEach((p, i) => S.lamps[i].setAttribute("fill", aiPlays(p) ? "#FDDE03" : "#6b6b6b")); S.lamps[3].setAttribute("fill", mic.on ? "#FF7FBF" : "#6b6b6b"); }
   document.querySelectorAll("#lines .line").forEach((b, i) => b.classList.toggle("on", jam.on && ["G", "K", "D"].every(p => aiOn[p] === LINES[i][1][p])));
+  document.querySelectorAll("#elines .line").forEach((b, i) => b.classList.toggle("on", jam.on && ["G", "K", "D"].every(p => aiOn[p] === E_LINES[i][1][p]))); $("ejam").textContent = jam.on ? "停止合奏" : "开始合奏"; $("ejam").classList.toggle("on", jam.on);
   $("jam").textContent = jam.on ? "停止合奏" : "开始合奏"; $("jam").classList.toggle("on", jam.on);
-  $("tempo").textContent = "每分钟 " + Math.round(60 / beatSec()) + " 拍" + (following() ? "，跟着你" : "");
-  $("aistatus").textContent = !jam.on ? "开始合奏以后，亮着黄灯的那几件由 AI 来弹。你碰哪一件，哪一件就归你。" : ({ off:"", loading:"钢琴的 AI 模型正在加载，先用分解和弦代替。", ready:"钢琴由 Magenta 的 ImprovRNN 模型按当前和弦现编。鼓是固定节奏型，AI 弹吉他是按规则选和弦。", none:"钢琴用分解和弦代替。" + ai.msg })[ai.state];
+  $("etempo").textContent = $("tempo").textContent = "每分钟 " + Math.round(60 / beatSec()) + " 拍" + (following() ? "，跟着你" : "");
+  $("eaistatus").textContent = $("aistatus").textContent = !jam.on ? (EV ? "开始合奏以后，没人弹的那一件由 AI 来弹。你碰哪一件，哪一件就归你。" : "开始合奏以后，亮着黄灯的那几件由 AI 来弹。你碰哪一件，哪一件就归你。") : ({ off:"", loading:"钢琴的 AI 模型正在加载，先用分解和弦代替。", ready:"钢琴由 Magenta 的 ImprovRNN 模型按当前和弦现编。鼓是固定节奏型，AI 弹吉他是按规则选和弦。", none:"钢琴用分解和弦代替。" + ai.msg })[ai.state];
 }
 function setJam(on) {
   audio(); if (on === jam.on) return renderJam(); jam.on = on;
-  if (on) { jam.nextT = ctx.currentTime + 0.1; jam.beat = 0; jam.timer = setInterval(schedule, 25); loadModel(); if (!teach.on) say("合奏开始了。亮黄灯的那几件是 AI 在弹，你碰哪一件，哪一件就归你。"); }
-  else { clearInterval(jam.timer); jam.aiShape = null; if (!teach.on) say("点一个和弦，再到琴上扫弦。"); }
-  render(); renderJam();
+  if (on) { jam.nextT = ctx.currentTime + 0.1; jam.beat = 0; jam.timer = setInterval(schedule, 25); loadModel(); if (!teach.on && !eTeach.on) say("合奏开始了。标着 AI 的那几件是它在弹，你碰哪一件，哪一件就归你。"); }
+  else { clearInterval(jam.timer); jam.aiShape = null; if (!teach.on && !eTeach.on) say(isE() ? E_HELLO : "点一个和弦，再到琴上扫弦。"); }
+  isE() ? renderE() : render(); renderJam();
 }
 
 // ---------- 话筒：听人唱的音高 ----------
@@ -541,7 +646,7 @@ async function micOn() {
   try {
     audio(); const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
     mic.an = ctx.createAnalyser(); mic.an.fftSize = 2048; ctx.createMediaStreamSource(stream).connect(mic.an); mic.buf = new Float32Array(2048);
-    mic.on = true; $("mic").classList.add("on"); say("话筒开了。哼一句，它会听出你唱的是哪个音。"); renderJam();
+    mic.on = true; $("mic").classList.add("on"); $("emic").classList.add("on"); say("话筒开了。哼一句，它会听出你唱的是哪个音。"); renderJam();
     setInterval(() => {
       mic.an.getFloatTimeDomainData(mic.buf); const hz = detectPitch(mic.buf, ctx.sampleRate); if (!hz) { mic.last = 0; return; }
       const midi = Math.round(69 + 12 * Math.log2(hz / 440));
@@ -565,7 +670,7 @@ function teachTargets() {                       // 现在要亮哪些位置，�
   if (st.chord) { const f = fingersOf(st).map(x => [x.s, x.m]); return teach.slow ? f.filter(([s, p]) => state.fret[s] !== p).slice(0, 1) : f; }
   return [[st.string, st.fret]];
 }
-function say(t, cls = "") { $("msg").textContent = t; $("msg").className = cls; }
+function say(t, cls = "") { for (const id of ["msg", "emsg"]) { $(id).textContent = t; $(id).className = cls; } }
 function teachStart(id) {
   audio(); if (aiOn.G) takeOver("G"); teach.id = id; teach.on = true; teach.i = 0; teach.miss = 0; teach.slow = false; teach.clean = 0; teachEnter();
 }
@@ -610,22 +715,301 @@ function buildPanel() {
   $("lessonChords").onclick = () => teach.on && teach.id === "chords" ? teachStop() : teachStart("chords");
   $("lessonTwinkle").onclick = () => teach.on && teach.id === "twinkle" ? teachStop() : teachStart("twinkle");
   $("mic").onclick = micOn;
-  for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"]]) $(id).onclick = () => { const on = !aiPlays(p); aiOn[p] = on; if (!on && p === "G") jam.aiShape = null; if (on && !jam.on) { for (const q of ["G", "K", "D"]) if (q !== p) aiOn[q] = false; setJam(true); } render(); renderJam(); };
+  for (const [p, id] of [["G", "tagG"], ["K", "tagK"], ["D", "tagD"], ["G", "tagG2"], ["K", "tagK2"], ["D", "tagD2"]]) $(id).onclick = () => { const on = !aiPlays(p); aiOn[p] = on; if (!on && p === "G") jam.aiShape = null; if (on && !jam.on) { for (const q of ["G", "K", "D"]) if (q !== p) aiOn[q] = false; setJam(true); } render(); renderJam(); };
 }
 const KEYROW = { KeyA:0, KeyW:1, KeyS:2, KeyE:3, KeyD:4, KeyF:5, KeyT:6, KeyG:7, KeyY:8, KeyH:9, KeyU:10, KeyJ:11 };
 const DRUMROW = { KeyZ:4, KeyX:3, KeyC:2, KeyV:1, KeyB:0 };
 addEventListener("keydown", e => {
-  if (e.repeat || e.metaKey || e.ctrlKey) return;
+  if (e.repeat || e.metaKey || e.ctrlKey || view === "home") return;
+  if (isE()) {                                       // 电子版：数字 1 到 7 是七个和弦点，空格拨一下，A 到 J 是琴键
+    if (e.code === "Space") { e.preventDefault(); eStrum(!e.shiftKey); } else if (/^Digit[1-7]$/.test(e.code)) { ePress(+e.code.slice(5) - 1); eStrum(true, 0.5, false, 0, false); } else if (e.code in KEYROW) eKey(60 + KEYROW[e.code]); return;
+  }
   if (e.code === "Space") { e.preventDefault(); strum(!e.shiftKey); }
   else if (/^Digit[1-6]$/.test(e.code)) { const s = 6 - +e.code.slice(5); pluck(s); teachOnPluck(s); }      // 数字几就是几弦
   else if (e.code in KEYROW) playKey(KEY0 + 12 + KEYROW[e.code]);
-  else if (e.code in DRUMROW) { const z = DRUMROW[e.code]; hitDrum(z, ZONE_XY[z][0], ZONE_XY[z][1]); }
+  else if (e.code in DRUMROW) { const z = DRUMROW[e.code]; hitDrum(z); }
 });
+// ---------- 液体窗：一团黑色的磁流体，按重力和航行的加速度流动 ----------
+// 双密度松弛法的粒子流体：密的地方互相推开，稀的地方互相拉近，没有重力时自己缩成一团。单位是图片像素。
+function makeLiquid(shape) {
+  const H = shape.h, N = shape.n, px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), ox = new Float32Array(N), oy = new Float32Array(N);
+  const REST = 3.1, K = 0.055 * H, KN = 0.11 * H, VISC = 0.10;
+  for (let i = 0; i < N; i++) { const p = shape.seed(i / N, (i * 0.618034) % 1); px[i] = p[0]; py[i] = p[1]; }
+  const L = { gx:0, gy:0.35, cx:0, cy:0, pull:0, shakeAmp:0, round:false, drag:0.992, driftA:0, driftV:0, driftD:0, driftMax:0, dx:0, dy:0, px, py, N };
+  const cell = new Map(), key = (a, b) => a * 4096 + b;
+  L.step = () => {
+    if (L.driftA) { L.driftV += L.driftA; L.driftD = Math.min(L.driftMax, L.driftD + L.driftV); }      // 空间站点火：液团相对琴身匀加速漂开
+    const sh = L.shakeAmp;
+    for (let i = 0; i < N; i++) {
+      let ax = L.gx, ay = L.gy;
+      if (L.pull) { ax += (L.cx + L.driftD * L.dx - px[i]) * L.pull; ay += (L.cy + L.driftD * L.dy - py[i]) * L.pull; }
+      if (sh) { ax += (Math.random() - 0.5) * sh; ay += (Math.random() - 0.5) * sh; }
+      vx[i] = (vx[i] + ax) * L.drag; vy[i] = (vy[i] + ay) * L.drag;
+      const sp = Math.hypot(vx[i], vy[i]), mx = H * 0.45; if (sp > mx) { vx[i] *= mx / sp; vy[i] *= mx / sp; }
+    }
+    cell.clear();
+    for (let i = 0; i < N; i++) { ox[i] = px[i]; oy[i] = py[i]; px[i] += vx[i]; py[i] += vy[i]; const k = key(Math.floor(px[i] / H) + 64, Math.floor(py[i] / H) + 64); const c = cell.get(k); c ? c.push(i) : cell.set(k, [i]); }
+    const near = [];
+    for (let i = 0; i < N; i++) {
+      near.length = 0; let d = 0, dn = 0; const gx = Math.floor(px[i] / H) + 64, gy = Math.floor(py[i] / H) + 64;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const c = cell.get(key(gx + a, gy + b)); if (c) for (const j of c) if (j !== i) { const dx = px[j] - px[i], dy = py[j] - py[i], r = Math.hypot(dx, dy); if (r < H) { const q = 1 - r / H; d += q * q; dn += q * q * q; near.push(j, dx, dy, r, q); } } }
+      const P = K * (d - REST) / 10, PN = KN * dn / 10; let sx = 0, sy = 0;
+      for (let k = 0; k < near.length; k += 5) {
+        const j = near[k], q = near[k + 4], r = near[k + 3] || 1e-3, D = 0.5 * (P * q + PN * q * q), ux = near[k + 1] / r * D, uy = near[k + 2] / r * D;
+        px[j] += ux; py[j] += uy; sx -= ux; sy -= uy;
+        const w = VISC * q * 0.5, dvx = (vx[j] - vx[i]) * w, dvy = (vy[j] - vy[i]) * w; vx[i] += dvx; vy[i] += dvy; vx[j] -= dvx; vy[j] -= dvy;
+        px[i] += dvx * 0.5; py[i] += dvy * 0.5; px[j] -= dvx * 0.5; py[j] -= dvy * 0.5;
+      }
+      px[i] += sx; py[i] += sy;
+    }
+    if (L.round && shape.slot) {                          // 液柱两头：液体不沾玻璃，没有重力时表面张力把两头收成半圆
+      const R = shape.slot; let top = 1e9, bot = -1e9; for (let i = 0; i < N; i++) { if (py[i] < top) top = py[i]; if (py[i] > bot) bot = py[i]; }
+      for (let i = 0; i < N; i++) { const d = Math.min(py[i] - top, bot - py[i]); if (d < R) { const w = Math.sqrt(Math.max(0, R * R - (R - d) * (R - d))) + 2, c = leafX(py[i]); if (px[i] > c + w) px[i] += (c + w - px[i]) * 0.5; else if (px[i] < c - w) px[i] += (c - w - px[i]) * 0.5; } }
+    }
+    for (let i = 0; i < N; i++) { const p = shape.clamp(px[i], py[i]); px[i] = p[0]; py[i] = p[1]; vx[i] = px[i] - ox[i]; vy[i] = py[i] - oy[i]; }
+  };
+  L.kick = (a, dirx = 0, diry = -1) => { for (let i = 0; i < N; i++) { const w = 0.5 + Math.random(); vx[i] += dirx * a * w + (Math.random() - 0.5) * a * 0.7; vy[i] += diry * a * w; } };
+  return L;
+}
+const SHAPE_MOON = { h:25, n:118, box:[133, 929, 237, 237], seed:(u, v) => { const y = 1085 + 60 * u, w = Math.sqrt(108 * 108 - (y - 1047) * (y - 1047)); return [251.5 + (v * 2 - 1) * w, y]; },
+  clamp:(x, y) => { const dx = x - 251.5, dy = y - 1047, r = Math.hypot(dx, dy); return r > 111 ? [251.5 + dx / r * 111, 1047 + dy / r * 111] : [x, y]; } };
+const LEAF_C = [[299, 249], [400, 249.5], [500, 252], [600, 257.5], [700, 265], [800, 273], [900, 280], [1000, 284.5], [1100, 287], [1206, 288]];
+const leafX = y => { let i = 0; while (i < LEAF_C.length - 2 && y > LEAF_C[i + 1][0]) i++; const [y0, x0] = LEAF_C[i], [y1, x1] = LEAF_C[i + 1], k = Math.max(0, Math.min(1, (y - y0) / (y1 - y0))); return x0 + (x1 - x0) * k; };
+const SHAPE_LEAF = { h:25, n:150, slot:28, box:[205, 258, 130, 990], seed:(u, v) => { const y = 900 + 320 * u; return [leafX(y) + (v - 0.5) * 50, y]; },
+  clamp:(x, y) => { const R = 28, yc = Math.max(299, Math.min(1206, y)), cx = leafX(yc), dx = x - cx, dy = y - yc, r = Math.hypot(dx, dy); return r > R ? [cx + dx / r * R, yc + dy / r * R] : [x, y]; } };
+
+// ================= 弦版的另一种装法：三件并排拼成一块 =================
+const SLAB_X = [293.5, 320.5, 347.5, 374.5, 401.5, 428.5], SLAB_Y0 = 376, SLAB_Y1 = 777;
+const SLAB_WHITE = [33, 92, 153, 214, 275, 340, 403, 464, 526, 592, 656, 720, 787, 853, 949];
+const SLAB_BLACK = [[71,111],[133,174],[253,293],[317,358],[381,422],[502,543],[571,612],[697,738],[765,807],[833,875]];
+const SLAB_DRUM = "478,378 486,360 502,358 545,369 600,379 652,372 697,354 714,360 765,440 818,548 848,615 858,678 851,740 815,808 758,866 694,904 602,936 504,950 482,942", SLAB_SPLIT = [628, 752, 868, 986];
+function buildSlab() {
+  const svg = $("svgSlab"), gk = el("g", {}, svg), gb = el("g", { class:"kb" }, gk);
+  for (let i = 0; i < 14; i++) addKey(gk, KEY0 + 12 * Math.floor(i / 7) + WHITE[i % 7], { x:42, y:SLAB_WHITE[i], width:195, height:SLAB_WHITE[i + 1] - SLAB_WHITE[i], rx:4 }, gb);
+  SLAB_BLACK.forEach(([a, b], i) => addKey(gb, KEY0 + 12 * Math.floor(i / 5) + BLACKS[i % 5], { x:117, y:a, width:120, height:b - a, rx:4 }));
+  keyDrag(svg, playKey);
+  el("rect", { x:267, y:32, width:186, height:287, rx:15, fill:"#0b0b0c" }, svg);
+  const t = (y, size, fill) => el("text", { x:360, y, "text-anchor":"middle", fill, "font-size":size }, svg);
+  screens.push({ chord:t(176, 66, "#fff"), next:t(228, 30, "#B6E1F8"), capo:t(76, 18, "#B8B8B8"), big:66, small:44, lamps:[312, 344, 376, 408].map(x => el("circle", { cx:x, cy:286, r:8, fill:"#6b6b6b" }, svg)) });
+  strSurf.push({ x0:SLAB_X, x1:SLAB_X, y0:SLAB_Y0, y1:SLAB_Y1, vib:SLAB_X.map(() => [el("path", { class:"vib" }, svg), el("path", { class:"vib" }, svg)]) });
+  strumArea(svg, { x:268, y:366, width:186, height:420 }, s => SLAB_X[s], 12);
+  dials.push({ dot:el("circle", { r:9, fill:"#7DC8E8", stroke:"#000", "stroke-width":1.6 }, svg), x:613, y:206, r:96 });
+  el("circle", { class:"hit", cx:613, cy:206, r:132 }, svg).addEventListener("pointerdown", e => setCapo(e.shiftKey ? state.capo - 1 : state.capo + 1));
+  const cp = el("clipPath", { id:"slabClip" }, el("defs", {}, svg)); el("polygon", { points:SLAB_DRUM }, cp);
+  const surf = { g:el("g", { "clip-path":"url(#slabClip)" }, svg), xy:[[600, 420], [620, 510], [640, 610], [640, 720], [600, 840]], r:110 }; drumSurf.push(surf);
+  el("polygon", { class:"hit", points:SLAB_DRUM }, svg).addEventListener("pointerdown", e => { const p = toSvg(svg, e), v = p.y + 0.32 * p.x; let z = 0; while (z < 4 && v > SLAB_SPLIT[z]) z++; hitDrum(z, p.x, p.y, surf); });
+}
+
+// ================= 电子版：月环和蕉叶 =================
+// 7 个和弦点是一个调里的七个和弦，从上到下是 C Dm Em F G Am B°，一根手指按一个
+const E = { deg:0, knob:0, m:null, stage:"pad", flashes:[], tilt:null };
+const E_NAMES = ["C", "Dm", "Em", "F", "G", "Am", "Bdim"], E_SHOW = ["C", "Dm", "Em", "F", "G", "Am", "B°"], E_ROOT = [0, 2, 4, 5, 7, 9, 11], E_Q = [0, 1, 1, 0, 0, 1, 2];
+const E_IV = [[0,7,12,16,19,24], [0,7,12,15,19,24], [0,6,12,15,18,24]], E_TRI = [[0,4,7], [0,3,7], [0,3,6]];
+const isE = () => view === "moon" || view === "leaf";
+const eVoicing = d => { const r = 43 + (E_ROOT[d] + 5) % 12; return E_IV[E_Q[d]].map(i => r + i); };         // 最低音落在 G2 到 F♯3
+const ePcs = d => E_TRI[E_Q[d]].map(i => (E_ROOT[d] + i) % 12);
+const eStrip = d => { const pcs = ePcs(d), a = []; for (let m = 60; m <= 88; m++) if (pcs.includes(m % 12)) a.push(m); return a; };
+const E_CAND = E_NAMES.map((name, d) => ({ name, d, pcs:ePcs(d) }));
+
+// 音色：旋钮在中间是弦音，往左是空灵的长音加混响，往右是电子合成音
+let eRev = null;
+function eBus() {
+  if (eRev) return eRev; const sr = ctx.sampleRate, n = Math.floor(sr * 2.8), b = ctx.createBuffer(2, n, sr);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let lp = 0; for (let i = 0; i < n; i++) { const k = i / n; lp += (0.55 - 0.4 * k) * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - k, 2.6) * Math.min(1, i / 300); } }
+  eRev = ctx.createConvolver(); eRev.buffer = b; const g = ctx.createGain(); g.gain.value = 0.9; eRev.connect(g).connect(out); return eRev;
+}
+function eVoice(t, midi, vel = 0.8, seconds = 2.2) {
+  audio(); const rev = eBus(), hz = midiHz(midi), k = E.knob, a = Math.max(0, -k), e = Math.max(0, k), p = 1 - Math.abs(k); t = Math.max(t, ctx.currentTime);
+  const send = (node, dry, wet) => { const g = ctx.createGain(), w = ctx.createGain(); g.gain.value = dry; w.gain.value = wet; node.connect(g).connect(out); node.connect(w).connect(rev); };
+  if (p > 0.03) {
+    const d = synthPluck(ctx.sampleRate, hz, { velocity:Math.min(1, 0.65 * vel + 0.1), seconds, damping:0.34 }), b = ctx.createBuffer(1, d.length, ctx.sampleRate); b.copyToChannel(d, 0);
+    const s = ctx.createBufferSource(); s.buffer = b; send(s, 0.46 * p, 0.12 * p); s.start(t);
+  }
+  if (a > 0.03) {
+    const g = ctx.createGain(), at = 0.04 + 0.16 * a, len = 1.4 + 1.6 * a; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.085 * a * vel, t + at); g.gain.setTargetAtTime(0, t + at + 0.25, len / 4);
+    [["sine", -5, 1], ["triangle", 6, 1], ["sine", 3, 2]].forEach(([type, det, mul], i) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = hz * mul; o.detune.value = det; og.gain.value = i === 2 ? 0.35 : 1; o.connect(og).connect(g); o.start(t); o.stop(t + at + 0.3 + len); });
+    send(g, 0.7, 0.9);
+  }
+  if (e > 0.03) {
+    const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = "lowpass"; f.Q.value = 7; f.frequency.setValueAtTime(280, t); f.frequency.exponentialRampToValueAtTime(900 + 2600 * vel, t + 0.025); f.frequency.exponentialRampToValueAtTime(420, t + 0.42);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.075 * e * vel, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    [["sawtooth", -8], ["sawtooth", 8], ["square", 0]].forEach(([type, det], i) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = i === 2 ? hz / 2 : hz; o.detune.value = det; og.gain.value = i === 2 ? 0.5 : 1; o.connect(og).connect(f); o.start(t); o.stop(t + 0.8); });
+    f.connect(g); send(g, 1, 0.22);
+  }
+}
+function setKnob(k) { E.knob = Math.max(-1, Math.min(1, k)); if (Math.abs(E.knob) < 0.04) E.knob = 0; $("eknob").value = Math.round(E.knob * 100); renderE(); }
+
+function ePress(d, byAI = false) { E.deg = d; if (!byAI) { takeOver("G"); } renderE(); }
+function eStrum(down = true, vel = 0.85, machine = false, when = 0, real = true) {
+  audio(); if (!machine) { takeOver("G"); noteOnset(); } const v = eVoicing(E.deg); (down ? v : [...v].reverse()).forEach((m, i) => eVoice(ctx.currentTime + when + i * 0.018, m, vel));
+  eFlash("pick", down, when); setTimeout(() => liquidKick(0.9 * vel), when * 1000); if (!machine && real) eTeachStrum();
+}
+function eSlide(m, byAI = false, when = 0) { audio(); if (!byAI) { takeOver("K"); jam.keysAt = now(); jam.mel.push({ pc:m % 12, t:now(), w:0.6 }); eVoice(ctx.currentTime + when, m, 0.75, 1.5); } }
+function eKey(m) { audio(); takeOver("K"); jam.keysAt = now(); jam.mel.push({ pc:m % 12, t:now(), w:1 }); eVoice(ctx.currentTime, m, 0.85, 1.8); flashKey(m); }
+function eFlash(kind, down, when) { setTimeout(() => { for (const r of E.m ? E.m.picks : []) { const q = down ? r[1] : r[0]; q.style.transition = "none"; q.style.opacity = 0.75; void q.getBoundingClientRect(); q.style.transition = "opacity .35s"; q.style.opacity = 0; } }, when * 1000); }
+function eGlow(m, delay = 0, ms = 260) {                    // 滑动面上亮一下，位置和音高对应
+  if (!E.m) return; const a = eStrip(E.deg), i = a.reduce((b, v, j) => Math.abs(v - m) < Math.abs(a[b] - m) ? j : b, 0);
+  setTimeout(() => { for (const s of E.m.strips) s.show((i + 0.5) / a.length, ms); }, delay);
+}
+
+// 两种造型的尺寸，单位是图片的像素
+const MODELS = {
+  moon: { dir:"slim", up:[428, 1467], low:[443, 1303], full:[469, 2500], lowAt:[28, 1196], upAt:[0, 0], shape:SHAPE_MOON,
+    dots:[[166,151],[166,261],[166,371],[166,481],[166,592],[166,702],[166,812]], bands:[96,206,316,426,536,647,757,872], bandX:[97, 408], nameX:426,
+    pick:{ x:177, y:1309, w:146, h:64, r:32 }, knobOn:"up", knob:{ x:251.5, y:1047, r:141, hit:162, inner:122, dot:9 },
+    strip:{ y0:404, y1:1192, r:30, x:y => 219 + 4 * (y - 404) / 788, led:{ x:274, y0:410, y1:1186 } },
+    white:[262,398,496,595,693,791,890,988,1086,1185,1298], black:[[369,427],[467,525],[665,722],[763,821],[861,919],[1058,1116],[1156,1214]], wx:[40, 333], bx:[207, 333],
+    clip:"40,250 70,268 150,300 333,262 333,1262 290,1290 210,1300 130,1280 80,1235 62,1160 58,700 50,480 40,380" },
+  leaf: { dir:"leaf", up:[433, 1499], low:[387, 1147], full:[431, 2514], lowAt:[28, 1380], upAt:[-4, 0], shape:SHAPE_LEAF,
+    dots:[[106,352],[93,461],[93,570],[92,678],[91,786],[90,895],[90,1001]], bands:[298,406,515,624,732,840,948,1062], bandX:[36, 206], nameX:446,
+    pick:{ x:248, y:1286, w:64, h:148, r:32 }, knobOn:"low", knob:{ x:230, y:257, r:58, hit:82, inner:0, dot:9 },
+    strip:{ y0:396, y1:1034, r:34, x:y => { const P = [[396,218],[600,220],[800,234],[1000,252],[1034,253]]; let i = 0; while (i < 3 && y > P[i + 1][0]) i++; const k = Math.max(0, Math.min(1, (y - P[i][0]) / (P[i + 1][0] - P[i][0]))); return P[i][1] + (P[i + 1][1] - P[i][1]) * k; } },
+    white:[122,226,328,431,533,635,737,838,942,1044,1148], black:[[193,255],[295,357],[500,562],[602,664],[705,768],[908,971],[1012,1073]], wx:[4, 312], bx:[172, 313],
+    clip:"22,122 312,122 312,1092 262,1130 200,1149 130,1138 72,1098 34,1032 18,950 26,840 36,740 24,640 6,540 3,470 14,360 30,260 30,190" }
+};
+let clipN = 0;
+function buildModel(id, box) {
+  const M = MODELS[id], out = { id, M, names:[], dots:[], picks:[], strips:[], knobs:[], glasses:[], targets:[] };
+  const piece = (img, [w, h], x, y, s, z = 1) => { const d = document.createElement("div"); d.className = "ep"; d.style.cssText = `left:${x}px;top:${y}px;width:${w * s}px;height:${h * s}px;z-index:${z}`; d.innerHTML = `<img src="img/${M.dir}_${img}.webp" alt="" draggable="false">`; box.appendChild(d); const c = { d, s, w, h }; c.svg = () => { const v = document.createElementNS(NS, "svg"); v.setAttribute("viewBox", `0 0 ${w} ${h}`); d.appendChild(v); return v; }; return c; };
+  const upper = (x, y, s, z, names) => {
+    const p = piece("guitar", M.up, x, y, s, z), b = M.shape.box, cv = document.createElement("canvas"), k = s * 2.4; cv.width = Math.round(b[2] * k); cv.height = Math.round(b[3] * k); cv.style.cssText = `left:${b[0] * s}px;top:${b[1] * s}px;width:${b[2] * s}px;height:${b[3] * s}px`; p.d.appendChild(cv); out.glasses.push({ ctx:cv.getContext("2d"), k });
+    const v = p.svg(); out.dots.push(M.dots.map(([cx, cy]) => el("circle", { class:"edot", cx, cy, r:19, opacity:0 }, v))); out.targets.push(M.dots.map(([cx, cy]) => el("circle", { class:"target", cx, cy, r:27, "stroke-width":6, opacity:0 }, v)));
+    if (names) out.names.push(M.dots.map(([, cy], i) => { const t = el("text", { class:"ename", x:M.nameX, y:cy + 9 }, v); t.textContent = E_SHOW[i]; return t; }));
+    M.dots.forEach((_, i) => el("rect", { class:"hit", x:M.bandX[0], y:M.bands[i], width:M.bandX[1] - M.bandX[0], height:M.bands[i + 1] - M.bands[i] }, v).addEventListener("pointerdown", () => { ePress(i); eStrum(true, 0.5, false, 0, false); }));
+    if (M.knobOn === "up") knob(v);
+    const q = M.pick, cid = "pk" + (++clipN), cp = el("clipPath", { id:cid }, el("defs", {}, v)); el("rect", { x:q.x, y:q.y, width:q.w, height:q.h, rx:q.r }, cp); const g = el("g", { "clip-path":`url(#${cid})` }, v);
+    out.picks.push([el("rect", { class:"flash", x:q.x, y:q.y, width:q.w / 2, height:q.h }, g), el("rect", { class:"flash", x:q.x + q.w / 2, y:q.y, width:q.w / 2, height:q.h }, g)]);
+    const hit = el("rect", { class:"hit", x:q.x - 14, y:q.y - 14, width:q.w + 28, height:q.h + 28, rx:40 }, v); let lx = null;
+    hit.addEventListener("pointerdown", e => { const pt = toSvg(v, e); hit.setPointerCapture(e.pointerId); lx = pt.x; eStrum(pt.x > q.x + q.w / 2); });
+    hit.addEventListener("pointermove", e => { if (lx === null) return; const pt = toSvg(v, e); if (Math.abs(pt.x - lx) > q.w * 0.45 + 20) { eStrum(pt.x > lx); lx = pt.x; } }); ["pointerup", "pointercancel"].forEach(t => hit.addEventListener(t, () => lx = null));
+  };
+  const knob = v => {
+    const k = M.knob; if (k.inner) el("circle", { cx:k.x, cy:k.y, r:k.r, fill:"none", stroke:"transparent", "stroke-width":38, "pointer-events":"stroke" }, v).classList.add("kn"); else el("circle", { class:"hit kn", cx:k.x, cy:k.y, r:k.hit }, v);
+    const h = v.querySelector(".kn"); h.style.cursor = "grab"; out.knobs.push(el("circle", { r:k.dot, fill:"#000", "pointer-events":"none" }, v));
+    let last = null; const ang = e => { const p = toSvg(v, e); return Math.atan2(p.y - k.y, p.x - k.x); };
+    h.addEventListener("pointerdown", e => { h.setPointerCapture(e.pointerId); last = ang(e); });
+    h.addEventListener("pointermove", e => { if (last === null) return; const a = ang(e); let d = a - last; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; last = a; setKnob(E.raw = (E.raw ?? E.knob) + d / 2.1); });
+    ["pointerup", "pointercancel"].forEach(t => h.addEventListener(t, () => { last = null; E.raw = undefined; }));
+  };
+  const front = (x, y, s, z) => {
+    const p = piece("lower", M.low, x, y, s, z), v = p.svg(), S = M.strip, led = S.led ? el("line", { x1:S.led.x, x2:S.led.x, y1:S.led.y0, y2:S.led.y0, stroke:"#7DC8E8", "stroke-width":9, "stroke-linecap":"round", opacity:0 }, v) : null;
+    const halo = el("circle", { r:S.r * 0.95, fill:"#7DC8E8", opacity:0, "pointer-events":"none" }, v), core = el("circle", { r:S.r * 0.42, fill:"#fff", opacity:0, "pointer-events":"none" }, v); let tm = null;
+    const show = (k, ms = 0) => { const yy = S.y0 + 20 + (S.y1 - S.y0 - 40) * k, xx = S.x(yy); for (const c of [halo, core]) { c.setAttribute("cx", xx); c.setAttribute("cy", yy); } halo.setAttribute("opacity", 0.85); core.setAttribute("opacity", 0.95); if (led) { led.setAttribute("y2", yy); led.setAttribute("opacity", 1); } clearTimeout(tm); if (ms) tm = setTimeout(hide, ms); };
+    const hide = () => { for (const c of [halo, core]) c.setAttribute("opacity", 0); if (led) led.setAttribute("opacity", 0); }; out.strips.push({ show, hide });
+    let on = false, li = -1, d = ""; for (let yy = S.y0; yy <= S.y1; yy += 40) d += (d ? "L" : "M") + S.x(yy).toFixed(1) + " " + yy;
+    const hit = el("path", { d, fill:"none", stroke:"transparent", "stroke-width":S.r * 3, "stroke-linecap":"round", "pointer-events":"stroke" }, v); hit.style.cursor = "pointer";
+    const at = e => { const pt = toSvg(v, e), k = Math.max(0, Math.min(0.999, (pt.y - S.y0) / (S.y1 - S.y0))), a = eStrip(E.deg), i = Math.floor(k * a.length); show(k); if (i === li) return; const run = []; if (li < 0) run.push(i); else for (let j = li + Math.sign(i - li); ; j += Math.sign(i - li)) { run.push(j); if (j === i) break; } li = i; run.forEach((j, n) => eSlide(a[j], false, n * 0.03)); };   // 滑得快，中间经过的音也要一个个响
+    hit.addEventListener("pointerdown", e => { on = true; li = -1; hit.setPointerCapture(e.pointerId); at(e); }); hit.addEventListener("pointermove", e => { if (on) at(e); }); ["pointerup", "pointercancel"].forEach(t => hit.addEventListener(t, () => { on = false; hide(); }));
+    if (M.knobOn === "low") knob(v);
+  };
+  const back = (x, y, s) => {
+    const p = piece("piano", M.low, x, y, s), v = p.svg(), cid = "ek" + (++clipN), cp = el("clipPath", { id:cid }, el("defs", {}, v)); el("polygon", { points:M.clip }, cp); const g = el("g", { "clip-path":`url(#${cid})` }, v), gb = el("g", { class:"kb" }, g);
+    for (let i = 0; i < 10; i++) addKey(g, 60 + 12 * Math.floor(i / 7) + WHITE[i % 7], { x:M.wx[0], y:M.white[i], width:M.wx[1] - M.wx[0], height:M.white[i + 1] - M.white[i] }, gb);
+    M.black.forEach(([a, b], i) => addKey(gb, 60 + 12 * Math.floor(i / 5) + BLACKS[i % 5], { x:M.bx[0], y:a, width:M.bx[1] - M.bx[0], height:b - a, rx:8 })); keyDrag(v, eKey);
+  };
+  const sF = 0.31, sP = 0.52;                              // 左边是合起来的整根，右边是拆开的两件和背面，拆开的画得大一些
+  const wrap = document.createElement("div"); box.appendChild(wrap); const keep = box; box = wrap;
+  front(500 + M.lowAt[0] * sF, 94 + M.lowAt[1] * sF, sF, 1); upper(500 + M.upAt[0] * sF, 94 + M.upAt[1] * sF, sF, 2, false);
+  upper(716, 94, sP, 1, true); front(1032, 94, sP, 1); back(1314, 94, sP); box = keep;
+  const q = M.pick, kn = M.knob, note = (x, y, html) => { const n = document.createElement("p"); n.className = "note"; n.style.cssText = `left:${x}px;top:${y}px`; n.innerHTML = html; box.appendChild(n); };
+  note(716 + M.nameX * sP + 2, 94 + (q.y + q.h / 2) * sP - 18, "左右一拨<br>就是扫弦"); if (M.knobOn === "up") note(716 + M.nameX * sP + 2, 94 + kn.y * sP - 27, "拧这一圈<br>左转空灵<br>右转电子");
+  return out;
+}
+
+// 液体画法：先算每个像素离液滴有多近，超过一个值就是液体，边缘朝左上的地方亮一点
+function makeField(shape, k, R) { const w = Math.ceil(shape.box[2] * k), h = Math.ceil(shape.box[3] * k), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d"); return { shape, k, R:R * k, w, h, cv, c, img:c.createImageData(w, h), f:new Float32Array(w * h) }; }
+function drawField(F, L) {
+  const { w, h, f, R, k } = F, b = F.shape.box, R2 = R * R, D = F.img.data; f.fill(0);
+  for (let i = 0; i < L.N; i++) { const x = (L.px[i] - b[0]) * k, y = (L.py[i] - b[1]) * k, x0 = Math.max(0, Math.ceil(x - R)), x1 = Math.min(w - 1, Math.floor(x + R)), y0 = Math.max(0, Math.ceil(y - R)), y1 = Math.min(h - 1, Math.floor(y + R)); for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) { const q = 1 - ((xx - x) * (xx - x) + (yy - y) * (yy - y)) / R2; if (q > 0) f[yy * w + xx] += q * q; } }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, v = f[i], o = i * 4, a = (v - 0.62) * 4 + 0.5; if (a <= 0) { D[o + 3] = 0; continue; }
+    const gx = (x < w - 1 ? f[i + 1] : v) - (x ? f[i - 1] : v), gy = (y < h - 1 ? f[i + w] : v) - (y ? f[i - w] : v), g = Math.hypot(gx, gy) || 1, rim = Math.max(0, 1 - (v - 0.62) / 1.5), lit = Math.max(0, (gx * 0.55 + gy * 0.83) / g) * rim * rim, c = 10 + 150 * lit;
+    D[o] = c; D[o + 1] = c + 3; D[o + 2] = c + 7; D[o + 3] = a >= 1 ? 255 : a * 255;
+  }
+  F.c.putImageData(F.img, 0, 0);
+}
+function glassPath(c, id) {
+  c.beginPath(); if (id === "moon") return c.arc(251.5, 1047, 117, 0, 7);
+  const r = 32.5; c.arc(249, 299, r, Math.PI, 0); for (const [y, x] of LEAF_C) c.lineTo(x + r, y); c.arc(288, 1206, r, 0, Math.PI); for (const [y, x] of [...LEAF_C].reverse()) c.lineTo(x - r, y); c.closePath();
+}
+function drawGlass(c, k, id, F, big) {
+  const b = F.shape.box; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(k, 0, 0, k, -b[0] * k, -b[1] * k); c.save(); glassPath(c, id); c.clip();
+  const g = id === "moon" ? c.createLinearGradient(0, 930, 0, 1165) : c.createLinearGradient(215, 0, 325, 0);
+  if (id === "moon") { g.addColorStop(0, "#c9cbcc"); g.addColorStop(0.45, "#e6e8e9"); g.addColorStop(1, "#f3f4f4"); } else { g.addColorStop(0, "#a9d6ee"); g.addColorStop(0.45, "#e2f4fd"); g.addColorStop(1, "#b4dcf1"); }
+  c.fillStyle = g; c.fillRect(...b); c.imageSmoothingQuality = "high"; c.drawImage(F.cv, b[0], b[1], b[2], b[3]);
+  const tgt = eTeach.on, name = tgt ? E_SHOW[eTeach.steps[eTeach.i]] : E_SHOW[E.deg]; c.globalCompositeOperation = "difference"; c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `500 ${id === "moon" ? 74 : 38}px Helvetica, Arial, sans-serif`;
+  id === "moon" ? c.fillText(name, 251.5, 1030) : c.fillText(name, 250, 350); c.globalCompositeOperation = "source-over";
+  if (id === "moon") { const s = c.createLinearGradient(170, 940, 260, 1060); s.addColorStop(0, "rgba(255,255,255,.5)"); s.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = s; c.beginPath(); c.ellipse(205, 990, 62, 34, -0.8, 0, 7); c.fill(); }
+  c.restore(); if (big) { glassPath(c, id); c.lineWidth = id === "moon" ? 2.4 : 2.6; c.strokeStyle = "#000"; c.stroke(); }
+}
+
+// 一趟航行：每一段的重力。液体的形状由模拟算出来，不是画好的
+const G1 = 0.15;
+const STAGES = {
+  pad:   ["发射台", "1 倍重力。液体沉在底部，液面水平。", L => { L.gx = 0; L.gy = G1; L.pull = 0; L.shakeAmp = 0; }],
+  up:    ["起飞", "最高约 4 倍重力。液面被压平，火箭一震，起一层细波纹。", L => { L.gx = 0; L.gy = 4 * G1; L.pull = 0; L.shakeAmp = 2.1; }],
+  orbit: ["入轨", "没有重力。液体缩成一团，浮在中间。", L => { L.gx = 0; L.gy = 0; L.shakeAmp = 0; L.pull = 0.0022; }],
+  burn:  ["变轨", "空间站点火抬高轨道，液体慢慢飘到一边。这里放快了大约五倍。", L => { L.gx = L.gy = L.shakeAmp = 0; L.pull = 0.0022; L.driftA = 0.0019; L.driftMax = view === "leaf" ? 260 : 52; L.dx = view === "leaf" ? 0 : 1; L.dy = view === "leaf" ? -1 : 0; }],
+  back:  ["返回", "重力回来，最高约 4 倍，液体斜着落回底部。", L => { L.pull = 0; L.shakeAmp = 0.5; L.gx = -4 * G1 * 0.36; L.gy = 4 * G1 * 0.93; }]
+};
+const liquids = {};
+function setStage(s, quiet) { E.stage = s; const L = liquids[view]; if (L) { L.sim.driftA = L.sim.driftV = L.sim.driftD = 0; STAGES[s][2](L.sim); L.sim.round = s === "orbit" || s === "burn"; L.sim.drag = s === "orbit" || s === "burn" ? 0.955 : 0.992; } document.querySelectorAll("#voyage .chip").forEach(b => b.classList.toggle("on", b.dataset.s === s)); if (!quiet) say(STAGES[s][1]); }
+function liquidKick(a) { const L = liquids[view]; if (!L || !isE()) return; const g = E.stage === "orbit" || E.stage === "burn"; L.sim.kick(g ? a * 0.5 : a * 1.5, 0, g ? 0 : -1); }
+let eLast = 0, eAcc = 0;
+function eFrame(t) {
+  if (!isE()) { eLast = 0; return; } const L = liquids[view]; eAcc += Math.min(50, eLast ? t - eLast : 16.7); eLast = t;
+  while (eAcc >= 16) { L.sim.step(); eAcc -= 16.7; }
+  drawField(L.F, L.sim); for (const g of E.m.glasses) drawGlass(g.ctx, g.k, view, L.F, false); drawGlass(L.big, L.bk, view, L.F, true); requestAnimationFrame(eFrame);
+}
+function buildE() {
+  for (const [id, box, cv, n] of [["moon", "eMoon", "glassMoon", 152], ["leaf", "eLeaf", "glassLeaf", 262]]) {
+    const shape = MODELS[id].shape, sim = makeLiquid({ ...shape, n }), c = $(cv); sim.cx = id === "moon" ? 251.5 : 268; sim.cy = id === "moon" ? 1047 : 752;
+    liquids[id] = { sim, F:makeField(shape, id === "moon" ? 0.85 : 0.55, id === "moon" ? 20 : 23), big:c.getContext("2d"), bk:c.width / shape.box[2], model:buildModel(id, $(box)) };
+    if (id === "leaf") liquids[id].bk = c.height / shape.box[3];
+    let drag = false; const aim = e => { const r = c.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), q = Math.hypot(dx, dy) || 1; sim.pull = 0; sim.shakeAmp = 0; sim.round = false; sim.drag = 0.992; sim.gx = dx / q * G1 * 1.4; sim.gy = dy / q * G1 * 1.4; };   // 在放大的窗上按住拖动，等于把琴歪过来
+    c.addEventListener("pointerdown", e => { drag = true; c.setPointerCapture(e.pointerId); aim(e); }); c.addEventListener("pointermove", e => { if (drag) aim(e); }); ["pointerup", "pointercancel"].forEach(t => c.addEventListener(t, () => { drag = false; setStage(E.stage, true); }));
+  }
+  for (const s in STAGES) { const b = document.createElement("button"); b.className = "chip"; b.dataset.s = s; b.textContent = STAGES[s][0]; b.onclick = () => setStage(s); $("voyage").appendChild(b); }
+  E_LINES.forEach(([text, who]) => { const b = document.createElement("button"); b.className = "line"; b.textContent = text; b.onclick = () => { Object.assign(aiOn, who); if (jam.on) { jam.aiShape = null; } setJam(true); renderE(); renderJam(); }; $("elines").appendChild(b); });
+  $("eknob").oninput = e => setKnob(+e.target.value / 100); $("ejam").onclick = () => setJam(!jam.on); $("emic").onclick = micOn; $("elesson").onclick = () => eTeach.on ? eTeachStop() : eTeachStart();
+  for (const [p, id] of [["G", "etagG"], ["K", "etagK"], ["D", "etagD"]]) $(id).onclick = () => { const on = !aiPlays(p); aiOn[p] = on; if (on && !jam.on) { for (const q of ["G", "K", "D"]) if (q !== p) aiOn[q] = false; setJam(true); } renderE(); renderJam(); };
+}
+const E_LINES = [["「我弹吉他，钢琴和鼓点交给你。」", { G:false, K:true, D:true }], ["「我只弹钢琴，你来弹吉他。」", { G:true, K:false, D:true }], ["「两件我们自己弹，你只打鼓点。」", { G:false, K:false, D:true }]];
+function renderE() {
+  if (!E.m) return; const byAI = aiPlays("G"), m = E.m, tg = eTeach.on ? eTeach.steps[eTeach.i] : -1;
+  m.dots.forEach(a => a.forEach((c, i) => { c.setAttribute("opacity", i === E.deg ? 1 : 0); c.classList.toggle("ai", byAI); })); m.names.forEach(a => a.forEach((c, i) => c.setAttribute("class", "ename" + (i === E.deg ? " on" : "")))); m.targets.forEach(a => a.forEach((c, i) => c.setAttribute("opacity", i === tg ? 1 : 0)));
+  const a = (-90 + E.knob * 125) * Math.PI / 180, k = m.M.knob; m.knobs.forEach(c => { c.setAttribute("cx", k.x + k.r * Math.cos(a)); c.setAttribute("cy", k.y + k.r * Math.sin(a)); });
+  $("ebig").textContent = E_SHOW[tg >= 0 ? tg : E.deg];
+}
+// 和弦课：亮哪个点就按哪个，按对了再往下走
+const eTeach = { on:false, i:0, steps:[0, 4, 5, 3, 0, 4, 5, 3] };
+function eTeachStart() { audio(); takeOver("G"); eTeach.on = true; eTeach.i = 0; $("elesson").classList.add("on"); eTeachSay(); }
+function eTeachStop(msg) { eTeach.on = false; $("elesson").classList.remove("on"); say(msg || E_HELLO, msg ? "ok" : ""); renderE(); }
+function eTeachSay() { say(`第 ${eTeach.i + 1} 步，共 ${eTeach.steps.length} 步。点粉色圈出的 ${E_SHOW[eTeach.steps[eTeach.i]]}，再拨一下拨片。`); renderE(); }
+function eTeachStrum() { if (!eTeach.on) return; if (E.deg !== eTeach.steps[eTeach.i]) return say(`现在按的是 ${E_SHOW[E.deg]}，要换到 ${E_SHOW[eTeach.steps[eTeach.i]]}。`, "bad"); if (++eTeach.i >= eTeach.steps.length) { eTeach.i = 0; return eTeachStop("这一课弹完了。点「开始合奏」，AI 会跟着你弹。"); } eTeachSay(); }
+const E_HELLO = "点一个和弦点，再拨一下拨片。";
+function machineE(t, b) {
+  if (b % 4 === 0) { const w = melodyWeights(), heard = w.reduce((a, x) => a + x, 0) > 0.4, pick = heard ? bestChord(w, E_CAND, E_NAMES[E.deg]) : null; ePress(pick ? pick.d : [0, 4, 5, 3][jam.loopI++ % 4], true); }
+  if (b % 4 === 0 || b % 4 === 2) eStrum(true, 0.6, true, Math.max(0, t - ctx.currentTime));
+}
+
+// ================= 四个入口之间切换 =================
+let view = "home";
+function setView(v) {
+  if (!["home", "guitar", "slab", "moon", "leaf"].includes(v)) v = "home"; if (jam.on) setJam(false); if (teach.on) teachStop(); if (eTeach.on) eTeachStop();
+  const wasE = isE(); view = v; Object.assign(aiOn, { G:false, K:true, D:true }); jam.mel = []; jam.bar = jam.nextBar = null;
+  $("stage").classList.toggle("home", v === "home"); $("vHome").classList.toggle("show", v === "home"); $("vString").classList.toggle("show", v === "guitar" || v === "slab"); $("vString").classList.toggle("slab", v === "slab"); $("vE").className = "view" + (isE() ? " show " + v : "");
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (isE()) { E.m = liquids[v].model; setStage("pad", true); if (!liquids[v].settled) { liquids[v].settled = true; for (let i = 0; i < 260; i++) liquids[v].sim.step(); } say(E_HELLO); renderE(); if (!wasE) { eLast = 0; requestAnimationFrame(eFrame); } } else { E.m = null; say("点一个和弦，再到琴上扫弦。"); render(); }
+  renderJam(); if (location.hash.slice(1) !== v) history.replaceState(null, "", v === "home" ? location.pathname + location.search : "#" + v);
+}
+function buildNav() { document.querySelectorAll("#nav button, .card").forEach(b => b.onclick = () => { audio(); setView(b.dataset.v); }); $("goHome").onclick = () => setView("home"); addEventListener("hashchange", () => setView(location.hash.slice(1))); }
+
 function fit() { const k = Math.min(innerWidth / 1600, innerHeight / 900); $("stage").style.transform = `translate(-50%, -50%) scale(${k})`; }
 addEventListener("resize", fit);
 
-buildBody(); buildKeys(); buildPocket(); buildDrum(); buildDrumBack(); buildPanel(); fit(); render(); renderKeys(); renderJam();
-window.__orbita = { pk, shakeDrum, pocketChord, pocketStrum, state, jam, aiOn, ai, teach, mic, pluck, strum, playKey, hitDrum, setChord, setCapo, setJam, teachStart, synthPluck, pitchOf, shownChord, currentChordName, audio, get ctx() { return ctx; } };
+buildBody(); buildKeys(); buildPocket(); buildDrum(); buildDrumBack(); buildSlab(); buildE(); buildPanel(); buildNav(); fit(); render(); renderKeys(); setView(location.hash.slice(1));
+window.__orbita = { E, eTeach, liquids, setView, setStage, setKnob, ePress, eStrum, eVoicing, eStrip, eKey, get view() { return view; }, pk, shakeDrum, pocketChord, pocketStrum, state, jam, aiOn, ai, teach, mic, pluck, strum, playKey, hitDrum, setChord, setCapo, setJam, teachStart, synthPluck, pitchOf, shownChord, currentChordName, audio, get ctx() { return ctx; } };
 </script>
 </body>
 </html>
