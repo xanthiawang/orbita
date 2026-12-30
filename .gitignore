@@ -7,6 +7,7 @@
 !/img/
 !/demo/
 !/build/
+!/设计备份/
 !/打开汇报.command
 /build/*
 !/build/deck.py
